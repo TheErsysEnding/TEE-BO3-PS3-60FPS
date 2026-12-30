@@ -10,17 +10,28 @@ Performance-Patch für *Call of Duty: Black Ops III* auf der PlayStation 3 (BLES
 
 Gemessen auf einer echten PS3, offline, Karte Shadows of Evil, Bildausgabe 1080p. Das Spiel selbst begrenzt sich auf 60 FPS.
 
-### Runde 20, bis zu 21 Zombies gleichzeitig, immer dieselbe Stelle
+### Runde 20, bis zu 21 Zombies gleichzeitig, immer derselbe Ablauf
 
-| Situation | Takt GPU/VRAM | Original | mit Patch (Version 16) |
-|---|---|---|---|
-| Stehen | 700/850 MHz (übertaktet) | 34,8 FPS | **45,2 FPS** |
-| Schießen | 700/850 MHz | noch offen | **45,8 FPS** |
-| Laufen | 700/850 MHz | noch offen | **45,3 FPS** |
-| Umsehen | 700/850 MHz | noch offen | **51,5 FPS** |
-| Stehen | 500/650 MHz (normal) | 30,8 FPS | noch offen |
+Takt GPU/VRAM: „normal“ ist 500/650 MHz, „übertaktet“ ist 700/850 MHz.
 
-„Noch offen“ heißt: mit dieser Fassung noch nicht gemessen. Übertakten allein bringt hier rund 4 FPS, der Patch bei gleichem Takt rund 10 FPS.
+| Situation | Original, normal | Patch, normal | Original, übertaktet | Patch, übertaktet |
+|---|---|---|---|---|
+| Stehen | 32,1 FPS | **40,7 FPS** | 35,1 FPS | **46,8 FPS** |
+| Schießen | 34,5 FPS | **41,5 FPS** | 33,8 FPS | **45,4 FPS** |
+| Laufen | 32,3 FPS | **42,6 FPS** | 34,5 FPS | **46,9 FPS** |
+| Umsehen | 39,3 FPS | **49,7 FPS** | 37,9 FPS | **50,0 FPS** |
+| **Durchschnitt** | 34,3 FPS | **43,3 FPS (+26 %)** | 35,3 FPS | **47,2 FPS (+34 %)** |
+
+Mittelwerte aus je vier Durchgängen mit Version 16. Der Patch bringt bei normalem Takt rund 9 FPS und übertaktet rund 12 FPS. Übertakten allein bringt nur rund 1 FPS.
+
+### Härteste Szene: Minigun in die volle Horde, 700/850 MHz
+
+| Situation | Original | Patch |
+|---|---|---|
+| Volle Horde im Bild, ohne Schuss | 37,2 FPS | **49,1 FPS** |
+| Dauerfeuer mit der Minigun („Todbringer“) in die Horde | 30,4 FPS | **36,5 FPS** |
+
+Hier ist der Prozessor die Grenze und der Grafikchip wartet auf ihn. Noch mehr GPU-Takt hilft in dieser Szene deshalb nicht.
 
 ### Echte Partie, erste Runden, 700/850 MHz
 
@@ -28,7 +39,7 @@ Mit Patch im Schnitt **55 FPS**: 60 FPS in ruhigen Szenen, etwa 48 bis 50 FPS mi
 
 ### Bildqualität
 
-Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen (ohne Zombies im Bild): kein sichtbarer Unterschied. Auflösung, Texturen und Effekte bleiben, wie sie sind.
+Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit einer vollen Zombie-Horde direkt vor der Kamera: höchstens 4 von 255 Helligkeitsstufen Unterschied, nicht mehr als zwischen zwei Bildern des Originals. Auflösung, Texturen und Effekte bleiben, wie sie sind.
 
 ## Was wird verändert?
 
@@ -67,7 +78,7 @@ Bitte nur offline spielen. Der Patch ist nur offline getestet, und online kann e
 
 ## Was noch fehlt
 
-- Messung mit normalem Takt, andere Zombies-Karten, Splitscreen und lange Partien
+- Messungen auf anderen Zombies-Karten, im Splitscreen und in langen Partien
 - 60 FPS auch in hohen Runden
 - Patcher, den jeder auf sein eigenes Spiel anwenden kann
 - HEN-Unterstützung
@@ -90,21 +101,32 @@ Performance patch for *Call of Duty: Black Ops III* on PlayStation 3 (BLES02166,
 
 Measured on a real PS3, offline, map Shadows of Evil, 1080p video output. The game itself is capped at 60 FPS.
 
-**Round 20, up to 21 zombies at the same time, always the same spot**
+**Round 20, up to 21 zombies at the same time, always the same routine**
 
-| Situation | GPU/VRAM clock | Original | With patch (version 16) |
-|---|---|---|---|
-| Standing | 700/850 MHz (overclocked) | 34.8 FPS | **45.2 FPS** |
-| Shooting | 700/850 MHz | to be measured | **45.8 FPS** |
-| Walking | 700/850 MHz | to be measured | **45.3 FPS** |
-| Looking around | 700/850 MHz | to be measured | **51.5 FPS** |
-| Standing | 500/650 MHz (stock) | 30.8 FPS | to be measured |
+GPU/VRAM clocks: "stock" is 500/650 MHz, "overclocked" is 700/850 MHz.
 
-Overclocking alone gains about 4 FPS here, the patch about 10 FPS at the same clock.
+| Situation | Original, stock | Patch, stock | Original, overclocked | Patch, overclocked |
+|---|---|---|---|---|
+| Standing | 32.1 FPS | **40.7 FPS** | 35.1 FPS | **46.8 FPS** |
+| Shooting | 34.5 FPS | **41.5 FPS** | 33.8 FPS | **45.4 FPS** |
+| Walking | 32.3 FPS | **42.6 FPS** | 34.5 FPS | **46.9 FPS** |
+| Looking around | 39.3 FPS | **49.7 FPS** | 37.9 FPS | **50.0 FPS** |
+| **Average** | 34.3 FPS | **43.3 FPS (+26%)** | 35.3 FPS | **47.2 FPS (+34%)** |
+
+Averages of four runs each with version 16. The patch gains about 9 FPS at stock clocks and about 12 FPS overclocked. Overclocking alone gains only about 1 FPS.
+
+**Hardest scene: minigun into the full horde, 700/850 MHz**
+
+| Situation | Original | Patch |
+|---|---|---|
+| Full horde on screen, not shooting | 37.2 FPS | **49.1 FPS** |
+| Continuous minigun fire ("Death Machine") into the horde | 30.4 FPS | **36.5 FPS** |
+
+Here the CPU is the limit and the graphics chip waits for it, so raising the GPU clock even further does not help in this scene.
 
 **Real match, first rounds, 700/850 MHz:** 55 FPS on average with the patch, 60 FPS in calm scenes, about 48 to 50 FPS with many zombies on screen.
 
-**Image quality:** still frames with and without the patch were compared pixel by pixel (without zombies in view): no visible difference. Resolution, textures and effects stay as they are.
+**Image quality:** still frames with and without the patch were compared pixel by pixel, including a full horde of zombies right in front of the camera: at most 4 of 255 brightness levels of difference, no more than between two frames of the original. Resolution, textures and effects stay as they are.
 
 ### What is changed?
 
@@ -143,7 +165,7 @@ Please play offline only. The patch has only been tested offline, and going onli
 
 ### Still to do
 
-- Measurements at stock clocks, other Zombies maps, split screen and long sessions
+- Measurements on other Zombies maps, in split screen and in long sessions
 - 60 FPS in high rounds as well
 - A patcher that anyone can apply to their own game
 - HEN support
