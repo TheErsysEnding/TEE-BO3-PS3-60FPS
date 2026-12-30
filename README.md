@@ -35,7 +35,7 @@ Hier ist der Prozessor die Grenze und der Grafikchip wartet auf ihn. Noch mehr G
 
 ### Wenn Zombies getroffen werden
 
-Jeder Treffer löst Effekte, Treffertests, Skripte und Statistik auf einmal aus. Deshalb fallen die FPS, sobald ein Schuss trifft, schon bei einem einzelnen Zombie. Bei 700/850 MHz kostete das mit Version 17 noch 1,2 ms je Bild, mit Version 18 sind es 0,9 ms. Während der Treffer sind das 62 statt 61 FPS (für die Messung war die 60-FPS-Grenze des Spiels aufgehoben). Der Rest verteilt sich auf sehr viele kleine Rechenschritte.
+Jeder Treffer löst Effekte, Treffertests, Skripte und Statistik auf einmal aus. Deshalb fallen die FPS, sobald ein Schuss trifft, schon bei einem einzelnen Zombie. Bei 700/850 MHz kostete das mit Version 17 noch 1,2 ms je Bild, mit Version 18 sind es 0,9 ms. Während der Treffer sind das 62 statt 61 FPS (für die Messung war die 60-FPS-Grenze des Spiels aufgehoben). Bei 500/650 MHz ist dieser Gewinn noch nicht belegt, dort widersprachen sich die Messungen. Der Rest verteilt sich auf sehr viele kleine Rechenschritte.
 
 ### Echte Partie, erste Runden, 700/850 MHz
 
@@ -131,7 +131,7 @@ Averages of four runs each with version 18. The patch gains about 9 FPS at stock
 
 Here the CPU is the limit and the graphics chip waits for it, so raising the GPU clock even further does not help in this scene. (Measured with version 17. The parts added in version 18 make no measurable difference in this scene.)
 
-**When zombies are hit:** every hit triggers effects, hit tests, scripts and statistics at once. That is why the frame rate drops the moment a shot connects, even with a single zombie. At 700/850 MHz this cost 1.2 ms per frame with version 17 and costs 0.9 ms with version 18. While hits land, that is 62 instead of 61 FPS (the 60 FPS cap was lifted for this measurement). The rest is spread over a very large number of small calculations.
+**When zombies are hit:** every hit triggers effects, hit tests, scripts and statistics at once. That is why the frame rate drops the moment a shot connects, even with a single zombie. At 700/850 MHz this cost 1.2 ms per frame with version 17 and costs 0.9 ms with version 18. While hits land, that is 62 instead of 61 FPS (the 60 FPS cap was lifted for this measurement). This gain is not confirmed at 500/650 MHz yet, where the measurements contradicted each other. The rest is spread over a very large number of small calculations.
 
 **Real match, first rounds, 700/850 MHz:** 55 FPS on average with the patch (version 16), 60 FPS in calm scenes, about 48 to 50 FPS with many zombies on screen.
 
