@@ -16,26 +16,33 @@ Takt GPU/VRAM: „normal“ ist 500/650 MHz, „übertaktet“ ist 700/850 MHz.
 
 | Situation | Original, normal | Patch, normal | Original, übertaktet | Patch, übertaktet |
 |---|---|---|---|---|
-| Stehen | 32,1 FPS | **41,6 FPS** | 35,1 FPS | **49,6 FPS** |
-| Schießen | 34,5 FPS | **40,7 FPS** | 33,8 FPS | **47,7 FPS** |
-| Laufen | 32,3 FPS | **41,2 FPS** | 34,5 FPS | **48,8 FPS** |
-| Umsehen | 39,3 FPS | **49,9 FPS** | 37,9 FPS | **53,0 FPS** |
-| **Durchschnitt** | 34,3 FPS | **43,0 FPS (+25 %)** | 35,3 FPS | **49,7 FPS (+41 %)** |
+| Stehen | 32,1 FPS | **41,9 FPS** | 35,1 FPS | **48,6 FPS** |
+| Schießen | 34,5 FPS | **42,8 FPS** | 33,8 FPS | **46,3 FPS** |
+| Laufen | 32,3 FPS | **43,1 FPS** | 34,5 FPS | **48,0 FPS** |
+| Umsehen | 39,3 FPS | **50,1 FPS** | 37,9 FPS | **52,5 FPS** |
+| **Durchschnitt** | 34,3 FPS | **44,3 FPS (+29 %)** | 35,3 FPS | **48,7 FPS (+38 %)** |
 
-Mittelwerte aus je vier Durchgängen mit Version 18. Der Patch bringt bei normalem Takt rund 9 FPS und übertaktet rund 14 FPS. Übertakten allein bringt nur rund 1 FPS.
+Mittelwerte aus je vier Durchgängen mit Version 19. „Schießen“ sind hier einzelne Schüsse, das Dauerfeuer steht in der nächsten Tabelle. Der Patch bringt bei normalem Takt rund 10 FPS und übertaktet rund 13 FPS. Übertakten allein bringt nur rund 1 FPS. Von Match zu Match schwankt der Durchschnitt um etwa 1 FPS: Version 18 kam übertaktet auf 49,7 FPS, im direkten Vergleich im selben Match sind Version 18 und 19 dort gleich schnell.
 
-### Härteste Szene: Minigun in die volle Horde, 700/850 MHz
+### Härteste Szene: Minigun in die volle Horde
 
-| Situation | Original | Patch |
-|---|---|---|
-| Volle Horde im Bild, ohne Schuss | 37,2 FPS | **50,8 FPS** |
-| Dauerfeuer mit der Minigun („Todbringer“) in die Horde | 30,4 FPS | **37,3 FPS** |
+| Situation | Original, normal | Patch, normal | Original, übertaktet | Patch, übertaktet |
+|---|---|---|---|---|
+| Volle Horde im Bild, ohne Schuss | 32,4 FPS | **43,2 FPS (+33 %)** | 38,8 FPS | **51,2 FPS (+32 %)** |
+| Dauerfeuer mit der Minigun („Todbringer“) | 27,1 FPS | **36,1 FPS (+33 %)** | 28,6 FPS | **38,3 FPS (+34 %)** |
 
-Hier ist der Prozessor die Grenze und der Grafikchip wartet auf ihn. Noch mehr GPU-Takt hilft in dieser Szene deshalb nicht. (Gemessen mit Version 17. Die neuen Teile von Version 18 machen in dieser Szene keinen messbaren Unterschied.)
+Mittelwerte aus je fünf Durchgängen in Runde 20, Original und Version 19 am selben Tag gemessen. Übertaktet ist hier der Prozessor die Grenze und der Grafikchip wartet auf ihn. Noch mehr GPU-Takt hilft in dieser Szene deshalb nicht. Bei normalem Takt bremst der Grafikchip.
 
 ### Wenn Zombies getroffen werden
 
-Jeder Treffer löst Effekte, Treffertests, Skripte und Statistik auf einmal aus. Deshalb fallen die FPS, sobald ein Schuss trifft, schon bei einem einzelnen Zombie. Bei 700/850 MHz kostete das mit Version 17 noch 1,2 ms je Bild, mit Version 18 sind es 0,9 ms. Während der Treffer sind das 62 statt 61 FPS (für die Messung war die 60-FPS-Grenze des Spiels aufgehoben). Bei 500/650 MHz ist dieser Gewinn noch nicht belegt, dort widersprachen sich die Messungen. Der Rest verteilt sich auf sehr viele kleine Rechenschritte.
+Jeder Treffer löst Effekte, Treffertests, Skripte und Statistik auf einmal aus. Deshalb fallen die FPS, sobald ein Schuss trifft, schon bei einem einzelnen Zombie. Der größte Einzelposten sind die Blut- und Einschlageffekte, beim Dauerfeuer kommt die Anzeige von Punkten und Munition dazu.
+
+| Ein Zombie unter Beschuss | Original, normal | Patch, normal | Original, übertaktet | Patch, übertaktet |
+|---|---|---|---|---|
+| Freie Stelle der Karte | 48 FPS | **54 FPS** | 48 FPS | **67 FPS** |
+| Aufwendige Stelle der Karte | 39 FPS | **41 FPS** | 43 FPS | **54 FPS** |
+
+Gemessen mit Version 18, die 60-FPS-Grenze des Spiels war dafür aufgehoben.
 
 ### Echte Partie, erste Runden, 700/850 MHz
 
@@ -43,11 +50,11 @@ Mit Patch (Version 16) im Schnitt **55 FPS**: 60 FPS in ruhigen Szenen, etwa 48 
 
 ### Bildqualität
 
-Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit einer vollen Zombie-Horde direkt vor der Kamera. Unterschiede gibt es nur an einzelnen Bildpunkten. Mit bloßem Auge sind sie nicht zu sehen, und zwischen zwei Bildern des Originals sind sie ähnlich groß. Auflösung, Texturen und Effekte bleiben, wie sie sind. Verglichen wurde Version 17, am Zeichnen hat sich seitdem nichts geändert.
+Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit einer vollen Zombie-Horde direkt vor der Kamera. Unterschiede gibt es nur an einzelnen Bildpunkten. Mit bloßem Auge sind sie nicht zu sehen, und zwischen zwei Bildern des Originals sind sie ähnlich groß. Auflösung, Texturen und Effekte bleiben, wie sie sind. Seit Version 19 werden außerdem die Zeichenprogramme der Effekte gekürzt. In eingefrorenen Szenen unterscheiden sich dadurch 100 bis 1.200 der 691.200 Bildpunkte, rund neun von zehn davon um höchstens zwei von 255 Farbstufen und keiner um mehr als elf. Zwischen zwei Bildern ohne diese Änderung sind es ähnlich viele.
 
 ## Was wird verändert?
 
-- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. Darin sind 562 Stellen geändert, dazu kommen knapp 20 KB eigener Code.
+- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. Darin sind 590 Stellen geändert, dazu kommen rund 28 KB eigener Code.
 - Karten, Texturen, Modelle und Sounds bleiben unverändert.
 - Zum Spielen ist kein Plugin nötig. Ein eigenes SPRX gibt es nur als Messwerkzeug für die Entwicklung.
 - In diesem Repo liegen keine Spieldateien. Der fertige Patcher soll die EBOOT aus dem eigenen Spiel umbauen.
@@ -55,6 +62,8 @@ Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit eine
 Woher der Gewinn kommt:
 
 - Zombies und andere Figuren werden auf dem Grafikchip mit deutlich weniger Rechenschritten gezeichnet.
+- Die Zeichenprogramme von Blut, Rauch, Feuer und Regen werden kurz vor dem Zeichnen auf einer SPE um überflüssige Rechenschritte gekürzt.
+- Der Grafikchip bearbeitet weniger Bildpunkte gleichzeitig und muss Texturen dadurch seltener mehrfach laden.
 - Der Hauptthread der CPU arbeitet weiter, statt auf andere Prozessoren zu warten.
 - Programmteile, die auf andere warten, schlafen nicht mehr länger als nötig und verlieren dabei nicht mehr ihren Vorrang.
 - Verdeckte Bildteile werden früher aussortiert.
@@ -114,32 +123,41 @@ GPU/VRAM clocks: "stock" is 500/650 MHz, "overclocked" is 700/850 MHz.
 
 | Situation | Original, stock | Patch, stock | Original, overclocked | Patch, overclocked |
 |---|---|---|---|---|
-| Standing | 32.1 FPS | **41.6 FPS** | 35.1 FPS | **49.6 FPS** |
-| Shooting | 34.5 FPS | **40.7 FPS** | 33.8 FPS | **47.7 FPS** |
-| Walking | 32.3 FPS | **41.2 FPS** | 34.5 FPS | **48.8 FPS** |
-| Looking around | 39.3 FPS | **49.9 FPS** | 37.9 FPS | **53.0 FPS** |
-| **Average** | 34.3 FPS | **43.0 FPS (+25%)** | 35.3 FPS | **49.7 FPS (+41%)** |
+| Standing | 32.1 FPS | **41.9 FPS** | 35.1 FPS | **48.6 FPS** |
+| Shooting | 34.5 FPS | **42.8 FPS** | 33.8 FPS | **46.3 FPS** |
+| Walking | 32.3 FPS | **43.1 FPS** | 34.5 FPS | **48.0 FPS** |
+| Looking around | 39.3 FPS | **50.1 FPS** | 37.9 FPS | **52.5 FPS** |
+| **Average** | 34.3 FPS | **44.3 FPS (+29%)** | 35.3 FPS | **48.7 FPS (+38%)** |
 
-Averages of four runs each with version 18. The patch gains about 9 FPS at stock clocks and about 14 FPS overclocked. Overclocking alone gains only about 1 FPS.
+Averages of four runs each with version 19. "Shooting" means single shots here, constant fire is in the next table. The patch gains about 10 FPS at stock clocks and about 13 FPS overclocked. Overclocking alone gains only about 1 FPS. The average moves by about 1 FPS from match to match: version 18 reached 49.7 FPS overclocked, but switched directly within the same match, versions 18 and 19 are equally fast there.
 
-**Hardest scene: minigun into the full horde, 700/850 MHz**
+**Hardest scene: minigun into the full horde**
 
-| Situation | Original | Patch |
-|---|---|---|
-| Full horde on screen, not shooting | 37.2 FPS | **50.8 FPS** |
-| Continuous minigun fire ("Death Machine") into the horde | 30.4 FPS | **37.3 FPS** |
+| Situation | Original, stock | Patch, stock | Original, overclocked | Patch, overclocked |
+|---|---|---|---|---|
+| Full horde on screen, not shooting | 32.4 FPS | **43.2 FPS (+33%)** | 38.8 FPS | **51.2 FPS (+32%)** |
+| Continuous minigun fire ("Death Machine") | 27.1 FPS | **36.1 FPS (+33%)** | 28.6 FPS | **38.3 FPS (+34%)** |
 
-Here the CPU is the limit and the graphics chip waits for it, so raising the GPU clock even further does not help in this scene. (Measured with version 17. The parts added in version 18 make no measurable difference in this scene.)
+Averages of five runs each in round 20, original and version 19 measured on the same day. Overclocked, the CPU is the limit here and the graphics chip waits for it, so raising the GPU clock even further does not help in this scene. At stock clocks the graphics chip is the limit.
 
-**When zombies are hit:** every hit triggers effects, hit tests, scripts and statistics at once. That is why the frame rate drops the moment a shot connects, even with a single zombie. At 700/850 MHz this cost 1.2 ms per frame with version 17 and costs 0.9 ms with version 18. While hits land, that is 62 instead of 61 FPS (the 60 FPS cap was lifted for this measurement). This gain is not confirmed at 500/650 MHz yet, where the measurements contradicted each other. The rest is spread over a very large number of small calculations.
+**When zombies are hit**
+
+Every hit triggers effects, hit tests, scripts and statistics at once. That is why the frame rate drops the moment a shot connects, even with a single zombie. The largest single part are the blood and impact effects. Under continuous fire, the points and ammo display adds to it.
+
+| One zombie under fire | Original, stock | Patch, stock | Original, overclocked | Patch, overclocked |
+|---|---|---|---|---|
+| Open spot on the map | 48 FPS | **54 FPS** | 48 FPS | **67 FPS** |
+| Demanding spot on the map | 39 FPS | **41 FPS** | 43 FPS | **54 FPS** |
+
+Measured with version 18, with the 60 FPS cap of the game lifted.
 
 **Real match, first rounds, 700/850 MHz:** 55 FPS on average with the patch (version 16), 60 FPS in calm scenes, about 48 to 50 FPS with many zombies on screen.
 
-**Image quality:** still frames with and without the patch were compared pixel by pixel, including a full horde of zombies right in front of the camera. Only single pixels differ. The differences are invisible to the eye and similar in size to those between two frames of the original. Resolution, textures and effects stay as they are. Version 17 was used for the comparison, and nothing about the drawing has changed since.
+**Image quality:** still frames with and without the patch were compared pixel by pixel, including a full horde of zombies right in front of the camera. Only single pixels differ. The differences are invisible to the eye and similar in size to those between two frames of the original. Resolution, textures and effects stay as they are. Since version 19 the drawing programs of the effects are shortened as well. In frozen scenes, 100 to 1,200 of the 691,200 pixels differ because of that, about nine out of ten of them by no more than two of 255 colour steps and none by more than eleven. Between two frames without this change the number is similar.
 
 ### What is changed?
 
-- Only one file: the `EBOOT.BIN` of Zombies mode. 562 places are changed and just under 20 KB of own code is added.
+- Only one file: the `EBOOT.BIN` of Zombies mode. 590 places are changed and about 28 KB of own code is added.
 - Maps, textures, models and sounds are untouched.
 - No plugin is needed to play. There is an SPRX, but only as a measuring tool for development.
 - This repository contains no game files. The finished patcher is meant to modify the EBOOT of your own copy.
@@ -147,6 +165,8 @@ Here the CPU is the limit and the graphics chip waits for it, so raising the GPU
 Where the gain comes from:
 
 - Zombies and other characters take far fewer steps to draw on the graphics chip.
+- The drawing programs for blood, smoke, fire and rain are stripped of needless steps by an SPE right before drawing.
+- The graphics chip works on fewer pixels at the same time, so it has to reload textures less often.
 - The CPU's main thread keeps working instead of waiting for other processors.
 - Threads that have to wait no longer sleep longer than needed and no longer lose their priority.
 - Hidden parts of the picture are rejected earlier.
