@@ -1,0 +1,31 @@
+{
+ "note": "r2_rays map + pbox",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "rmap": {
+   "files": [
+    "build/wf1/attack_r2_main/parts/map.S"
+   ],
+   "places": [
+    [
+     "59a8a8",
+     "f821fed1",
+     "b t_tree"
+    ]
+   ]
+  },
+  "rpbox": {
+   "files": [
+    "build/wf1/r2_rays/parts/pbox.S"
+   ],
+   "places": [
+    [
+     "966828",
+     "f821ffb1",
+     "b t_box"
+    ]
+   ]
+  }
+ }
+}

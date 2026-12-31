@@ -1,0 +1,3 @@
+const u32 frest_t[32] = { 0x7FFBE0, 0x7F87A6, 0x70EF72, 0x708B40, 0x638B12, 0x633AEA, 0x5792C4, 0x574AA0, 0x4CCA7E, 0x4C9262, 0x430A44, 0x42D62A, 0x3A2E12, 0x39FDFA, 0x3215E4, 0x31F1D2, 0x2AA9BE, 0x2A85AC, 0x23D59A, 0x23BD8E, 0x1D8576, 0x1D8576, 0x17AD5A, 0x17AD5A, 0x124543, 0x124543, 0x0D392D, 0x0D392D, 0x08851A, 0x08851A, 0x041D07, 0x041D07 };
+double tz_add(double a, double b) {      /* a + b rounded to zero (error free sum, then one step back when it was rounded away from zero) */
+    double s = a + b, bb = s - a, e = (a - (s - bb)) + (b - bb); u64 u; if (e != 0 && ((e < 0) == (s > 0))) { memcpy(&u, &s, 8); u--; memcpy(&s, &u, 8); } return s; }

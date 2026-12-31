@@ -1,0 +1,5 @@
+"""t_two.py [build]: two and more jobs of r_draw_lit one behind the other in one local store WITHOUT loading the program again (the job kernel does that), random numbers behind the variables between them: the same commands as with a fresh program"""
+import sys, os; A = sys.argv[1:]; sys.argv = ['x', A[0] if A else 'bo3zmt35s']; from t_build import *
+m = Mem(); base = program(); im, B, other = part(H + 'pc/live/part.json'); pc = [b for a, b in B if a == 0xd42000][0]; pc += bytes(-len(pc) % 16); posb = m.u(0x1967880 + 108) + 16; W = [(0xd42000, pc), (WORK, P32(0, posb, (DST - 0x30000000) | 0x80000000, 0))]; tag = 'nt35s'
+C = [dict(fd=fd, kind=k, put=W) for fd, k in ((0x1997400, 19), (0x1a8ac80, 19), (0x1997400, 14), (0x1997400, 19), (0x1a8ac80, 14), (0x1a8ac80, 19))]
+f = lambda x: [(w, v) for _, w, v in follow2(x)]; a = multi(tag, im, C, m); b = multi(tag, im, [dict(c, noload=i > 0) for i, c in enumerate(C)], m); print('jobs', len(C), 'the same commands as with a fresh program:', [f(x) == f(y) for x, y in zip(a, b)], 'list 14 as the original job:', [f(x) == f(y) for x, y in zip(multi('ot35s', base, [C[2], C[4]], m), [a[2], a[4]])])

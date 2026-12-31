@@ -1,0 +1,19 @@
+{
+ "note": "r_add_bsp: new main loop (spe_ents). One word: program address in the module record 1cc5700+12",
+ "at": "da0000",
+ "work": "2c9e200",
+ "parts": {
+  "bsp": {
+   "files": [
+    "build/wf1/spe_ents/live2/bsp.S"
+   ],
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "bsp"
+  ]
+ }
+}

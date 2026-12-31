@@ -1,0 +1,44 @@
+{
+ "note": "r2_waitdraw A4: no garbage collection of the effects in the SPE programs fx_update, fx_update_remaining, fx_update_portalled, fx_spawn (first word of their function = bi r0, addresses of version 19); fx_post_update does it in the same picture on the PPE, now directly in front of the sorting (28ee30), so the order of the effects is the same as after the collection on the SPE; the loop of 281d50 fetches the states of the effects ahead",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "fxgc": {
+   "files": [
+    "build/wf1/r2_waitdraw/gc/gc.S"
+   ],
+   "places": [
+    [
+     "d334d8",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d632d0",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d4a720",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d7b9f0",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "28ee30",
+     "4bff2881",
+     "bl gc_sort"
+    ],
+    [
+     "281e08",
+     "33deffff",
+     "b gc_pf"
+    ]
+   ]
+  }
+ }
+}

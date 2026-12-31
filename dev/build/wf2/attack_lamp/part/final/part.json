@@ -1,0 +1,34 @@
+{
+ "note": "CHECKED AND CORRECTED (attack_lamp): the shadow maps of the lamps stay in the chip while nothing in their light moves (step 9), form for the patch: one place, code and work memory may lie anywhere (work memory: 3,968 bytes that are zero at the start of the game, word 0 = 1 switches it on). Idea and first form: sim. Not together with the mode 'early clear of the lamp maps' of sim/flip. Words: 0 switch (1 on, 0 as the game), 1 maps kept, 2 maps drawn, 3 last reason.",
+ "at": "dbe000",
+ "work": "2c9c000",
+ "final": true,
+ "parts": {
+  "lamps": {
+   "files": [
+    "build/wf2/attack_lamp/part/keep.S",
+    "build/wf2/attack_lamp/part/keep.c"
+   ],
+   "defs": {
+    "LK": "work+0"
+   },
+   "zero": 3968,
+   "final": {
+    "LK": 1
+   },
+   "places": [
+    [
+     "3dc198",
+     "4bff1b9d",
+     "bl .lk_link"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "lamps"
+  ]
+ }
+}

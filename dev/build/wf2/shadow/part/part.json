@@ -1,0 +1,3 @@
+{"at": "d15580", "work": "2c96300",
+ "parts": {"join": {"files": ["build/wf2/shadow/part/join.S"], "places": [["bc9ed4", "0838078a", "0823c78a"]]}},
+ "variants": {"0": [], "1": ["join"]}}

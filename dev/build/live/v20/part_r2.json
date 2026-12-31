@@ -1,0 +1,184 @@
+{
+ "note": "r2_main sys, spin, lob, ev3, med, lists + fig (r2_rays) + occ (r2_server)",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "fig": {
+   "files": [
+    "build/wf1/r2_rays/parts/fig.S"
+   ],
+   "places": [
+    [
+     "5efca4",
+     "480410d1",
+     "b h_fsv"
+    ],
+    [
+     "191eb4",
+     "4849eec1",
+     "b h_fcl"
+    ]
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "zero": 10240
+  },
+  "occ": {
+   "files": [
+    "build/wf1/r2_server/final/occ.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "3ee718",
+     "3c6000e1",
+     "b oc_loop"
+    ]
+   ]
+  },
+  "r2_sys": {
+   "files": [
+    "build/wf1/r2_main/parts/sys.S"
+   ],
+   "defs": {
+    "KW": "work+0",
+    "PADT": "0x2c96050"
+   },
+   "zero": 192,
+   "places": [
+    [
+     "40f5d8",
+     "4862afdd",
+     "bl cb_real"
+    ],
+    [
+     "58ef8c",
+     "484ab629",
+     "bl cb_lim"
+    ],
+    [
+     "4c6390",
+     "48574225",
+     "bl cb_lim"
+    ],
+    [
+     "61e53c",
+     "f821ff71",
+     "b w0"
+    ],
+    [
+     "5d63a0",
+     "f821ff81",
+     "b ev"
+    ],
+    [
+     "58c08c",
+     "484adc29",
+     "bl act"
+    ],
+    [
+     "58c10c",
+     "484adba9",
+     "bl act"
+    ],
+    [
+     "58c9d0",
+     "484ad285",
+     "bl pst"
+    ],
+    [
+     "58bff8",
+     "484adcbd",
+     "bl act"
+    ],
+    [
+     "4ca23c",
+     "48488fcd",
+     "bl tim"
+    ],
+    [
+     "4c9f54",
+     "484892b5",
+     "bl tim"
+    ]
+   ]
+  },
+  "r2_spin": {
+   "files": [
+    "build/wf1/r2_main/parts/spin.S"
+   ],
+   "places": [
+    [
+     "282acc",
+     "48353615",
+     "bl sp_fx"
+    ],
+    [
+     "633c88",
+     "4bfa2459",
+     "bl sp_tr"
+    ]
+   ]
+  },
+  "r2_lob": {
+   "files": [
+    "build/wf1/r2_main/parts/lob.S"
+   ],
+   "places": [
+    [
+     "5102a4",
+     "4bfffc11",
+     "bl lob"
+    ]
+   ]
+  },
+  "r2_ev3": {
+   "files": [
+    "build/wf1/r2_main/p2/ev3.S"
+   ],
+   "places": [
+    [
+     "5d698c",
+     "f821ff81",
+     "b ev3"
+    ]
+   ]
+  },
+  "r2_med": {
+   "files": [
+    "build/wf1/r2_main/p2/med.S"
+   ],
+   "places": [
+    [
+     "10bf44",
+     "4bfffd55",
+     "bl med"
+    ],
+    [
+     "10bf88",
+     "4bfffd11",
+     "bl med"
+    ]
+   ]
+  },
+  "r2_lists": {
+   "files": [
+    "build/wf1/r2_main/p2/lists_stub.S",
+    "build/wf1/r2_main/p2/lists.c"
+   ],
+   "places": [
+    [
+     "3e8954",
+     "3a800000",
+     "b ls_sun"
+    ],
+    [
+     "3e8e30",
+     "3a600000",
+     "b ls_cam"
+    ]
+   ]
+  }
+ }
+}

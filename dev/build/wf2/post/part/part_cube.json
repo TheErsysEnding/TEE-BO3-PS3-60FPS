@@ -1,0 +1,13 @@
+{
+ "at": "d38000",
+ "work": "2c9d000",
+ "parts": {
+  "cube": {
+   "files": ["build/wf2/post/part/cube.S"],
+   "defs": {"CUBEW": "work+0"},
+   "zero": 416,
+   "places": [["3d488c", "4800711d", "bl cube_draw"]]
+  }
+ },
+ "variants": {"0": [], "1": ["cube"]}
+}

@@ -1,0 +1,24 @@
+{
+ "at": "dba400",
+ "work": "2c9e800",
+ "parts": {
+  "r2_np2": {
+   "files": [
+    "build/wf1/r2_main/p3/small.S"
+   ],
+   "places": [
+    [
+     "dc8244",
+     "480000e1",
+     "bl np_due"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "r2_np2"
+  ]
+ }
+}

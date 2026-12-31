@@ -1,0 +1,258 @@
+{
+ "note": "both parts with the repair of attack_nd (ndz_want asks the lists 3, 4, 5, 10, 11, 12 too)",
+ "at": "d56800",
+ "work": "2c9ef80",
+ "parts": {
+  "fxl": {
+   "files": [
+    "build/wf2/fx/lit/pc/fxl.S",
+    "build/wf2/fx/lit/pc/cldset.c"
+   ],
+   "defs": {
+    "CLW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "b991b0",
+     "40800005",
+     "330174cf"
+    ],
+    [
+     "b991b4",
+     "126d3f96",
+     "40800005"
+    ],
+    [
+     "b992d4",
+     "230026a2",
+     "33317ecf"
+    ],
+    [
+     "b99330",
+     "1c0228cd",
+     "3331774f"
+    ],
+    [
+     "b99334",
+     "12000e14",
+     "1c0228cd"
+    ],
+    [
+     "b99d4c",
+     "original",
+     "3300014f"
+    ],
+    [
+     "b99d50",
+     "original",
+     "32000880"
+    ],
+    [
+     "b99d54",
+     "original",
+     "33ae5fce"
+    ],
+    [
+     "b99d58",
+     "original",
+     "33800703"
+    ],
+    [
+     "b99d5c",
+     "original",
+     "415c5c87"
+    ],
+    [
+     "b99d60",
+     "original",
+     "40888004"
+    ],
+    [
+     "b99d64",
+     "original",
+     "43a00005"
+    ],
+    [
+     "b99d68",
+     "original",
+     "4088c806"
+    ],
+    [
+     "b99d6c",
+     "original",
+     "1801c183"
+    ],
+    [
+     "b99d70",
+     "original",
+     "210001ce"
+    ],
+    [
+     "b99d74",
+     "original",
+     "330b1480"
+    ],
+    [
+     "b99d78",
+     "original",
+     "00400000"
+    ],
+    [
+     "b99d7c",
+     "original",
+     "32302080"
+    ],
+    [
+     "b99d80",
+     "original",
+     "4020007f"
+    ],
+    [
+     "b99d84",
+     "original",
+     "00200000"
+    ],
+    [
+     "b99d88",
+     "original",
+     "4020007f"
+    ],
+    [
+     "b99d8c",
+     "original",
+     "00200000"
+    ],
+    [
+     "b99d90",
+     "original",
+     "b fxl_ref"
+    ],
+    [
+     "ce8970",
+     "original",
+     "1c2f3a3c"
+    ],
+    [
+     "ce8974",
+     "original",
+     "3407fa39"
+    ],
+    [
+     "ce8978",
+     "original",
+     "34001e3b"
+    ],
+    [
+     "ce897c",
+     "original",
+     "3b9d1cb9"
+    ],
+    [
+     "ce8980",
+     "original",
+     "3b8f1dbb"
+    ],
+    [
+     "ce8984",
+     "original",
+     "7c001cb9"
+    ],
+    [
+     "ce8988",
+     "original",
+     "0f395dbb"
+    ],
+    [
+     "ce898c",
+     "original",
+     "14081cb9"
+    ],
+    [
+     "ce89a4",
+     "7e0028b4",
+     "14079dbb"
+    ],
+    [
+     "ce89a8",
+     "56c01a33",
+     "082e5dbb"
+    ],
+    [
+     "ce89ac",
+     "220006b3",
+     "210006d1"
+    ],
+    [
+     "ce89e4",
+     "12001a1a",
+     "082ee8d1"
+    ],
+    [
+     "cea224",
+     "34002819",
+     "3fbd2a19"
+    ],
+    [
+     "cea2cc",
+     "7e002a06",
+     "14006a06"
+    ],
+    [
+     "cea2d8",
+     "22000204",
+     "23000204"
+    ],
+    [
+     "cea310",
+     "143fea45",
+     "14006a45"
+    ],
+    [
+     "cea484",
+     "34002822",
+     "40800022"
+    ]
+   ]
+  },
+  "ndz": {
+   "files": [
+    "build/wf2/post/nd/c/ndz_entry.S",
+    "build/wf2/attack_nd/nd/ndz.c",
+    "build/wf2/post/nd/c/ndz_hooks.S",
+    "build/wf2/post/nd/c/ndz_data.S"
+   ],
+   "defs": {
+    "NDZW": "work+0"
+   },
+   "zero": 1664,
+   "places": [
+    [
+     "24a86c",
+     "48ae8d99",
+     "bl .ndz_end"
+    ],
+    [
+     "3cdc78",
+     "57c307bc",
+     "bl .ndz_copy"
+    ],
+    [
+     "41f0d8",
+     "60000000",
+     "bl .ndz_views"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fxl",
+   "ndz"
+  ],
+  "2": [
+   "ndz"
+  ]
+ }
+}

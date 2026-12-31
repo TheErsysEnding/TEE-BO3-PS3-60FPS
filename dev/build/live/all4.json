@@ -1,0 +1,2050 @@
+{
+ "at": "d66000",
+ "work": "2c96600",
+ "final": true,
+ "parts": {
+  "attack_scene_a_post": {
+   "files": [
+    "@BO3@/build/live/src_all4/attack_scene_a_post__post.S"
+   ],
+   "defs": {
+    "POSTW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "e44ac",
+     "f821ff51",
+     "b post_job"
+    ],
+    [
+     "8e240",
+     "f821ff71",
+     "b post_srv"
+    ],
+    [
+     "e2e50",
+     "f821ff81",
+     "b post_own"
+    ]
+   ],
+   "final": {
+    "POSTW": "1"
+   }
+  },
+  "attack_scene_a_anim": {
+   "files": [
+    "@BO3@/build/live/src_all4/attack_scene_a_anim__anim.S",
+    "@BO3@/build/live/src_all4/attack_scene_a_anim__anim.c"
+   ],
+   "defs": {
+    "ANIMW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "16b87c",
+     "f821ff41",
+     "b .anim_all"
+    ]
+   ],
+   "final": {
+    "ANIMW": "1"
+   }
+  },
+  "scene_area": {
+   "files": [
+    "@BO3@/build/live/src_all4/scene_area__area.S"
+   ],
+   "defs": {
+    "AREAW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "1939b8",
+     "32f7ffff",
+     "b area_loop"
+    ],
+    [
+     "122e70",
+     "48070c7d",
+     "bl area_touch"
+    ]
+   ],
+   "final": {
+    "AREAW": 1
+   }
+  },
+  "scene_copy": {
+   "files": [
+    "@BO3@/build/live/src_all4/scene_copy__copy.S"
+   ],
+   "defs": {
+    "COPYW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "1536a0",
+     "7d462814",
+     "b copy_a"
+    ],
+    [
+     "1501a0",
+     "7c68d014",
+     "b copy_b"
+    ],
+    [
+     "1c8b98",
+     "7c694014",
+     "b copy_c"
+    ],
+    [
+     "41a31c",
+     "7c7d3014",
+     "b copy_d"
+    ],
+    [
+     "41de60",
+     "7c674014",
+     "b copy_e"
+    ],
+    [
+     "419f98",
+     "7c673014",
+     "b copy_f"
+    ],
+    [
+     "41c104",
+     "7c642814",
+     "b copy_g"
+    ],
+    [
+     "5c3f30",
+     "7c65f014",
+     "b copy_k"
+    ],
+    [
+     "9c080c",
+     "30e50184",
+     "b copy_h"
+    ]
+   ],
+   "final": {
+    "COPYW": 1
+   }
+  },
+  "leaf_draw_texuse": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_texuse__texuse.S"
+   ],
+   "places": [
+    [
+     "437560",
+     "f821ff11",
+     "b tx_use"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_box": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_box__box.S"
+   ],
+   "places": [
+    [
+     "3f1ad0",
+     "f821ff81",
+     "b oc_box"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_cell": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_cell__cell.S"
+   ],
+   "places": [
+    [
+     "3ea1ec",
+     "3cc00197",
+     "b ce_out"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_sort": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_sort__sort.S"
+   ],
+   "places": [
+    [
+     "3f1ce0",
+     "f821fec1",
+     "b so_rt"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_bsp": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_bsp__bsp.S"
+   ],
+   "defs": {
+    "BSPW": "work+0"
+   },
+   "zero": 512,
+   "places": [
+    [
+     "3e6d18",
+     "3c800198",
+     "b ce_bsp"
+    ]
+   ]
+  },
+  "leaf_draw_clip": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_clip__clip.S"
+   ],
+   "places": [
+    [
+     "3ebea8",
+     "f821fce1",
+     "b cl_poly"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_poly": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_draw_poly__poly2.S"
+   ],
+   "places": [
+    [
+     "3ebd38",
+     "489dbc48",
+     "b pc_poly"
+    ]
+   ],
+   "defs": {}
+  },
+  "attack_leaf_draw_texprio": {
+   "files": [
+    "@BO3@/build/live/src_all4/attack_leaf_draw_texprio__tex.S"
+   ],
+   "places": [
+    [
+     "437278",
+     "f821ff21",
+     "b tx_prio"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_box": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_box__box.S"
+   ],
+   "places": [
+    [
+     "5a4afc",
+     "f821ff71",
+     "b tr_box"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_start": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_start__start.S"
+   ],
+   "places": [
+    [
+     "59b4ac",
+     "4bfff3fd",
+     "bl tr_st1"
+    ],
+    [
+     "59e1a0",
+     "4bffc709",
+     "bl tr_st1"
+    ],
+    [
+     "193f24",
+     "4840849d",
+     "bl tr_st2"
+    ],
+    [
+     "59d468",
+     "4bffef59",
+     "bl tr_st2"
+    ],
+    [
+     "59db7c",
+     "4bffe845",
+     "bl tr_st2"
+    ]
+   ],
+   "defs": {
+    "W": "work+0"
+   },
+   "zero": 512
+  },
+  "leaf_trace_anim": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_anim__anim.S"
+   ],
+   "places": [
+    [
+     "637fd0",
+     "f821ff41",
+     "b tr_anim"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_mark": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_mark__mark.S"
+   ],
+   "places": [
+    [
+     "641dd8",
+     "3ca001cb",
+     "b tr_mark"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_upd": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_upd__upd.S"
+   ],
+   "places": [
+    [
+     "636a18",
+     "f821ff31",
+     "b tr_upd"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_time": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_trace_time__time.S"
+   ],
+   "places": [
+    [
+     "637c38",
+     "f821ff21",
+     "b tr_time"
+    ]
+   ],
+   "defs": {}
+  },
+  "prefetch_nopool": {
+   "files": [
+    "@BO3@/build/live/src_all4/prefetch_nopool__nopool.S"
+   ],
+   "places": [
+    [
+     "3f046c",
+     "48236ba5",
+     "bl nopool"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_parts": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_fig_parts__parts.S"
+   ],
+   "places": [
+    [
+     "b3ed8",
+     "f821ff41",
+     "b fig_parts"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_loop1": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_fig_loop1__loop1.S"
+   ],
+   "places": [
+    [
+     "e4c04",
+     "3ba00000",
+     "b fig_loop1"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_loop4": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_fig_loop4__loop4.S"
+   ],
+   "places": [
+    [
+     "e5710",
+     "603b0000",
+     "b fig_loop4"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_fx": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_fig_fx__fx.S"
+   ],
+   "places": [
+    [
+     "27955c",
+     "57230d7c",
+     "b fig_fx1"
+    ],
+    [
+     "279764",
+     "54a30d7c",
+     "b fig_fx2"
+    ],
+    [
+     "27fb90",
+     "7c7de814",
+     "b fig_fx3"
+    ],
+    [
+     "27fc8c",
+     "7ba32ea4",
+     "b fig_fx4"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_pre2": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_fig_pre2__pre2.S"
+   ],
+   "places": [
+    [
+     "d86a4",
+     "48cef6d0",
+     "b fig_d86"
+    ],
+    [
+     "14ffec",
+     "48c77e00",
+     "b fig_14f"
+    ]
+   ],
+   "defs": {}
+  },
+  "server_anim": {
+   "files": [
+    "@BO3@/build/live/src_all4/server_anim__anim_h.S",
+    "@BO3@/build/live/src_all4/server_anim__anim_c.S"
+   ],
+   "defs": {
+    "ANIMW": 0
+   },
+   "places": [
+    [
+     "63db88",
+     "4bffe539",
+     "bl an_dec"
+    ]
+   ]
+  },
+  "server_zero": {
+   "files": [
+    "@BO3@/build/live/src_all4/server_zero__zero.S"
+   ],
+   "defs": {
+    "ZEROW": 0
+   },
+   "places": [
+    [
+     "63bdf0",
+     "f821ffc1",
+     "b an_zero"
+    ]
+   ]
+  },
+  "server_sup": {
+   "files": [
+    "@BO3@/build/live/src_all4/server_sup__sup_h.S",
+    "@BO3@/build/live/src_all4/server_sup__sup_c.S"
+   ],
+   "defs": {
+    "SUPW": 0
+   },
+   "places": [
+    [
+     "9c60f0",
+     "f821ff61",
+     "b an_sup"
+    ]
+   ]
+  },
+  "server_sort": {
+   "files": [
+    "@BO3@/build/live/src_all4/server_sort__sort_h.S",
+    "@BO3@/build/live/src_all4/server_sort__sort_c.S"
+   ],
+   "defs": {
+    "SORTW": 0
+   },
+   "places": [
+    [
+     "73e564",
+     "4bfffc15",
+     "bl an_sort"
+    ]
+   ]
+  },
+  "leaf_srv_srv_run": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_run__run.S"
+   ],
+   "places": [
+    [
+     "328824",
+     "807a000c",
+     "b sr_run"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_time": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_time__time.S"
+   ],
+   "places": [
+    [
+     "3285cc",
+     "633e0000",
+     "b st_time"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_note": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_note__note.S"
+   ],
+   "places": [
+    [
+     "327090",
+     "f821ff61",
+     "b sn_note"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_hash": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_hash__hash.S"
+   ],
+   "places": [
+    [
+     "9ee1b8",
+     "f821ff81",
+     "b hs_get"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_nav": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_nav__nav.S"
+   ],
+   "places": [
+    [
+     "88d238",
+     "808f0000",
+     "b nv_loop"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_tree": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_tree__tree.S"
+   ],
+   "places": [
+    [
+     "19f748",
+     "f821ff81",
+     "b mt_take"
+    ],
+    [
+     "19f1c8",
+     "f821ff91",
+     "b mt_put"
+    ],
+    [
+     "19fb58",
+     "f821ff81",
+     "b mt_find"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_pose": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_pose__pose.S"
+   ],
+   "places": [
+    [
+     "63e720",
+     "7c2b0b78",
+     "b ps_start"
+    ],
+    [
+     "63ea14",
+     "3c600064",
+     "b ps_fill"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_slot": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_slot__slot.S"
+   ],
+   "places": [
+    [
+     "6d71cc",
+     "8983000e",
+     "b sl_next"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_srv_srv_scan": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_srv_srv_scan__scan.S"
+   ],
+   "places": [
+    [
+     "4a8c1c",
+     "7bf80020",
+     "b sc_next"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_hud_settle": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_hud_settle__settle.S"
+   ],
+   "places": [
+    [
+     "7af160",
+     "f821ff51",
+     "b st_entry"
+    ],
+    [
+     "7af280",
+     "613a0000",
+     "b st_right"
+    ],
+    [
+     "7af32c",
+     "613a0000",
+     "b st_left"
+    ],
+    [
+     "9c6ce0",
+     "e8010090",
+     "b st_fetch"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_hud_arrange": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_hud_arrange__arrange.S"
+   ],
+   "places": [
+    [
+     "795c64",
+     "f821ff61",
+     "b ar_walk"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_hud_draw": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_hud_draw__draw.S"
+   ],
+   "places": [
+    [
+     "796e40",
+     "f821fcc1",
+     "b dr_walk"
+    ],
+    [
+     "7978ac",
+     "837b00b0",
+     "b dr_end"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_sys_lock": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_lock__lock.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "5ad828",
+     "f821ff81",
+     "b lk_in"
+    ],
+    [
+     "5ad8cc",
+     "f821ff81",
+     "b lk_out"
+    ],
+    [
+     "1af354",
+     "483fe4d5",
+     "bl lk_in"
+    ],
+    [
+     "6e33a0",
+     "4beca489",
+     "bl lk_in"
+    ],
+    [
+     "1af528",
+     "483fe301",
+     "bl lk_in"
+    ],
+    [
+     "6e25c8",
+     "4becb261",
+     "bl lk_in"
+    ],
+    [
+     "1a00e0",
+     "4840d749",
+     "bl lk_in"
+    ],
+    [
+     "43ec8c",
+     "4816eb9d",
+     "bl lk_in"
+    ],
+    [
+     "1b0014",
+     "483fd815",
+     "bl lk_in"
+    ],
+    [
+     "19ff7c",
+     "4840d8ad",
+     "bl lk_in"
+    ],
+    [
+     "5c7cb4",
+     "4bfe5b75",
+     "bl lk_in"
+    ],
+    [
+     "6e1328",
+     "4becc501",
+     "bl lk_in"
+    ],
+    [
+     "19fa14",
+     "4840de15",
+     "bl lk_in"
+    ],
+    [
+     "1b768c",
+     "483f619d",
+     "bl lk_in"
+    ],
+    [
+     "1b7610",
+     "483f6219",
+     "bl lk_in"
+    ],
+    [
+     "c647c",
+     "484e73ad",
+     "bl lk_in"
+    ],
+    [
+     "1a0048",
+     "4840d7e1",
+     "bl lk_in"
+    ],
+    [
+     "6e35a4",
+     "4beca285",
+     "bl lk_in"
+    ],
+    [
+     "1ada44",
+     "483ffde5",
+     "bl lk_in"
+    ],
+    [
+     "57d484",
+     "480303a5",
+     "bl lk_in"
+    ],
+    [
+     "42db70",
+     "4817fcb9",
+     "bl lk_in"
+    ],
+    [
+     "6e349c",
+     "4beca38d",
+     "bl lk_in"
+    ],
+    [
+     "2ad084",
+     "483007a5",
+     "bl lk_in"
+    ],
+    [
+     "247920",
+     "48365f09",
+     "bl lk_in"
+    ],
+    [
+     "1ae430",
+     "483ff3f9",
+     "bl lk_in"
+    ],
+    [
+     "6e249c",
+     "4becb38d",
+     "bl lk_in"
+    ],
+    [
+     "1af39c",
+     "483fe531",
+     "bl lk_out"
+    ],
+    [
+     "6e264c",
+     "4becb281",
+     "bl lk_out"
+    ],
+    [
+     "1af570",
+     "483fe35d",
+     "bl lk_out"
+    ],
+    [
+     "1a0134",
+     "4840d799",
+     "bl lk_out"
+    ],
+    [
+     "1b005c",
+     "483fd871",
+     "bl lk_out"
+    ],
+    [
+     "6e3428",
+     "4beca4a5",
+     "bl lk_out"
+    ],
+    [
+     "19ffd0",
+     "4840d8fd",
+     "bl lk_out"
+    ],
+    [
+     "19fa84",
+     "4840de49",
+     "bl lk_out"
+    ],
+    [
+     "43ed14",
+     "4816ebb9",
+     "bl lk_out"
+    ],
+    [
+     "5c7e20",
+     "4bfe5aad",
+     "bl lk_out"
+    ],
+    [
+     "1b76d4",
+     "483f61f9",
+     "bl lk_out"
+    ],
+    [
+     "1a0088",
+     "4840d845",
+     "bl lk_out"
+    ],
+    [
+     "2ad0cc",
+     "48300801",
+     "bl lk_out"
+    ],
+    [
+     "1ae478",
+     "483ff455",
+     "bl lk_out"
+    ],
+    [
+     "1b7658",
+     "483f6275",
+     "bl lk_out"
+    ]
+   ]
+  },
+  "leaf_sys_strrel": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_strrel__strrel.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "1af344",
+     "30610070",
+     "b sr_a"
+    ],
+    [
+     "1af514",
+     "83be0000",
+     "b sr_b"
+    ],
+    [
+     "1b0008",
+     "3061007c",
+     "b sr_c"
+    ],
+    [
+     "1b7548",
+     "480000a0",
+     "b sr_d"
+    ]
+   ]
+  },
+  "leaf_sys_jobadd": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_jobadd__jobadd.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "61e378",
+     "f821ff91",
+     "b ja_378"
+    ],
+    [
+     "61e210",
+     "f821fed1",
+     "b ja_210"
+    ],
+    [
+     "61e514",
+     "f821ff91",
+     "b ja_514"
+    ],
+    [
+     "61e3a0",
+     "f821fed1",
+     "b ja_3a0"
+    ]
+   ]
+  },
+  "leaf_sys_find": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_find__find.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "6356c4",
+     "f821ff01",
+     "b fd_find"
+    ]
+   ]
+  },
+  "leaf_sys_weap": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_weap__weap.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "60684",
+     "f821ff61",
+     "b wp_list"
+    ]
+   ]
+  },
+  "leaf_sys_dvar": {
+   "files": [
+    "@BO3@/build/live/src_all4/leaf_sys_dvar__dvar.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "621bd0",
+     "f821ff81",
+     "b dv_int"
+    ],
+    [
+     "621dd8",
+     "f821ff81",
+     "b dv_flt"
+    ]
+   ]
+  },
+  "fire_pose": {
+   "files": [
+    "@BO3@/build/live/src_all4/fire_pose__pose.S"
+   ],
+   "places": [
+    [
+     "630100",
+     "f821ff41",
+     "b .pb_hit"
+    ],
+    [
+     "630d74",
+     "f821ff51",
+     "b .pb_geo"
+    ],
+    [
+     "5efcb4",
+     "4bd9c211",
+     "bl h_svpose"
+    ],
+    [
+     "116a8c",
+     "4851c779",
+     "bl .pb_par"
+    ],
+    [
+     "191ec8",
+     "4bf84b59",
+     "bl h_clpose"
+    ]
+   ],
+   "defs": {
+    "WORK": "work+0",
+    "SWITCH": 1,
+    "STAT": 1
+   },
+   "zero": 8320
+  },
+  "fire_hit": {
+   "files": [
+    "@BO3@/build/live/src_all4/fire_hit__hit.S"
+   ],
+   "places": [
+    [
+     "630288",
+     "f821fbd1",
+     "b h_hit"
+    ],
+    [
+     "6305a4",
+     "7ac426e4",
+     "b h_bone"
+    ],
+    [
+     "9b57dc",
+     "f821ff41",
+     "b .hs_inv"
+    ]
+   ],
+   "defs": {
+    "WORK": "work+0",
+    "SWITCH": 1
+   },
+   "zero": 128
+  },
+  "fire_name": {
+   "files": [
+    "@BO3@/build/live/src_all4/fire_name__name.S"
+   ],
+   "places": [
+    [
+     "642310",
+     "606b0000",
+     "b nm_find"
+    ]
+   ],
+   "defs": {}
+  },
+  "fire_stat": {
+   "files": [
+    "@BO3@/build/live/src_all4/fire_stat__stat.S"
+   ],
+   "places": [
+    [
+     "5a4eb8",
+     "f821ff01",
+     "b .sb_trace"
+    ],
+    [
+     "5a4c14",
+     "3c800213",
+     "b h_node"
+    ],
+    [
+     "5a4308",
+     "e8010090",
+     "b h_build"
+    ]
+   ],
+   "defs": {
+    "WORK": "work+0",
+    "SWITCH": 1,
+    "STAT": 1,
+    "SIZE": 8960
+   },
+   "zero": 8960
+  },
+  "script_gsc": {
+   "files": [
+    "@BO3@/build/live/src_all4/script_gsc__gsc.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "1afb8c",
+     "786645e4",
+     "b gs_find"
+    ],
+    [
+     "1b08a4",
+     "f821ff51",
+     "b gs_rel"
+    ],
+    [
+     "1af7c0",
+     "f821ff51",
+     "b gs_unl"
+    ],
+    [
+     "1af9e8",
+     "f821ff51",
+     "b gs_clr"
+    ],
+    [
+     "1af48c",
+     "f821ff61",
+     "b gs_vr"
+    ],
+    [
+     "1af2e4",
+     "f821ff61",
+     "b gs_vv"
+    ],
+    [
+     "1b1b44",
+     "f821ff71",
+     "b gs_set"
+    ],
+    [
+     "1afc90",
+     "80c40004",
+     "b gs_inc"
+    ],
+    [
+     "1b170c",
+     "80c40004",
+     "b gs_incv"
+    ],
+    [
+     "1afeb8",
+     "f821ff71",
+     "b gs_get"
+    ],
+    [
+     "1b064c",
+     "f821ff51",
+     "b gs_fld"
+    ],
+    [
+     "1b12c4",
+     "f821ff71",
+     "b gs_new1"
+    ],
+    [
+     "1b1f14",
+     "f821ff71",
+     "b gs_new4"
+    ],
+    [
+     "1b21cc",
+     "f821ff71",
+     "b gs_new5"
+    ],
+    [
+     "1b206c",
+     "f821ff71",
+     "b gs_new3"
+    ],
+    [
+     "1b2554",
+     "f821ff71",
+     "b gs_newn"
+    ],
+    [
+     "1b1930",
+     "f821ff71",
+     "b gs_new2"
+    ],
+    [
+     "1aef04",
+     "f821ff51",
+     "b gs_alc"
+    ],
+    [
+     "1af1ac",
+     "f821ff81",
+     "b gs_a25"
+    ],
+    [
+     "1b11e4",
+     "f821ff81",
+     "b gs_a22"
+    ],
+    [
+     "1b0e04",
+     "f821ff81",
+     "b gs_thr"
+    ],
+    [
+     "1b10d4",
+     "f821ff71",
+     "b gs_thc"
+    ]
+   ]
+  },
+  "script_gsl": {
+   "files": [
+    "@BO3@/build/live/src_all4/script_gsl__loop.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "1bd988",
+     "807c0000",
+     "b gl_loop"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "2": [
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "3": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim"
+  ],
+  "4": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "5": [
+   "scene_area",
+   "scene_copy"
+  ],
+  "6": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "7": [
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly"
+  ],
+  "8": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "9": [
+   "attack_leaf_draw_texprio"
+  ],
+  "10": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "11": [
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time"
+  ],
+  "12": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "13": [
+   "prefetch_nopool"
+  ],
+  "14": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "15": [
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2"
+  ],
+  "16": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "17": [
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort"
+  ],
+  "18": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "19": [
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan"
+  ],
+  "20": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "21": [
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw"
+  ],
+  "22": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "23": [
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar"
+  ],
+  "24": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "script_gsc",
+   "script_gsl"
+  ],
+  "25": [
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat"
+  ],
+  "26": [
+   "attack_scene_a_post",
+   "attack_scene_a_anim",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_draw_poly",
+   "attack_leaf_draw_texprio",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_trace_time",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4",
+   "leaf_fig_fx",
+   "leaf_fig_pre2",
+   "server_anim",
+   "server_zero",
+   "server_sup",
+   "server_sort",
+   "leaf_srv_srv_run",
+   "leaf_srv_srv_time",
+   "leaf_srv_srv_note",
+   "leaf_srv_srv_hash",
+   "leaf_srv_srv_nav",
+   "leaf_srv_srv_tree",
+   "leaf_srv_srv_pose",
+   "leaf_srv_srv_slot",
+   "leaf_srv_srv_scan",
+   "leaf_hud_settle",
+   "leaf_hud_arrange",
+   "leaf_hud_draw",
+   "leaf_sys_lock",
+   "leaf_sys_strrel",
+   "leaf_sys_jobadd",
+   "leaf_sys_find",
+   "leaf_sys_weap",
+   "leaf_sys_dvar",
+   "fire_pose",
+   "fire_hit",
+   "fire_name",
+   "fire_stat"
+  ],
+  "27": [
+   "script_gsc",
+   "script_gsl"
+  ]
+ },
+ "groups": {
+  "attack_scene_a": 2,
+  "scene": 4,
+  "leaf_draw": 6,
+  "attack_leaf_draw": 8,
+  "leaf_trace": 10,
+  "prefetch": 12,
+  "leaf_fig": 14,
+  "server": 16,
+  "leaf_srv": 18,
+  "leaf_hud": 20,
+  "leaf_sys": 22,
+  "fire": 24,
+  "script": 26
+ }
+}

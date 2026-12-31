@@ -1,0 +1,29 @@
+{
+ "at": "d3c000",
+ "work": "2c9e000",
+ "parts": {
+  "fxp": {
+   "files": [
+    "build/wf2/attack_fx/c/fxp.c",
+    "build/wf2/attack_fx/c/fxp_data.S"
+   ],
+   "defs": {
+    "FXPW": "work+0"
+   },
+   "zero": 48,
+   "places": [
+    [
+     "24a86c",
+     "60000000",
+     "bl .fxp_end"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fxp"
+  ]
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "note": "shortened index lists for things that stand still (shadow maps), version of attack_shadow. Commands: words 2; wait 100; words 1; w32 2c9e980 1; wait 3000   (words 2 = installed but without effect; it must come first: the command writes page after page, the branches about 0.1 ms before the code they lead to). Then only the switch: w32 2c9e980 1 / 0. After 24 pictures the memory is free, after 1 to 2 seconds more all lists are made. Counters: r32 2c9e900 20 (32 words; word 2 = 3: ready, 9: given up; 8 lists made; 9, 10 triangles before / after; 13, 17, 21 short lists used in the last job of the far, near, lamp maps; 24 = 0, not 0: the game needs or needed nearly the whole command pool, comes back by itself after 900 calm pictures; 25 pictures; 27 room taken in this picture in units of 16 bytes, at most 12288; 28 largest use of a command pool so far). Way back: w32 2c9e980 0; wait 300; words 2; wait 100; words 0   (the waits are needed: the chip may still read lists of the last pictures)",
+ "at": "da0000",
+ "work": "2c9e900",
+ "parts": {
+  "cut": {
+   "files": [
+    "build/wf2/attack_shadow/part/live/cut.S"
+   ],
+   "defs": {
+    "HEAD": "work+0",
+    "SWITCH": "work+128"
+   },
+   "zero": 144,
+   "places": [
+    [
+     "40f8cc",
+     "7fc8292e",
+     "bl cut_pool"
+    ],
+    [
+     "bddf90",
+     "original",
+     "b cut_ref"
+    ],
+    [
+     "bddf94",
+     "original",
+     "3359fa80"
+    ],
+    [
+     "bddf98",
+     "original",
+     "30cd1802"
+    ],
+    [
+     "bddf9c",
+     "original",
+     "1834c102"
+    ],
+    [
+     "bddfa0",
+     "original",
+     "205a4b02"
+    ],
+    [
+     "bddfa4",
+     "original",
+     "321a5c00"
+    ],
+    [
+     "bddfa8",
+     "original",
+     "30cd1802"
+    ],
+    [
+     "bddfac",
+     "original",
+     "18210102"
+    ],
+    [
+     "bddfb0",
+     "original",
+     "205cdf02"
+    ],
+    [
+     "bddfb4",
+     "original",
+     "321a5a80"
+    ],
+    [
+     "bddfb8",
+     "original",
+     "30b3a24e"
+    ],
+    [
+     "bddfbc",
+     "original",
+     "415c5f4c"
+    ],
+    [
+     "bddfc0",
+     "original",
+     "4338004f"
+    ],
+    [
+     "bddfc4",
+     "original",
+     "4080004d"
+    ],
+    [
+     "bddfc8",
+     "original",
+     "1813274e"
+    ],
+    [
+     "bddfcc",
+     "original",
+     "409a004c"
+    ],
+    [
+     "bddfd0",
+     "original",
+     "408000cb"
+    ],
+    [
+     "bddfd4",
+     "original",
+     "4080204a"
+    ],
+    [
+     "bddfd8",
+     "original",
+     "21a0084f"
+    ],
+    [
+     "bddfdc",
+     "original",
+     "21a008cd"
+    ],
+    [
+     "bddfe0",
+     "original",
+     "21a0094e"
+    ],
+    [
+     "bddfe4",
+     "original",
+     "21a009cc"
+    ],
+    [
+     "bddfe8",
+     "original",
+     "21a00a4d"
+    ],
+    [
+     "bddfec",
+     "original",
+     "21a00aca"
+    ],
+    [
+     "bddff0",
+     "original",
+     "21a00b4b"
+    ],
+    [
+     "bddff4",
+     "original",
+     "21a00bcb"
+    ],
+    [
+     "bddff8",
+     "original",
+     "01a00c48"
+    ],
+    [
+     "bddffc",
+     "original",
+     "35002780"
+    ]
+   ]
+  },
+  "ways": {
+   "files": [
+    "build/wf2/attack_shadow/part/words.S"
+   ],
+   "places": [
+    [
+     "bcb1f4",
+     "337fae80",
+     "3325b400"
+    ],
+    [
+     "bcbd38",
+     "423d7c03",
+     "42ce9c03"
+    ],
+    [
+     "bcd458",
+     "337e4a00",
+     "33216a00"
+    ],
+    [
+     "bd7dd8",
+     "429dcc03",
+     "42ce9c83"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "cut",
+   "ways"
+  ],
+  "2": [
+   "cut"
+  ]
+ }
+}

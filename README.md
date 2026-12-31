@@ -103,6 +103,7 @@ Bitte nur offline spielen. Der Patch ist nur offline getestet, und online kann e
 ## Technik
 
 - BO3 fordert von sich aus schon alle sechs SPEs an. Mehr SPEs freizuschalten bringt also nichts. Die Bremse ist der Hauptthread der CPU (PPE), bei normalem Takt zusätzlich der Grafikchip.
+- Der Arbeitsstand von Version 20 (Quellcode, Messwerte, Plan) liegt in [dev](dev), der Einstieg ist [GEMINI.md](GEMINI.md). Ohne das eigene Spiel lässt er sich nicht bauen.
 - Die ursprüngliche Planung steht in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). Sie entstand vor den Messungen und ist an einigen Stellen überholt.
 
 ---
@@ -206,4 +207,5 @@ Please play offline only. The patch has only been tested offline, and going onli
 ### Technical notes
 
 - BO3 already requests all six SPEs by itself, so unlocking more SPEs gains nothing. The bottleneck is the CPU's main thread (PPE), plus the graphics chip at stock clocks.
+- The work in progress for version 20 (sources, measurements, plan; mostly German) is in [dev](dev), start with [GEMINI.md](GEMINI.md). It cannot be built without your own copy of the game.
 - The original plan (German) is in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). It was written before any measurements and is outdated in some places.

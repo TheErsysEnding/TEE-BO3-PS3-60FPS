@@ -1,0 +1,25 @@
+{
+ "at": "d40000",
+ "work": "2c9b900",
+ "parts": {
+  "link": {
+   "files": [
+    "build/wf1/r2_server/final/link.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "5eec80",
+     "f821fe61",
+     "b rl_link"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "link"
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "note": "own index lists of the figures, version 4 in the form of attack_order4, test in a running build that has version 3 built in; the words of the switch may be written in any order, no waiting and no v4prep.py needed. on: w32 1cc589c d69c00 ; w32 1cc57fc d6cd80   off (version 3): w32 1cc57fc b81e80 ; w32 1cc589c bde180   counters 2c9ee80 (work memory 2c9ee00..2c9ef00, for bo3zmt36s; the job programs are the same as for bo3zmt35s)",
+ "at": "d66000",
+ "work": "2c9ee00",
+ "parts": {
+  "figs4": {
+   "files": [
+    "build/wf2/attack_order4/live4/live4.S"
+   ],
+   "defs": {},
+   "zero": 256,
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "figs4"
+  ]
+ }
+}

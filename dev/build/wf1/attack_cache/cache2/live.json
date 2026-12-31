@@ -1,0 +1,35 @@
+{
+ "note": "attack_cache: BUILD=bo3zmt36s, the three words of the list of constant sets back to the original (words 1) against cache2 as built in (words 0)",
+ "at": "d43680",
+ "work": "2c9e200",
+ "parts": {
+  "setlist": {
+   "files": [
+    "build/wf1/attack_cache/cache2/none.S"
+   ],
+   "places": [
+    [
+     "2d4b424",
+     "1217ed98",
+     "120aa698"
+    ],
+    [
+     "2d4b484",
+     "3317e180",
+     "330a9a80"
+    ],
+    [
+     "2d4b4ac",
+     "33180e80",
+     "330b2380"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "setlist"
+  ]
+ }
+}

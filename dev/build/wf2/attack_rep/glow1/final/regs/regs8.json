@@ -1,0 +1,29 @@
+{
+ "note": "for the patch: 8 declared registers for the 4-tap passes (post, unchanged). Take the number that was fastest in the columns r4 to r32; no work memory",
+ "at": "d93800",
+ "work": "2c9ea00",
+ "parts": {
+  "regs": {
+   "files": [
+    "build/wf2/attack_rep/post2/regs.S"
+   ],
+   "defs": {
+    "NTAP": 8,
+    "NBLUR": 0
+   },
+   "places": [
+    [
+     "3d5470",
+     "48006539",
+     "bl reg_tap"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "regs"
+  ]
+ }
+}

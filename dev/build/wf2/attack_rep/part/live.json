@@ -1,0 +1,35 @@
+{
+ "note": "rep of mem, repaired by attack_rep: reports of the depth pass in the chip's own memory; the object commands and the jump always stand in one piece of the stream. Switch: 'w32 2c9e580 1' = chip, 0 = main memory as before",
+ "at": "d93000",
+ "work": "2c9e580",
+ "parts": {
+  "rep": {
+   "files": [
+    "build/wf2/attack_rep/part/rep.S"
+   ],
+   "defs": {
+    "REPW": "work+0",
+    "LIVE": 1
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3e57f0",
+     "f821ff81",
+     "b rep_list"
+    ],
+    [
+     "3ceb78",
+     "48059f15",
+     "bl rep_fill"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "rep"
+  ]
+ }
+}

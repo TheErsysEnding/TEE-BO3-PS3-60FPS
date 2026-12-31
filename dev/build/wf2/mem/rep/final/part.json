@@ -1,0 +1,7 @@
+{
+ "note": "reports of the depth pass in the chip's own memory (feed0000, byte 20000..7ffff), always on, no work memory; tested form: ../part/live.json",
+ "at": "d93400", "work": "2c9e180",
+ "parts": {"rep": {"files": ["build/wf2/mem/rep/rep.S"], "defs": {"LIVE": 0},
+  "places": [["3e57f0", "f821ff81", "b rep_list"], ["3ceb78", "48059f15", "bl rep_fill"]]}},
+ "variants": {"0": [], "1": ["rep"]}
+}

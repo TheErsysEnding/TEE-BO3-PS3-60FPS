@@ -1,0 +1,8 @@
+"""t_regw.py: the number of registers of our edge smoothing / colour correction changed by ONE word in the table of attack_post's part (as in the queue line with 'code d31998 / d31a18'): what the game's own function then writes for the chip"""
+import os, sys; os.environ['SUB'] = 'final/'; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1'); sys.argv = ['x']; sys.path[:0] = ['@BO3@/build/wf2/attack_post', '@BO3@/build/wf2/attack_post/fp', '@BO3@/build/wf2/post', '@BO3@/src']
+import chk; _f = chk.frompart; chk.frompart = lambda p: _f(p.replace('final/', ''))
+import importlib.util as iu; _s = iu.spec_from_file_location('atfix', '@BO3@/build/wf2/attack_post/t_fix.py'); _m = iu.module_from_spec(_s); _s.loader.exec_module(_m); globals().update({k: v for k, v in vars(_m).items() if not k.startswith('__')})
+t = T(); m = t.m; [t.pic() for _ in range(3)]; tab = SYM['fix_tab']; ctl = lambda q: [('%x' % x[1][0]) for x in q if x[0] & 0xfffc == 0x1d60]; a, b0 = t.pic(); print('now       ', ctl(b0), {n: t.head(n).hex() for n in ('cc', 'fx')})
+for fx, cc in ((0x0c, 3), (0x10, 4), (0x18, 6), (0x20, 8), (0x30, 0x10), (8, 3)):
+    m.w32(tab + 64 + 8, 0x0f040000 | cc << 8); m.w32(tab + 192 + 8, 0x0f040000 | fx << 8); a, b = t.pic(); a, c = t.pic()
+    same = len(b) == len(b0) and all(x == y or x[0] & 0xfffc == 0x1d60 for x, y in zip(b, b0)); print('   ', diff(b, c)) if b != c else None; print('fx %2d cc %2d' % (fx, cc), ctl(b), 'all other commands the same:', same, '| next picture the same:', b == c, '| programs', t.what('fx'), t.what('cc'), '| counters', [m.r32(W + 4 * i) for i in range(1, 4)])

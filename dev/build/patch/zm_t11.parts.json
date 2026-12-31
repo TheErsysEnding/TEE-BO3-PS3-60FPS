@@ -1,0 +1,141 @@
+{
+ "post": {
+  "at": "dca680",
+  "size": 1684,
+  "switch": {
+   "POSTW": "dca680"
+  },
+  "work": "",
+  "places": 3,
+  "sym": {
+   "L1\u00021": "dca70c",
+   "L16\u00021": "dcac98",
+   "L20\u00021": "dcacd0",
+   "L3\u00021": "dca9bc",
+   "L3\u00022": "dcaa60",
+   "L3\u00023": "dcab08",
+   "o_own": "dca898",
+   "o_post": "dca8a0",
+   "o_srv": "dca890",
+   "post_job": "dca8a8",
+   "post_own": "dca708",
+   "post_srv": "dca700",
+   "POSTW": "dca680"
+  }
+ },
+ "anim": {
+  "at": "dcad80",
+  "size": 2304,
+  "switch": {
+   "ANIMW": "dcad80"
+  },
+  "work": "",
+  "places": 1,
+  "sym": {
+   ".ahead": "dcae10",
+   ".anim_all": "dcafc8",
+   ".L110": "dcb08c",
+   ".L63": "dcb2bc",
+   ".L82": "dcb324",
+   ".L95": "dcb528",
+   ".o_anim": "dcae00",
+   ".o_step": "dcae08",
+   ".o_string": "dcae0c",
+   "ANIMW": "dcad80"
+  }
+ },
+ "texr": {
+  "at": "dcb680",
+  "size": 2384,
+  "switch": {
+   "TEXW": "dcb680"
+  },
+  "work": "",
+  "places": 2,
+  "sym": {
+   "bits": "dcbcc0",
+   "L13\u00021": "dcbf5c",
+   "L30\u00021": "dcbc48",
+   "L4\u00022": "dcbe04",
+   "L8\u00021": "dcb9e0",
+   "tex_mark": "dcbd40",
+   "tex_touch": "dcb740",
+   "TEXW": "dcb680",
+   "tk": "dcb700"
+  }
+ },
+ "area": {
+  "at": "dcc000",
+  "size": 848,
+  "switch": {
+   "AREAW": "dcc000"
+  },
+  "work": "",
+  "places": 2,
+  "sym": {
+   "area_loop": "dcc144",
+   "area_touch": "dcc080",
+   "AREAW": "dcc000",
+   "L4\u00021": "dcc230"
+  }
+ },
+ "copy": {
+  "at": "dcc380",
+  "size": 1728,
+  "switch": {
+   "COPYW": "dcc380"
+  },
+  "work": "",
+  "places": 9,
+  "sym": {
+   "copy_a": "dcc400",
+   "copy_b": "dcc568",
+   "copy_c": "dcc5a4",
+   "copy_d": "dcc744",
+   "copy_e": "dcc854",
+   "copy_f": "dcc788",
+   "copy_g": "dcc7cc",
+   "copy_h": "dcc898",
+   "copy_k": "dcc810",
+   "copy352": "dcc5e0",
+   "COPYW": "dcc380",
+   "L1\u00021": "dcc91c",
+   "vcopy": "dcc8f0"
+  }
+ },
+ "clear": {
+  "at": "dcca80",
+  "size": 272,
+  "switch": {
+   "CLRW": "dcca80"
+  },
+  "work": "",
+  "places": 1,
+  "sym": {
+   "clear": "dccb00",
+   "CLRW": "dcca80"
+  }
+ },
+ "body": {
+  "at": "dccc00",
+  "size": 576,
+  "switch": {
+   "BODYW": "dccc00"
+  },
+  "work": "",
+  "places": 2,
+  "sym": {
+   "body_ask": "dccc80",
+   "body_move": "dcccfc",
+   "BODYW": "dccc00"
+  }
+ },
+ "leaf": {
+  "at": "dcce80",
+  "size": 0,
+  "switch": {},
+  "work": "",
+  "places": 31,
+  "sym": {}
+ }
+}

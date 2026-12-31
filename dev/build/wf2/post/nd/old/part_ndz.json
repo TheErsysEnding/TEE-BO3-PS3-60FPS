@@ -1,0 +1,153 @@
+{
+ "note": "LIVE over bo3zmt35s: effect programs that read the depth buffer, no copy of it (step 23) when nobody needs it. After words 1 nothing changes until 'mcall d58000 n': n (hex) = 0 on, 1 off (as the build), 10 our programs but the copy is still made, 20 on with a wait before step 36, 8 on without marks per draw. words 2 = with fx's marks per draw (17 words of the job fx_draw).",
+ "at": "d58000",
+ "work": "2c9d000",
+ "parts": {
+  "ndz": {
+   "files": [
+    "build/wf2/post/nd/c/ndz_entry.S",
+    "build/wf2/post/nd/c/ndz.c",
+    "build/wf2/post/nd/c/ndz_hooks.S",
+    "build/wf2/post/nd/c/ndz_data.S"
+   ],
+   "defs": {
+    "NDZW": "work+0"
+   },
+   "zero": 1152,
+   "places": [
+    [
+     "24a86c",
+     "48ae8d99",
+     "bl .ndz_end"
+    ],
+    [
+     "3cdc78",
+     "57c307bc",
+     "bl .ndz_copy"
+    ],
+    [
+     "3ce7a0",
+     "807a0770",
+     "bl .ndz_key"
+    ],
+    [
+     "3d001c",
+     "63a30000",
+     "bl .ndz_bar"
+    ],
+    [
+     "3ddf9c",
+     "4182013c",
+     "b .ndz_join"
+    ],
+    [
+     "3de0d0",
+     "a095000a",
+     "bl .ndz_draw"
+    ]
+   ]
+  },
+  "spe": {
+   "files": [
+    "build/wf2/post/nd/c/nil.S"
+   ],
+   "places": [
+    [
+     "ce8970",
+     "original",
+     "1c2f3a3c"
+    ],
+    [
+     "ce8974",
+     "original",
+     "3407fa39"
+    ],
+    [
+     "ce8978",
+     "original",
+     "34001e3b"
+    ],
+    [
+     "ce897c",
+     "original",
+     "3b9d1cb9"
+    ],
+    [
+     "ce8980",
+     "original",
+     "3b8f1dbb"
+    ],
+    [
+     "ce8984",
+     "original",
+     "7c001cb9"
+    ],
+    [
+     "ce8988",
+     "original",
+     "0f395dbb"
+    ],
+    [
+     "ce898c",
+     "original",
+     "14081cb9"
+    ],
+    [
+     "ce89a4",
+     "7e0028b4",
+     "14079dbb"
+    ],
+    [
+     "ce89a8",
+     "56c01a33",
+     "082e5dbb"
+    ],
+    [
+     "ce89ac",
+     "220006b3",
+     "210006d1"
+    ],
+    [
+     "ce89e4",
+     "12001a1a",
+     "082ee8d1"
+    ],
+    [
+     "cea224",
+     "34002819",
+     "3fbd2a19"
+    ],
+    [
+     "cea2cc",
+     "7e002a06",
+     "14006a06"
+    ],
+    [
+     "cea2d8",
+     "22000204",
+     "23000204"
+    ],
+    [
+     "cea310",
+     "143fea45",
+     "14006a45"
+    ],
+    [
+     "cea484",
+     "34002822",
+     "40800022"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ndz"
+  ],
+  "2": [
+   "ndz",
+   "spe"
+  ]
+ }
+}

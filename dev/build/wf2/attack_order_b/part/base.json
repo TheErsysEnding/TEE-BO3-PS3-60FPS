@@ -1,0 +1,19 @@
+{
+ "sources": "attack_order_a",
+ "cull/cull.c": "2899aa71a233c81aeeadef3f0ef3c7430d2ce8ce3fff7a81580921098f533899",
+ "part/view.S": "631c1d3588974ca19801ba688d8b965fee7e0c6b7f2eab09c199798da19b5d4d",
+ "part/skin.S": "66f1bebafe5a7d8eed7eea61ed8bbbe718b8f241d3d7151f651715a15b04e429",
+ "part/draw.S": "f469b2020675c1847909eb1467c39f96c8d825b6ae086220d6e7fa5fb52a779d",
+ "part/mkpart.py": "27874093c46510ca3c2a38b7e886b8aba3ce37ff5ec66cd876f50f71cca7c453",
+ "part/build2.py": "0ad28610d20c1a7a3031424502aec131a3ca592e1137a896dd9f51f13e62b9b4",
+ "rules.py": "abc66547f2f27e58553c5903d1261f398cde159f0906616a48fe3a8afbaac620",
+ "made": {
+  "final/part.json": "afae5f8f985fcc84632e67dcd9d3adf385e0d306f50307777d471097a3b591da",
+  "final/cull.bin": "83ab84d16b4605d7b021685e8d408ca71482a30c448f3d08cd62fb22a53ea08f",
+  "live/part.json": "370c88b5c09fe140d786914a89f8fc8497fe9debe481e0ab1ba42397b21f3982",
+  "live/cull.bin": "f69d76c21a02ba8fc0025695b06099fa1b9249d514ad1a130b88fe7fd0f553ef",
+  "live/r_draw_lit.bin": "43aff81397e1114c422b2b8c6a53d2bec58c803ae0c2cda8d553e5cb667cf65a",
+  "live/r_model_skin.bin": "2a0d9536bb9877bb98cac9f3df18d3dea68f0faef60b91e1e81c92b6972dc895",
+  "view.S": "04bb875fd657e9ab6c78ddde124683d5fad3f3e1a0cad550a9231ec24d3fd643"
+ }
+}

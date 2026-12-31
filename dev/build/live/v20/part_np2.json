@@ -1,0 +1,19 @@
+{
+ "note": "r2_main np2",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "np2": {
+   "files": [
+    "build/live/v20/np2.S"
+   ],
+   "places": [
+    [
+     "dc8244",
+     "480000e1",
+     "bl np_due"
+    ]
+   ]
+  }
+ }
+}

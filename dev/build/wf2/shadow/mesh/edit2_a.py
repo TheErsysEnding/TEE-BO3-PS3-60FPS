@@ -1,0 +1,106 @@
+s=open('cut.c',encoding='utf8').read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a[:90],s.count(a)); s=s.replace(a,b)
+# ---- end of the map: the commands of the common draw
+rep('''COLD void fini(void) {
+    u32 *h;
+    if (!spu_extract(*(vu *)FLAG_LS, 0)) return;
+    *(vu *)FLAG_LS = spu_splats(0u); done();''','''/* mesh: writes the common draw to the place that was called: own program (slots 508..511, the game never uses more than 147), per corner address one BEGIN .. END, then everything back to what the game has written there */
+static COLD void finish(void) {
+    static const vu P[4] = { { 0x00009c6c, 0x0097502a, 0x8106c0c3, 0x6041fffc },        /* MUL R1, v0.y, c373      : the last four instructions of the game's calculation, */
+        { 0x00009c6c, 0x01174000, 0x0106c0c3, 0x60a1fffc },                                /* MAD R1, v0.x, c372, R1  : with the world corner as input */
+        { 0x00009c6c, 0x01176055, 0x0106c0c3, 0x60a1fffc },                                /* MAD R1, v0.z, c374, R1 */
+        { 0x401f9c6c, 0x0117707f, 0x8106c0c3, 0x60a1ff81 } };                                /* MAD HPOS, v0.w (1), c375, R1; end */
+    vu *o = (vu *)LS_OUT; u32 *q[4], i, g; const u32 *w = (const u32 *)LS_W;
+    if (!sub) return;
+    for (i = 0; i < 6240 / 16; i++) o[i] = spu_splats(0u);                                /* 0 = no command */
+    o[0] = (vu){ 0, 0x41e9c, 508, 16 << 18 | 0xb80 }; for (i = 0; i < 4; i++) o[1 + i] = P[i];
+    o[5] = (vu){ 0x41ea0, 508, 0x41740, 0x10c32 }; o += 6;                                 /* corners: 3 floats, 12 bytes */
+    for (g = 0; g < 4; g++) if (cnt[g]) {
+        o[0] = spu_insert((g < 2 ? poolA + OFF_LIST : poolB + 0x80) + (g & 1) * (HALF * UNIT) + 0x50000000, ((vu){ 0x41680, 0, 0x41714, 0 }), 1);
+        o[1] = spu_insert(low + 0x50000000, ((vu){ 2 << 18 | 0x181c, 0, 0x11, 0 }), 1);
+        o[2] = spu_insert(0x40000000 | cnt[g] << 18 | 0x1824, ((vu){ 0x41808, 5, 0, 0 }), 3);
+        q[g] = (u32 *)(o + 3); o += 3 + ((cnt[g] + 3) >> 2); o[0] = (vu){ 0x41808, 0, 0, 0 }; o++; }
+    for (i = 0; i < nw; i++) *q[w[i] >> 22 & 3]++ = w[i] & 0xff3fffff;
+    o[0] = spu_insert(spos, ((vu){ 0x41680, 0, 0x41740, 0x10845 }), 1); o[1] = (vu){ 0x41714, 0, 0x41ea0, 0 }; o[2] = (vu){ 0x20000, 0, 0, 0 };
+    ch(LS_OUT, sub, (u32)(o + 3) - LS_OUT, PUT); done(); sub = 0; }
+
+/* mesh: first finished thing of the map: a piece of command memory for the common draw (like the game takes its own pieces), and the call of it in front of the command that comes next. 0: not possible here */
+static COLD u32 begin(u32 ctx, u32 *cmd, u32 pos) {
+    u32 o, cur = cmd[2];
+    if (noway || cur + 16 > cmd[1] || plen > 0x402000 + 0x800000 - START) return 0;                                            /* no room in this buffer: the next thing will do it */
+    o = ((u32 (*)(u32, u32))0x179f0)(*(u32 *)0x26b20, 0x4000);                            /* the game's function: atomic addition, returns the old value */
+    if ((int)o > (int)(*(u32 *)(*(u32 *)0x26b90 + 608) - 0x4000)) { noway = 1; return 0; }
+    sub = *(u32 *)0x26b10 + o; *(u32 *)cur = (sub & 0x0fffffff) | 2; cmd[2] = cur + 4;
+    st0 = *(vu *)(ctx + 1152); st1 = *(vu *)(ctx + 1216); spos = pos; low = poolA < poolB ? poolA : poolB; nw = 0; cnt[0] = cnt[1] = cnt[2] = cnt[3] = 0; return 1; }
+
+/* mesh: a finished thing (t triangles at place p of the ring) comes into the common draw. Returns 0 = nothing to draw here, or n = the game's own list (other state of the chip than the first one, or no memory) */
+static inline u32 same(u32 ctx) { return !spu_extract(spu_orx(spu_or(spu_xor(st0, *(vu *)(ctx + 1152)), spu_xor(st1, *(vu *)(ctx + 1216)))), 0); }
+static u32 world(u32 p, u32 t, u32 n, u32 ctx, u32 *cmd, u32 pos) {
+    u32 i = p & 0xffff, c = 3 * t, f, g, k;
+    if (__builtin_expect(nw + (c + 255) / 256 > CAPW, 0)) finish();
+    if (__builtin_expect(!sub, 0) && !begin(ctx, cmd, pos)) return n;
+    if (__builtin_expect(!same(ctx), 0)) return n;
+    f = (addr(p) - low) >> 1; g = i < RA ? i >= HALF : 2 + (i - RA >= HALF);
+    nhit++; nsave += n - c;
+    for (; c; c -= k, f += k) { k = c > 256 ? 256 : c; *(u32 *)(LS_W + 4 * nw) = (k - 1) << 24 | g << 22 | f; nw++; cnt[g]++; }
+    return 0; }
+
+COLD void fini(void) {
+    u32 *h;
+    if (!spu_extract(*(vu *)FLAG_LS, 0)) return;
+    *(vu *)FLAG_LS = spu_splats(0u); finish(); done();''')
+rep('    V = spu_extract(a4, 2); first = 1; miss = 0;','    V = spu_extract(a4, 2); first = 1; miss = 0; sub = noway = nw = 0;')
+# ---- making the finished corners
+rep('static const vu F = { ~0u, ~0u, 0, 0xffff0000u };','''/* mesh: from the short list in LS_OUT (t triangles, one piece) to the finished form: numbers the corners that are used, in the order of the memory, and calculates their places in the world with the roundings of the chip.
+ * Returns its place in the ring; 0: no room in this picture; 1: the corners lie too far apart */
+#define NMAP (8 * NPOS / 2)
+#define RD(x) spu_extend(spu_roundtf(x))                                  /* result of one operation of the chip: to the nearest 32 bit number */
+static COLD u32 mesh(u32 tri, u32 t, u32 pea, vf xs, const vf *rows) {
+    u16 *o = (u16 *)LS_OUT, *m = (u16 *)LS_POS; u32 i, j, k, n, lo = 65535, hi = 0, nv = 0, r1, p, e, c0, no = 0; float *w = (float *)(LS_IDX + 0x400); const short *v = (const short *)LS_IDX;
+    vd S = spu_extend(spu_splats(spu_extract(xs, 3))), O[3], A[3], B[3], C[3], D[3];
+    for (i = 0; i < 3 * t; i++) { u32 a = o[i]; if (a < lo) lo = a; if (a > hi) hi = a; }
+    n = hi - lo + 1; if (n > NMAP) return 1;
+    for (i = 0; i < n; i++) m[i] = 0;
+    for (i = 0; i < 3 * t; i++) m[o[i] - lo] = 1;
+    for (i = 0; i < n; i++) if (m[i]) m[i] = ++nv;
+    r1 = UNITS(6 * t); if (!(p = alloc(r1 + UNITS(12 * nv), tri, t))) return 0;
+    i = p & 0xffff; if (i >= RA) i -= RA; if (i >= HALF) i -= HALF; c0 = 4 * (i + r1) - 1; e = addr(p);
+    for (i = 0; i < 3 * t; i++) o[i] = c0 + m[o[i] - lo];
+    ch(LS_OUT, e, UNIT * r1, PUT); e += UNIT * r1;
+    spu_mtfpscr(spu_splats(0u));
+    for (k = 0; k < 3; k++) { O[k] = spu_extend(spu_splats(spu_extract(xs, k))); A[k] = spu_extend(spu_splats(spu_extract(rows[0], k))); B[k] = spu_extend(spu_splats(spu_extract(rows[1], k))); C[k] = spu_extend(spu_splats(spu_extract(rows[2], k))); D[k] = spu_extend(spu_splats(spu_extract(rows[3], k))); }
+    for (i = lo & ~1u; i <= hi; i += 128) {
+        k = hi + 1 - i; if (k > 128) k = 128;
+        get(LS_IDX, pea + 8 * i, 8 * ((k + 1) & ~1u));
+        for (j = 0; j < k; j += 2) {                                       /* two corners side by side */
+            u32 a = i + j, u0 = a >= lo && m[a - lo], u1 = a + 1 <= hi && m[a + 1 - lo]; vd X, Y, Z, T; vf G[3]; vi q;
+            if (!(u0 | u1)) continue;
+            q = *(const vi *)&v[4 * j];                                     /* x0y0 z0w0 x1y1 z1w1 */
+            X = spu_extend(spu_convtf(spu_rlmaska(spu_shuffle(q, q, W4(0, 0, 2, 2)), -16), 0));
+            Y = spu_extend(spu_convtf(spu_rlmaska(spu_sl(spu_shuffle(q, q, W4(0, 0, 2, 2)), 16), -16), 0));
+            Z = spu_extend(spu_convtf(spu_rlmaska(spu_shuffle(q, q, W4(1, 1, 3, 3)), -16), 0));
+            X = RD(spu_add(RD(spu_mul(X, S)), O[0])); Y = RD(spu_add(RD(spu_mul(Y, S)), O[1])); Z = RD(spu_add(RD(spu_mul(Z, S)), O[2]));
+            for (n = 0; n < 3; n++) { T = RD(spu_mul(Y, B[n])); T = RD(spu_add(RD(spu_mul(X, A[n])), T)); T = RD(spu_add(RD(spu_mul(Z, C[n])), T)); G[n] = spu_roundtf(spu_add(D[n], T)); }
+            if (u0) { w[no++] = spu_extract(G[0], 0); w[no++] = spu_extract(G[1], 0); w[no++] = spu_extract(G[2], 0); }
+            if (u1) { w[no++] = spu_extract(G[0], 2); w[no++] = spu_extract(G[1], 2); w[no++] = spu_extract(G[2], 2); }
+            if (no >= 516) {                                               /* 2064 bytes: 43 units away, the rest to the front */
+                ch((u32)w, e, 2064, PUT); done(); e += 2064; for (n = 516; n < no; n++) w[n - 516] = w[n]; no -= 516; } } }
+    if (no) ch((u32)w, e, UNIT * UNITS(4 * no), PUT);
+    return p; }
+
+static const vu F = { ~0u, ~0u, 0, 0xffff0000u };''')
+# ---- a hit
+rep('#define HIT(e, no) t = spu_extract(e, 3) & 0xffff; p = spu_extract(e, 2); if (t == KEEP) { why(off, 3 << 16 | n / 3); return n; } if (!t || p >= tail) { nhit++;','#define HIT(e, no) t = spu_extract(e, 3) & 0xffff; p = spu_extract(e, 2); if (t == KEEP) { why(off, 3 << 16 | n / 3); return n; } if (!t || p >= tail) { if (t & WORLD) return world(p, t & (WORLD - 1), n, ctx, cmd, pos); nhit++;')
+rep('vu *w, u32 *noff, vu h, vu key, u32 pos, u32 prog, u32 cull) {','vu *w, u32 *noff, vu h, vu key, u32 pos, u32 prog, u32 cull, u32 ctx, u32 *cmd) {')
+rep('    if (plain(prog) && !spu_extract','    k = plain(prog);\n    if (k && !spu_extract')
+rep('''    if (t != KEEP && 8 * t > 7 * tri) t = KEEP; ''','''    if (t != KEEP && t && t <= FULL && !nfl && k == 2 && sel < 2 && cull == 0x8000 && (!sub || same(ctx))) {                      /* mesh: finished corners */
+        p = mesh(tri, t, pos + 0xb0000000, *(const vf *)xs, (const vf *)rows);
+        if (!p) { bt = 0; return n; }
+        if (p != 1) { *w = spu_or(key, ((vu){ 0, 0, p, WORLD | t })); done(); ch((u32)w, tab + (u32)w, 16, PUTF); done(); return world(p, t, n, ctx, cmd, pos); } }
+    if (t != KEEP && 8 * t > 7 * tri) t = KEEP; ''')
+rep('u32 look(u32 n, u32 off, const vu *rows, const vu *xs, u32 ctx, u32 *noff) {','u32 look(u32 n, u32 off, const vu *rows, const vu *xs, u32 ctx, u32 *noff, u32 *cmd) {')
+rep('return make(n, off, rows, (const u32 *)xs, w, noff, h, key, pos, prog, cull); }','return make(n, off, rows, (const u32 *)xs, w, noff, h, key, pos, prog, cull, ctx, cmd); }')
+rep('if (tri > 8192 || bu != bu0 || sel == 2) return 1;','if (tri > (sel == 2 ? 8192 : 21845) || bu != bu0) return 1;             /* mesh: any size (at most 2731 units; the ring gives 4096 per picture) */')
+open('cut.c','w',encoding='utf8',newline='\n').write(s)

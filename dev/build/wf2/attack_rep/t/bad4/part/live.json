@@ -1,0 +1,1 @@
+{"note": "DELIBERATE MISTAKE: room for 4 words only", "at": "d93000", "work": "2c9e180", "parts": {"rep": {"files": ["build/wf2/attack_rep/part/rep.S"], "defs": {"REPW": "work+0", "LIVE": 1, "GROUP": 4}, "zero": 16, "places": [["3e57f0", "f821ff81", "b rep_list"], ["3ceb78", "48059f15", "bl rep_fill"]]}}, "variants": {"0": [], "1": ["rep"]}}

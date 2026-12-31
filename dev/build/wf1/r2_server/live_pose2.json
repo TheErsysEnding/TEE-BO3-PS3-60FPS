@@ -1,0 +1,65 @@
+{
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "ik": {
+   "files": [
+    "build/wf1/r2_server/final/ik.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "68c7cc",
+     "f821ff61",
+     "b ik_ask"
+    ]
+   ]
+  },
+  "pose2": {
+   "files": [
+    "build/wf1/r2_server/final/pose2.S"
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "places": [
+    [
+     "d21338",
+     "7c852378",
+     "b .pb_hit"
+    ],
+    [
+     "d212d8",
+     "7c8b2378",
+     "b .pb_geo"
+    ],
+    [
+     "d20710",
+     "88a301fa",
+     "b h_svpose"
+    ],
+    [
+     "d20b54",
+     "f821ff41",
+     "b .pb_par"
+    ],
+    [
+     "d20758",
+     "2c1f0000",
+     "b h_clpose"
+    ]
+   ],
+   "zero": 8576
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ik"
+  ],
+  "2": [
+   "ik",
+   "pose2"
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+import sys, time; sys.argv = ['x', 'org', '1', '1', '0']; exec(open('@BO3@/build/wf2/attack_order_b/rnd.py', encoding='utf8').read().split("if __name__ == '__main__':")[0])
+r = np.random.default_rng(1); t = time.time(); C = [case(r, 0, 1) for _ in range(4)]; print('cases', time.time() - t); t = time.time(); G = run('org', C); print('run', time.time() - t, [int(g.sum()) for g in G]); t = time.time(); J = judge(C[0], G[0], 'n'); print('judge 2 modes', time.time() - t, {k: len(v[0]) for k, v in J.items()})

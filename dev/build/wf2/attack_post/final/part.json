@@ -1,0 +1,98 @@
+{
+ "note": "form for the finished patch; join brings nothing on the chip (measured), only about 0.12 ms of SPE time",
+ "at": "d3b000",
+ "work": "2c9b600",
+ "parts": {
+  "cube": {
+   "files": [
+    "build/wf2/attack_post/cube.S"
+   ],
+   "defs": {
+    "CUBEW": "work+0"
+   },
+   "zero": 416,
+   "places": [
+    [
+     "3d488c",
+     "4800711d",
+     "bl cube_draw"
+    ]
+   ]
+  },
+  "fixp": {
+   "files": [
+    "build/wf2/attack_post/fixp.S"
+   ],
+   "defs": {
+    "FIXW": "work+0"
+   },
+   "zero": 128,
+   "places": [
+    [
+     "3cdcf4",
+     "4800dcb5",
+     "bl fix_fz"
+    ],
+    [
+     "3d5904",
+     "480060a5",
+     "bl fix_cc"
+    ],
+    [
+     "3d5a50",
+     "48005f59",
+     "bl fix_cn"
+    ],
+    [
+     "3d5ccc",
+     "48005cdd",
+     "bl fix_fx"
+    ]
+   ]
+  },
+  "join": {
+   "files": [
+    "build/wf2/attack_post/join.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "bc9ea4",
+     "7c000d0b",
+     "0f3cb18b"
+    ],
+    [
+     "bc9eac",
+     "0922c596",
+     "0822cd16"
+    ],
+    [
+     "bc9ed4",
+     "0838078a",
+     "0823c78a"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "cube",
+   "fixp"
+  ],
+  "2": [
+   "cube"
+  ],
+  "3": [
+   "fixp"
+  ],
+  "4": [
+   "join"
+  ],
+  "5": [
+   "cube",
+   "fixp",
+   "join"
+  ]
+ }
+}

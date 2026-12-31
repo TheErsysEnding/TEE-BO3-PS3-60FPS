@@ -1,0 +1,65 @@
+{
+ "note": "glow in ONE 8 bit picture (attack_rep): word 2c9ea80 0 = new, 1 = as the game.  regs of post unchanged: word 2c9ea00 = number of registers of the 4-tap passes (hex, 2 = the game), 2c9ea04 the same for the blur passes",
+ "at": "d5e000",
+ "work": "2c9ea00",
+ "parts": {
+  "regs": {
+   "files": [
+    "build/wf2/attack_rep/post2/regs.S"
+   ],
+   "defs": {
+    "REGW": "work+0",
+    "NTAP": 16,
+    "NBLUR": 2,
+    "TEST": 1
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3d5470",
+     "48006539",
+     "bl reg_tap"
+    ]
+   ]
+  },
+  "glow": {
+   "files": [
+    "build/wf2/attack_rep/glow1/bad1/glow.S",
+    "build/wf2/attack_rep/glow1/bad1/glow.c"
+   ],
+   "defs": {
+    "GLOWW": "work+0",
+    "OA1": 3411235419,
+    "OA0": 2026603125,
+    "OB1": 1161367984,
+    "OB0": 256010091
+   },
+   "zero": 128,
+   "places": [
+    [
+     "3d580c",
+     "60000000",
+     "bl glow_split"
+    ],
+    [
+     "3d5908",
+     "60000000",
+     "bl glow_apply"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "regs",
+   "glow"
+  ],
+  "2": [
+   "regs"
+  ],
+  "3": [
+   "glow"
+  ]
+ }
+}

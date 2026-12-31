@@ -1,0 +1,1 @@
+{"at": "d41000", "work": "2c9b980", "parts": {"keep": {"files": ["build/wf2/attack_lamp/part/keep.S", "build/wf2/attack_lamp/part/keep.c"], "defs": {"LK": "work+0"}, "zero": 3968, "final": {"LK": 1}, "places": [["3dc198", "4bff1b9d", "bl .lk_link"]]}}, "variants": {"0": [], "1": ["keep"]}}

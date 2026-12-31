@@ -1,0 +1,19 @@
+{
+ "note": "fx_update_portalled: new w32 1cc598c d8d400, old w32 1cc598c 2cd6280",
+ "at": "d8d400",
+ "work": "2c9b900",
+ "parts": {
+  "fx1": {
+   "files": [
+    "build/wf1/spe_fx/live/fx1.S"
+   ],
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fx1"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "note": "copy of wf2/post/nd/part/part_ndz.json for bo3zmt36s",
+ "at": "d58000",
+ "work": "2c9f000",
+ "parts": {
+  "ndz": {
+   "files": [
+    "build/wf2/post/nd/c/ndz_entry.S",
+    "build/wf2/post/nd/c/ndz.c",
+    "build/wf2/post/nd/c/ndz_hooks.S",
+    "build/wf2/post/nd/c/ndz_data.S"
+   ],
+   "defs": {
+    "NDZW": "work+0"
+   },
+   "zero": 1664,
+   "places": [
+    [
+     "24a86c",
+     "48ae8d99",
+     "bl .ndz_end"
+    ],
+    [
+     "3cdc78",
+     "57c307bc",
+     "bl .ndz_copy"
+    ],
+    [
+     "41f0d8",
+     "60000000",
+     "bl .ndz_views"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ndz"
+  ]
+ }
+}

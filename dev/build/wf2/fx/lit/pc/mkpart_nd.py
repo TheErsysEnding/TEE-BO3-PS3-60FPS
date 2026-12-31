@@ -1,0 +1,8 @@
+"""mkpart_nd.py: the same piece (nothing in it changes) together with post's part 'no depth copy' (nd), whose effect programs know the marks, too:
+nd/part.json = both in ONE file for the running game (words 1 = both, words 2 = only nd), part/part_marks_nd.json = form for the patch beside post/nd/final/part.json (with the 17 words of the job fx_draw, which nd does not bring)"""
+import json, os
+H = '@BO3@/build/wf2/fx/lit/pc/'; L = json.load(open(H + 'live/part.json')); M = json.load(open(H + 'part/part_marks.json')); N = json.load(open('@BO3@/build/wf2/post/nd/part/part_ndz.json')); fxl = L['parts']['fxl']
+MK17 = [q for q in fxl['places'] if q not in M['parts']['fxl']['places']]; assert len(MK17) == 17 and all(0xce1900 <= int(q[0], 16) < 0xcf1d00 for q in MK17)
+def put(p, J): os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', newline='\n').write(json.dumps(J, indent=1) + '\n')
+put(H + 'nd/part.json', dict(note='LIVE over bo3zmt35s: rain clouds only in view + marks per draw (fxl, code d56800, switch 2c9cf80: 3 off, 2 only rain, 0 both; .cld_live d57914) and post nd (code d57b80, work 2c9d000: mcall d57b80 0 on, 1 off). words 1 = both, words 2 = only nd.', at='d56800', work='2c9cf80', parts=dict(fxl=fxl, ndz=N['parts']['ndz']), variants={'0': [], '1': ['fxl', 'ndz'], '2': ['ndz']}))
+P = json.loads(json.dumps(M)); P['note'] = P['note'].split(' THIS FILE')[0] + ' THIS FILE: clouds and marks per draw beside build/wf2/post/nd/final/part.json (INSTEAD of part_marks.json; the 17 words of the job fx_draw are in it, nd does not have them).'; P['parts']['fxl']['places'] += MK17; put(H + 'part/part_marks_nd.json', P)

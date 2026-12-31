@@ -1,0 +1,42 @@
+{
+ "at": "d3f200",
+ "work": "2c9e340",
+ "parts": {
+  "flipm": {
+   "files": [
+    "build/wf2/sim/flip/flipm.S",
+    "build/wf2/sim/flip/flipm.c"
+   ],
+   "defs": {
+    "FMW": "work+0",
+    "WHAT": 3,
+    "CMASK35": 1
+   },
+   "zero": 40,
+   "places": [
+    [
+     "3c6680",
+     "48673695",
+     "bl .fm_prep"
+    ],
+    [
+     "3c6824",
+     "4801ea95",
+     "bl .fm_user"
+    ],
+    [
+     "3cec20",
+     "48966461",
+     "bl .fm_scene35"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "flipm"
+  ]
+ },
+ "note": "for bo3zmt35s: 3cec20 is bl c_mask (part far) there; c_mask is called first"
+}

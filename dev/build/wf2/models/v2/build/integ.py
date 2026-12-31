@@ -1,0 +1,9 @@
+"""integ.py recipe.json: puts part/final3 into a recipe of the leading session (copy in my own folder), builds the program with mk20.make and looks at the result: every word of the part, the jumps of the SPE programs, late.S as it stands there"""
+import sys, json, struct, os; sys.stdout.reconfigure(encoding='utf8', errors='replace'); A = sys.argv[1:]; sys.argv = ['x']; sys.path[:0] = ['@BO3@/src', '@BO3@/src/layout', '@BO3@/src/patch']; os.chdir('@BO3@/src')
+H = '@BO3@/build/wf2/models/v2/'; import mk20; from seg import off
+C = json.load(open(A[0])); P = json.load(open(H + 'part/final3/part.json'))['parts']['ilists']; own = {int(p[0], 16) for p in P['places']}; twice = [(n, p[0]) for n, q in C['parts'].items() for p in q['places'] if int(p[0], 16) in own]; print('parts in the recipe', len(C['parts']), 'words twice', twice[:4])
+C['parts'] = {n: q for n, q in C['parts'].items() if n != 'ilists'}; C['parts']['ilists'] = P; json.dump(C, open(H + 'build/r.json', 'w', newline='\n'))
+f, J, n = mk20.make(H + 'build/r.json', all7=True); j = J['ilists']; print({k: (v if not isinstance(v, (list, dict)) else (len(v) if k != 'sym' else v)) for k, v in j.items()})
+W = lambda a: struct.unpack_from('>I', f, off(f, a))[0]; at = int(j['at'], 16); F = open(H + 'part/final3/filt.bin', 'rb').read(); L = open(H + 'part/final3/lit.bin', 'rb').read(); print('filter there', bytes(f[off(f, at):off(f, at) + len(F)]) == F, 'driver there', bytes(f[off(f, at) + len(F):off(f, at) + len(F) + len(L)]) == L)
+for a in (0x3c60a8, 0x3e5448): w = W(a); t = a + ((w & 0x3fffffc) - ((w & 0x2000000) << 1)); print('%x: %08x -> %x' % (a, w, t), ' '.join('%08x' % W(t + 4 * i) for i in range(8)))
+open(H + 'build/x.elf', 'wb').write(f); json.dump(dict(at=j['at'], work=j.get('work'), j={k: v for k, v in j.items() if not isinstance(v, bytes)}), open(H + 'build/x.json', 'w', newline='\n'), default=str)

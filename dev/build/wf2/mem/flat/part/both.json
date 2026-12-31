@@ -1,0 +1,61 @@
+{
+ "note": "rep (reports in the chip's memory) and flat (TEST: all lists of a picture in one piece, slow on the main processor) together. Switches: 2c9e180 = rep 0/1, 2c9e200 = flat 0 off, 8 only write the new lists, 9 use them (no calls, no jumps), b without empty words, f without repeated values",
+ "at": "d93000",
+ "work": "2c9e180",
+ "parts": {
+  "rep": {
+   "files": [
+    "build/wf2/mem/rep/rep.S"
+   ],
+   "defs": {
+    "REPW": "work+0",
+    "LIVE": 1
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3e57f0",
+     "f821ff81",
+     "b rep_list"
+    ],
+    [
+     "3ceb78",
+     "48059f15",
+     "bl rep_fill"
+    ]
+   ]
+  },
+  "flat": {
+   "files": [
+    "build/wf2/mem/flat/hook.S",
+    "build/wf2/mem/flat/flat.c"
+   ],
+   "defs": {
+    "SW": "work+0"
+   },
+   "zero": 64,
+   "places": [
+    [
+     "410700",
+     "4820e0cd",
+     "bl flat_end"
+    ],
+    [
+     "410780",
+     "4820e04d",
+     "bl flat_end"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "rep",
+   "flat"
+  ],
+  "2": [
+   "flat"
+  ]
+ }
+}

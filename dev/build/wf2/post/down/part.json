@@ -1,0 +1,32 @@
+{
+ "note": "post: the first two passes of the post-processing in one pass (form for the build, without the second program of the test)",
+ "at": "d5f800",
+ "work": "2c9ea40",
+ "parts": {
+  "down": {
+   "files": [
+    "build/wf2/post/down/down.S",
+    "build/wf2/post/down/down.c"
+   ],
+   "defs": {
+    "DOWNW": "work+0",
+    "NREG": 8,
+    "TEST": 0
+   },
+   "zero": 64,
+   "places": [
+    [
+     "3d52ac",
+     "60000000",
+     "bl down_draw"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "down"
+  ]
+ }
+}

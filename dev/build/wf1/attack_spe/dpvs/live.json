@@ -1,0 +1,19 @@
+{
+ "note": "MEASURE: corrected program of r_dpvs_static at d50000. new: w32 1cc58c4 d50000   old: w32 1cc58c4 be1300 (one word, any moment; the size word 1cc58c8 may be 4430 or 4600)",
+ "at": "d50000",
+ "work": "2c9e000",
+ "parts": {
+  "static": {
+   "files": [
+    "build/wf1/attack_spe/dpvs/static.S"
+   ],
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "static"
+  ]
+ }
+}

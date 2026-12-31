@@ -1,0 +1,3 @@
+{"at": "db8800", "work": "2c9d980", "parts": {
+"wake2": {"files": ["build/wf1/attack_r2_main/parts/wake.S"], "defs": {"WK": "work+0"}, "zero": 128, "places": [["180ec", "48a23b89", "bl wk_slp"], ["1917c", "48daaa09", "bl wk_add"], ["19338", "48daa84d", "bl wk_wait"], ["1942c", "60000000", "bl wk_loop"]]}},
+"variants": {"0": [], "1": ["wake2"]}}

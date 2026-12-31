@@ -1,0 +1,32 @@
+{
+ "note": "r2_waitdraw A4: fx_update_portalled, fx_update_remaining, fx_update, fx_spawn",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "a4": {
+   "files": [],
+   "places": [
+    [
+     "d4a720",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d632d0",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d334d8",
+     "40f9a04f",
+     "35000000"
+    ],
+    [
+     "d7b9f0",
+     "40f9a04f",
+     "35000000"
+    ]
+   ]
+  }
+ }
+}

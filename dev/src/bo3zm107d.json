@@ -1,0 +1,30 @@
+{
+ "main": "0x58f774",
+ "maincall": "0x7c8128",
+ "modlist": "0xdeda1c",
+ "pool": "0xe46480",
+ "workers": "0xded9f8",
+ "nworkers": "0xe46700",
+ "threads": "0x246cd30",
+ "ctrlslot": "0xdd3c9c",
+ "maxfps": "0x2167a20",
+ "vsync": "0x19743b8",
+ "sites": "bo3zmd",
+ "site_swap": "0x3c73b0",
+ "site_main": "0x5b5dec",
+ "site_server": "0x5e8168",
+ "plugin": "/dev_hdd0/tmp/tee_bo3_prof.sprx",
+ "log1": "/dev_hdd0/tmp/tee_bo3_zm.txt",
+ "log2": "/dev_hdd0/game/BLES02166/USRDIR/tee_bo3_zm.txt",
+ "okmsg": "TEE-PROF: plugin loaded\n",
+ "nomsg": "TEE-PROF: no plugin, game starts normally\n",
+ "errfile": "/dev_hdd0/tmp/tee_bo3_prof.err",
+ "plugin2": "/dev_hdd0/tmp/tee_bo3_prof_r4.sprx",
+ "patches": [
+  [
+   "0x7c80b0",
+   "0x3c6000b3",
+   "0x4800006c"
+  ]
+ ]
+}

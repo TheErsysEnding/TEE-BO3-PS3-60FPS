@@ -1,0 +1,18 @@
+{
+ "at": "dbb000",
+ "work": "2c9e200",
+ "variants": {
+  "0": [],
+  "1": [
+   "kimg"
+  ]
+ },
+ "parts": {
+  "kimg": {
+   "files": [
+    "build/wf1/r2_server/pm/live/kimg.S"
+   ],
+   "places": []
+  }
+ }
+}

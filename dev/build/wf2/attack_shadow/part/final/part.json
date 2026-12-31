@@ -1,0 +1,194 @@
+{
+ "note": "shortened index lists for things that stand still (shadow maps), version of attack_shadow, form for the patch: one part, may lie anywhere behind bddf90",
+ "at": "d90000",
+ "work": "2c9e900",
+ "final": true,
+ "parts": {
+  "cut": {
+   "files": [
+    "build/wf2/attack_shadow/part/final/cut.S"
+   ],
+   "defs": {
+    "HEAD": "work+0",
+    "SWITCH": "work+0"
+   },
+   "zero": 128,
+   "final": {
+    "SWITCH": 1
+   },
+   "places": [
+    [
+     "40f8cc",
+     "7fc8292e",
+     "bl cut_pool"
+    ],
+    [
+     "bddf90",
+     "original",
+     "b cut_ref"
+    ],
+    [
+     "bddf94",
+     "original",
+     "3359fa80"
+    ],
+    [
+     "bddf98",
+     "original",
+     "30cd1802"
+    ],
+    [
+     "bddf9c",
+     "original",
+     "1834c102"
+    ],
+    [
+     "bddfa0",
+     "original",
+     "205a4b02"
+    ],
+    [
+     "bddfa4",
+     "original",
+     "321a5c00"
+    ],
+    [
+     "bddfa8",
+     "original",
+     "30cd1802"
+    ],
+    [
+     "bddfac",
+     "original",
+     "18210102"
+    ],
+    [
+     "bddfb0",
+     "original",
+     "205cdf02"
+    ],
+    [
+     "bddfb4",
+     "original",
+     "321a5a80"
+    ],
+    [
+     "bddfb8",
+     "original",
+     "30b3a24e"
+    ],
+    [
+     "bddfbc",
+     "original",
+     "415c5f4c"
+    ],
+    [
+     "bddfc0",
+     "original",
+     "4338004f"
+    ],
+    [
+     "bddfc4",
+     "original",
+     "4080004d"
+    ],
+    [
+     "bddfc8",
+     "original",
+     "1813274e"
+    ],
+    [
+     "bddfcc",
+     "original",
+     "409a004c"
+    ],
+    [
+     "bddfd0",
+     "original",
+     "408000cb"
+    ],
+    [
+     "bddfd4",
+     "original",
+     "4080204a"
+    ],
+    [
+     "bddfd8",
+     "original",
+     "21a0084f"
+    ],
+    [
+     "bddfdc",
+     "original",
+     "21a008cd"
+    ],
+    [
+     "bddfe0",
+     "original",
+     "21a0094e"
+    ],
+    [
+     "bddfe4",
+     "original",
+     "21a009cc"
+    ],
+    [
+     "bddfe8",
+     "original",
+     "21a00a4d"
+    ],
+    [
+     "bddfec",
+     "original",
+     "21a00aca"
+    ],
+    [
+     "bddff0",
+     "original",
+     "21a00b4b"
+    ],
+    [
+     "bddff4",
+     "original",
+     "21a00bcb"
+    ],
+    [
+     "bddff8",
+     "original",
+     "01a00c48"
+    ],
+    [
+     "bddffc",
+     "original",
+     "35002780"
+    ],
+    [
+     "bcb1f4",
+     "337fae80",
+     "3325b400"
+    ],
+    [
+     "bcbd38",
+     "423d7c03",
+     "42ce9c03"
+    ],
+    [
+     "bcd458",
+     "337e4a00",
+     "33216a00"
+    ],
+    [
+     "bd7dd8",
+     "429dcc03",
+     "42ce9c83"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "cut"
+  ]
+ }
+}

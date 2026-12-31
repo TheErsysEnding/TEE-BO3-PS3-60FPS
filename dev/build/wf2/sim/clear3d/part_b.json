@@ -1,0 +1,28 @@
+{
+ "at": "dc3200",
+ "work": "2c9e380",
+ "parts": {
+  "clear3d": {
+   "files": [
+    "build/wf2/sim/clear3d/clear3d.S"
+   ],
+   "defs": {
+    "CLW": "work+0"
+   },
+   "zero": 32,
+   "places": [
+    [
+     "43d538",
+     "4bfea45d",
+     "bl cl_rect"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "clear3d"
+  ]
+ }
+}

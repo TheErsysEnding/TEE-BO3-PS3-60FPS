@@ -1,0 +1,4 @@
+# Task server: the game server thread
+It needs 20 to 25 ms of processor time per picture (20 server frames per second, so about 44 ms per server frame of 50 ms: nearly full). Loop 5e7db0, G_RunFrame 328340 (18.5 ms of 23), zombies 10.1 (state function 292778 8.0, behaviour tree 292650 3.0, 6ab780 0.7, 6afea4 0.4), scripts 1c20d4 2.3 to 2.6, 4a5170 1.2 to 1.6, animation notes 327090 1.5 to 2.0, 2ead28 1.0, SV_SendClientMessages 5ed9bc 4.1 (snapshot building, delta compression for one local client).
+Find what is computed more often than its inputs change, searched linearly, compared field by field, copied without need, or computed for a client that is on the same machine. Behaviour of the zombies must stay exactly the same (same traces, same random number order). Read `common_design.md`. Deliverables in build/wf1/server/.
+Earlier attempts (looking, touching and path checks less often) saved at most 0.5 ms and were dropped because they change behaviour.

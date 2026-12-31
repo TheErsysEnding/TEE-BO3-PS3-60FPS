@@ -1,0 +1,13 @@
+{
+ "at": "d51000",
+ "work": "2c98800",
+ "parts": {
+  "vpregen": {
+   "files": ["build/wf2/vp/c/vpregen.c", "build/wf2/vp/part/vphook.S"],
+   "defs": {"VPST": "work+0"},
+   "zero": 32,
+   "places": [["1f34c0", "48bd0241", "bl vp_hook2"]]
+  }
+ },
+ "variants": {"0": [], "1": ["vpregen"]}
+}

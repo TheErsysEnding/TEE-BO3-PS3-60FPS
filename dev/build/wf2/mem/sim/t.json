@@ -1,0 +1,7 @@
+{"cols": ["no","step","draw","addr","prim","idx","vert","vp24","vp63","tri","cull","empty","drawn","raster","quads","shadedq","idealq","visible","killed","written","unchanged","fpinst","fptex","vpinst","fp","fpshape","vp","color","blend","state","x0","y0","x1","y1","skipped","fpaddr","ct","zown","zread","final","vprun"],
+"steps": {
+"2": {"name": "2D/HUD", "draws": 1, "skipped": 0, "indices": 180, "vertices": 180, "vp24": 180, "vp63": 180, "vpinst": 4.00, "tri": 90, "culled": 0, "empty": 0, "drawn": 90, "raster": 691200, "quads": 183600, "shadedq": 183600, "idealq": 183600, "visible": 691200, "killed": 0, "written": 691200, "unchanged": 8582, "fpinst": 1.00, "fptex": 0.00},
+"3": {"name": "Ausgabe 43d278", "draws": 1, "skipped": 0, "indices": 720, "vertices": 720, "vp24": 720, "vp63": 720, "vpinst": 4.00, "tri": 360, "culled": 0, "empty": 0, "drawn": 360, "raster": 691200, "quads": 178320, "shadedq": 178320, "idealq": 178320, "visible": 691200, "killed": 0, "written": 691200, "unchanged": 691200, "fpinst": 1.00, "fptex": 0.00}},
+"draws": [
+[0,2,0,"39180280",8,180,180,180,180,90,0,0,90,691200,183600,183600,183600,691200,0,691200,8582,1,0,4,"2226e1d8474b4d97","0b9aea9a","50bae7b58f59580c","00ca0000","00000000",0,0,0,959,719,0,"09250002","02000400",0,0,0,720],
+[1,3,0,"39180520",8,720,720,720,720,360,0,0,360,691200,178320,178320,178320,691200,0,691200,691200,1,0,4,"2226e1d8474b4d97","0b9aea9a","50bae7b58f59580c","00ca0000","00000000",0,0,0,959,719,0,"09250002","02000400",0,0,0,2880]]}

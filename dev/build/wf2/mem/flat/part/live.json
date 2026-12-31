@@ -1,0 +1,35 @@
+{
+ "note": "TEST, slow on the main processor: all lists of a picture in one piece (no calls, no jumps between pieces, no empty words, no repeated values). Switch SW (work+0): 0 off, 8 only write them, 9 use them, b without empty words, f without repeated values",
+ "at": "d94000",
+ "work": "2c9e400",
+ "parts": {
+  "flat": {
+   "files": [
+    "build/wf2/mem/flat/hook.S",
+    "build/wf2/mem/flat/flat.c"
+   ],
+   "defs": {
+    "SW": "work+0"
+   },
+   "zero": 64,
+   "places": [
+    [
+     "410700",
+     "4820e0cd",
+     "bl flat_end"
+    ],
+    [
+     "410780",
+     "4820e04d",
+     "bl flat_end"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "flat"
+  ]
+ }
+}

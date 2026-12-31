@@ -1,0 +1,56 @@
+{
+ "note": "part E: figures and models of the scene are started before main waits for the effects. All places in with 'words 1', then switch word 2c9eac0: 0 = original way, 1 = on (any moment). three jumps go to functions of our own build (macros at the top of early.S)",
+ "at": "d4c800",
+ "work": "2c9eac0",
+ "parts": {
+  "early": {
+   "files": [
+    "build/wf1/r2_waitdraw/early/early.S",
+    "build/wf1/r2_waitdraw/early/early.c"
+   ],
+   "zero": 64,
+   "defs": {
+    "WORK": "work+0",
+    "SMALL": 2
+   },
+   "places": [
+    [
+     "43eb24",
+     "488e15dd",
+     "bl h_post"
+    ],
+    [
+     "3e94b0",
+     "4893d8a4",
+     "b h_seen"
+    ],
+    [
+     "41e8cc",
+     "489a5371",
+     "bl h_first"
+    ],
+    [
+     "41e9b4",
+     "4bfcaa39",
+     "bl h_second"
+    ],
+    [
+     "41e9dc",
+     "4bfc9675",
+     "bl h_lists"
+    ],
+    [
+     "41e9f0",
+     "4bfc9a91",
+     "bl h_rest"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "early"
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"at": "d3ee00", "work": "2c9b680", "parts": {"r2_wake": {"files": ["build/wf1/r2_main/wake/wake.S"], "defs": {"WK": "work+0"}, "zero": 128, "places": [["1917c", "48daaa09", "bl wk_add"], ["19338", "48daa84d", "bl wk_wait"], ["180ec", "48a23b89", "bl wk_slp"]]}}, "variants": {"0": [], "1": ["r2_wake"]}}

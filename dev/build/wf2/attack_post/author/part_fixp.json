@@ -1,0 +1,46 @@
+{
+ "at": "d39000",
+ "work": "2c98a00",
+ "parts": {
+  "fixp": {
+   "files": [
+    "build/wf2/post/part/fixp.S"
+   ],
+   "defs": {
+    "FIXW": "work+0",
+    "TEST": 1,
+    "FXN1": 448,
+    "FXN2": 496
+   },
+   "zero": 2064,
+   "places": [
+    [
+     "3cdcf4",
+     "4800dcb5",
+     "bl fix_fz"
+    ],
+    [
+     "3d5904",
+     "480060a5",
+     "bl fix_cc"
+    ],
+    [
+     "3d5a50",
+     "48005f59",
+     "bl fix_cn"
+    ],
+    [
+     "3d5ccc",
+     "48005cdd",
+     "bl fix_fx"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fixp"
+  ]
+ }
+}

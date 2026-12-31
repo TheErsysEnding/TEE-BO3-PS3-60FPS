@@ -1,0 +1,7 @@
+{
+ "note": "late form of the flat lists (mem): own SPE jobs behind the end of a picture's preparation write the finished lists of drawing commands again, calls inline, without empty words and repeated values; two jobs, only in pictures in which the chip still has work from the picture before (LBUSY 0 = always); may lie anywhere; 256 bytes of work memory (address divisible by 128), zero at the start",
+ "at": "da8000", "work": "2c9e400",
+ "parts": { "late": { "files": ["build/wf2/mem/flat/late/late.S"], "defs": { "W": "work+0", "LJOBS": 2, "LBUSY": 1, "LMASK": "0xe1ffffff" }, "zero": 256,
+   "places": [["40f850", "4bffb311", "bl late_new"], ["410700", "4820e0cd", "bl late_end"], ["410780", "4820e04d", "bl late_end"]] } },
+ "variants": { "0": [], "1": ["late"] }
+}

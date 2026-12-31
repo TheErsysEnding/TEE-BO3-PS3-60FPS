@@ -1,0 +1,3 @@
+cd @BO3_WSL@/build/wf2/sim/near/v4 && gcc -O2 -msse4.1 -w -I ../../../attack_models_b/lit2 -I ../../../attack_models_b/sim -I ../../../attack_models_b -o spe_n spe_n.c -lm
+cd @BO3_WSL@/build/wf2/attack_models_b/sim/run
+for p in "depth 29 24" "depth 24 29" "depth 24 30" "depth 31 30" "depth 31 24" "sm 1 8" "bsp 0 7"; do set -- $p; echo "=== $1 list $2 behind $3"; ../../../sim/near/v4/spe_n r20c33.txt $1 $2 0 $1_o.img $1_n.img filt.bin@d98000 2 prev=$3 vb=1 print=3 words=1 2>&1 | grep "word \|with filter [0-9]\| x .*;\|stopped\|draws [0-9]*; not" | grep -v "outside of own" | cut -c1-200 | awk '!s[$0]++'; done

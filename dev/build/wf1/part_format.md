@@ -1,0 +1,9 @@
+# How a finished part is delivered (all implementing agents)
+A part = assembler (GNU as syntax, compiled with ppu-lv2-gcc -c -x assembler -mcpu=cell -maltivec) or C (-O2 -fno-builtin -fno-strict-aliasing -fno-jump-tables -mcpu=cell) that is loaded at a free address, plus a list of words that are changed in the program.
+- In the sources an address of the game is written `a<hex>` (for example `b a5f27cc`), the loader defines these symbols.
+- `places`: [["953c50", "419d0044", "b ms_zero"], ...] = address, old word (must be the word of build/patch/zm_all10.elf, checked), new word: 8 hex digits, or `b symbol` / `bl symbol`.
+- Work memory (if needed): a symbol given with --defsym, zero at the start, size named; code may lie anywhere within 32 MB of the text.
+- Check it with `BUILD=bo3zm19s python @BO3@/src/partlive.py config.json` (WITHOUT "upload": only builds and checks; never use the word upload, that would contact the console). Example of a config: @BO3@/build/live/sound.json. at = d17800.. (use d30000 for your own checks), work = 2c96600.
+- A switch: every part must be able to go back to the old way at any moment by putting the old words back (all places are written while both hardware threads are held, threads may stand inside your new code or inside functions called from it). Tables or counters of your own must still be right after the old code ran for a while in between, or be cleared by something the old code also does, or have a switch word of their own. Say which.
+- Bit-identical results. Compare with `src/ppc/ppcrun.py` (README.md there) on the real data of the snapshot `logs/snap/r20c` (snap.json for the clean program, r20/mem.bin holds the data) and with random data; name what cannot be reached that way.
+- Cost: use mode 2 of ppcrun (cost model) for old and new; say what is measured, what is modelled.

@@ -1,0 +1,1 @@
+{"note": "DELIBERATE MISTAKE: room for 5 words only", "at": "d93400", "work": "2c9e180", "parts": {"rep": {"files": ["build/wf2/attack_rep/part/rep.S"], "defs": {"LIVE": 0, "GROUP": 5}, "places": [["3e57f0", "f821ff81", "b rep_list"], ["3ceb78", "48059f15", "bl rep_fill"]]}}, "variants": {"0": [], "1": ["rep"]}}

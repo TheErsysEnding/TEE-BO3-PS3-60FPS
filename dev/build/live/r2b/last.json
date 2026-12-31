@@ -1,0 +1,28 @@
+{
+ "at": "d64000",
+ "work": "2c9ed00",
+ "parts": {
+  "delay": {
+   "files": [
+    "build/whatif/delay.S"
+   ],
+   "defs": {
+    "WK": "work+0"
+   },
+   "zero": 32,
+   "places": [
+    [
+     "1e4ce4",
+     "48000631",
+     "bl d_late"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "delay"
+  ]
+ }
+}

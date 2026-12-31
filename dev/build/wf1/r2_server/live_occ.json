@@ -1,0 +1,25 @@
+{
+ "at": "d40600",
+ "work": "2c9b900",
+ "parts": {
+  "occ": {
+   "files": [
+    "build/wf1/r2_server/final/occ.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "3ee718",
+     "3c6000e1",
+     "b oc_loop"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "occ"
+  ]
+ }
+}

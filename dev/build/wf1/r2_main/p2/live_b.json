@@ -1,0 +1,5 @@
+{"at": "db9000", "work": "2c9e800", "parts": {
+"r2_ev3": {"files": ["build/wf1/r2_main/p2/ev3.S"], "places": [["5d698c", "f821ff81", "b ev3"]]},
+"r2_med": {"files": ["build/wf1/r2_main/p2/med.S"], "places": [["10bf44", "4bfffd55", "bl med"], ["10bf88", "4bfffd11", "bl med"]]},
+"r2_lists": {"files": ["build/wf1/r2_main/p2/lists_stub.S", "build/wf1/r2_main/p2/lists.c"], "places": [["3e8954", "3a800000", "b ls_sun"], ["3e8e30", "3a600000", "b ls_cam"]]}},
+"variants": {"0": [], "1": ["r2_ev3"], "2": ["r2_med"], "3": ["r2_lists"], "4": ["r2_ev3", "r2_med", "r2_lists"]}}

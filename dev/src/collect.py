@@ -1,0 +1,21 @@
+"""collect.py: copies the results of logs/queue.log into the folder of the graphics agents (build/wf2): fpbench.txt (pixel instructions), vpbench.txt (vertex programs), steps.txt (stepts.py), clipsteps.txt (time of the corners per step), fpx.txt"""
+import re, sys
+L = open('@BO3@/logs/queue.log', encoding='utf8', errors='replace').read().split('\n'); B = []; c = None
+for x in L:
+    m = re.match(r'== (\d+) (\d\d:\d\d:\d\d) (.*)', x)
+    if m: c = [int(m[1]), m[2], m[3], []]; B.append(c)
+    elif c: c[3].append(x)
+i0 = max(i for i, b in enumerate(B) if b[0] == 40 and b[1].startswith('20:17')); B = B[i0:]; O = '@BO3@/build/wf2/'
+HEAD = {'liveprog.txt': 'New pixel programs in the running game (fpload/fpx.py make ...; freeze.py scene [fire]); alt = programs of version 19, neu = new ones; chip 500 MHz, memory 650 MHz', 'mem/setbench.txt': 'Output of setbench.py on the console, chip 500 MHz', 'mem/cmdbench.txt': 'Output of cmdbench.py on the console', 'fpbench.txt': """Test bench of the pixel instructions, console, chip 500 MHz, memory 650 MHz (src/fpbench.py, build/wf2/fpopt/bench2.py, bench3.py, bench4.py, bench5.py; sets and programs: 'python <script> list <set>').
+Each test program replaces the edge smoothing pass (960x720 pixels). ms = time of the whole post-processing step, from the time stamps the chip writes; difference to the program 'init' (T0 + INI + END);
+cycles per pixel = difference / 0.0576 ms (24 pipes, 500 MHz); behind it cycles per instruction (number of instructions added). Scatter about 0.003 ms = 0.05 cycles.""",
+ 'vpbench.txt': 'Output of build/wf2/vp/vpbench.py on the console, chip 500 MHz, memory 650 MHz', 'steps.txt': 'Output of build/wf2/mem/stepts.py on the console, chip 500 MHz, memory 650 MHz',
+ 'clipsteps.txt': "Output of src/pausgpu.py on the console: 's<n>=clip <n> 8 8' = step n draws into a window of 8x8 pixels only (all corners, hardly any pixels); chip 500 MHz, memory 650 MHz", 'steps_welt.txt': 'Output of stepts.py on the console: walls without conditions / joined (sim), chip 500 MHz, memory 650 MHz', 'mem/cull.txt': 'Output of build/wf2/mem/cull.py on the console: pixels the chip really shades per step', 'mem/steps_grenze.txt': 'Output of stepts.py grenze cond on the console (condition only for draws with more than N triangles), chip 500 MHz, memory 650 MHz', 'shadow/stepbench.txt': 'Output of build/wf2/shadow/stepbench.py on the console, chip 500 MHz, memory 650 MHz', 'post/res/pb.txt': 'Output of build/wf2/post/pb.py on the console, chip 500 MHz, memory 650 MHz', 'vplive.txt': 'Output of build/wf2/vp/vplive.py, stepts.py and src/pausab.py on the console: all rewritten vertex programs at once, chip 500 MHz, memory 650 MHz', 'cmdbench.txt': 'Output of build/wf2/mem/cmdbench.py and stepts.py on the console: price list of the commands of the chip; the clock stands in the lines', 'vpcost.txt': 'Output of build/wf2/vp/vpcost.py with stepts.py on the console: what limits the corners of the figures; chip 500 MHz, memory 650 MHz', 'fpcost.txt': 'Output of build/wf2/fpload/fpx.py cost 40 on the console, chip 500 MHz, memory 650 MHz', 'fpx.txt': 'Output of build/wf2/fpload/fpx.py and src/pausab.py on the console'}
+KEY = {'liveprog.txt': r'fpx\.py make', 'mem/setbench.txt': r'setbench', 'mem/cmdbench.txt': r'cmdbench', 'fpbench.txt': r'fpbench|bench[2-9]\.py|valtest|brbench', 'vpbench.txt': r'vpbench', 'steps.txt': r'chiptest|^python \S*stepts(?!.*(grenze|welt_join))', 'clipsteps.txt': r'pausgpu.*clip', 'shadow/stepbench.txt': r'stepbench', 'mem/steps_grenze.txt': r'stepts.*grenze', 'steps_welt.txt': r'welt_join', 'mem/cull.txt': r'mem/cull\.py', 'post/res/pb.txt': r'post/pb\.py', 'vplive.txt': r'vplive', 'cmdbench.txt': r'cmdbench', 'vpcost.txt': r'vpcost', 'fpcost.txt': r'fpx\.py (cost|each)', 'fpx.txt': r'fpx\.py take'}
+for f, k in KEY.items():
+    S = [b for b in B if re.search(k, b[2])]
+    if f == 'fpbench.txt': S = [b for b in S if 'vpbench' not in b[2]]
+    if not S: continue
+    T = [HEAD[f]]
+    for b in S: T += ['== %d %s %s' % (b[0], b[1], b[2])] + [x for x in b[3] if x.strip() and (f != 'fpbench.txt' or 'valtest' in b[2] or 'Takte je Pixel' in x or 'Traceback' in x or 'Error' in x)]
+    open(O + f, 'w', encoding='utf8', newline='\n').write('\n'.join(T) + '\n'); print(f, len(S), 'runs', len(T), 'lines')

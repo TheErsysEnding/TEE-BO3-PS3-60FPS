@@ -1,0 +1,21 @@
+{
+ "note": "own index lists of the figures, version 4 (surfaces with nothing left are not drawn at all, the others get the new list without a jump), test in a running build that has version 3 built in. on: w32 1cc589c d69c00 ; w32 1cc57fc d6cd80   off (version 3): w32 1cc57fc b81e80 ; w32 1cc589c bde180   counters: r32 2c9ee80 12",
+ "at": "d66000",
+ "work": "2c9ee00",
+ "parts": {
+  "figs4": {
+   "files": [
+    "build/wf2/attack_order4/src/part/live4/live4.S"
+   ],
+   "defs": {},
+   "zero": 256,
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "figs4"
+  ]
+ }
+}

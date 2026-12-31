@@ -1,0 +1,202 @@
+{
+ "note": "r2_server: polling of idle SPEs in the kernel of the job queue (image b0a100, local store a00). pm_read alone, + pm_k1, + pm_k1 + pm_k2",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "variants": {
+  "0": [],
+  "1": [
+   "pm_read"
+  ],
+  "2": [
+   "pm_read",
+   "pm_k1"
+  ],
+  "3": [
+   "pm_read",
+   "pm_k1",
+   "pm_k2"
+  ]
+ },
+ "parts": {
+  "pm_read": {
+   "files": [],
+   "places": [
+    [
+     "b0bbdc",
+     "08214394",
+     "32000600"
+    ]
+   ]
+  },
+  "pm_k1": {
+   "files": [],
+   "places": [
+    [
+     "b0be10",
+     "original",
+     "1c0c0203"
+    ],
+    [
+     "b0be14",
+     "original",
+     "337d4080"
+    ],
+    [
+     "b0be18",
+     "original",
+     "1cff2802"
+    ],
+    [
+     "b0be1c",
+     "original",
+     "207e3483"
+    ],
+    [
+     "b0be20",
+     "original",
+     "3401c106"
+    ],
+    [
+     "b0be24",
+     "original",
+     "40802005"
+    ],
+    [
+     "b0be28",
+     "original",
+     "42148003"
+    ],
+    [
+     "b0be2c",
+     "original",
+     "3b808304"
+    ],
+    [
+     "b0be30",
+     "original",
+     "337c7400"
+    ],
+    [
+     "b0be34",
+     "original",
+     "327e2d80"
+    ],
+    [
+     "b0be38",
+     "original",
+     "33800702"
+    ],
+    [
+     "b0be3c",
+     "original",
+     "1401c102"
+    ],
+    [
+     "b0be40",
+     "original",
+     "217e2802"
+    ],
+    [
+     "b0be44",
+     "original",
+     "337df180"
+    ],
+    [
+     "b0be48",
+     "original",
+     "327e2580"
+    ],
+    [
+     "b0be4c",
+     "original",
+     "33800484"
+    ],
+    [
+     "b0be50",
+     "original",
+     "1c004202"
+    ],
+    [
+     "b0be54",
+     "original",
+     "1401c204"
+    ],
+    [
+     "b0be58",
+     "original",
+     "23800302"
+    ],
+    [
+     "b0be5c",
+     "original",
+     "217e8304"
+    ],
+    [
+     "b0be60",
+     "original",
+     "337d4600"
+    ],
+    [
+     "b0be64",
+     "original",
+     "327e8c00"
+    ],
+    [
+     "b0be68",
+     "original",
+     "40200000"
+    ],
+    [
+     "b0be6c",
+     "original",
+     "40200000"
+    ],
+    [
+     "b0be70",
+     "original",
+     "00000000"
+    ],
+    [
+     "b0be74",
+     "original",
+     "00000000"
+    ],
+    [
+     "b0be78",
+     "original",
+     "00000000"
+    ],
+    [
+     "b0be7c",
+     "original",
+     "00000000"
+    ],
+    [
+     "b0af9c",
+     "337e4680",
+     "3201ce80"
+    ]
+   ]
+  },
+  "pm_k2": {
+   "files": [],
+   "places": [
+    [
+     "b0af70",
+     "337fcc00",
+     "3201d900"
+    ],
+    [
+     "b0b070",
+     "12000a0d",
+     "2381c04e"
+    ],
+    [
+     "b0b2c0",
+     "337eba00",
+     "32017180"
+    ]
+   ]
+  }
+ }
+}

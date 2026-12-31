@@ -1,0 +1,40 @@
+{
+ "note": "particle clouds (rain, snow, dust: 4 to 6 per picture on zm_zod, always 1024 drops = 2048 triangles each) only where the camera looks; every pixel stays the same. Final form: the buffer of the game gets 6144 bytes more (3e4f44) and the copy is made at the end of the function that fills it (3e5260).",
+ "at": "d42000",
+ "work": "2c9d600",
+ "parts": {
+  "cloud": {
+   "files": [
+    "build/wf2/fx/pc/cl/cloud.S",
+    "build/wf2/fx/pc/cl/cloud.c"
+   ],
+   "defs": {
+    "CLW": "work+0"
+   },
+   "zero": 224,
+   "places": [
+    [
+     "3e4f44",
+     "38603080",
+     "38604880"
+    ],
+    [
+     "3e5260",
+     "e8010160",
+     "b .cld_new"
+    ],
+    [
+     "3df5d8",
+     "480452b9",
+     "bl .cld_draw"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "cloud"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "note": "rep (attack_rep/part/rep.S) and the late form of flat in one go, the two forms that would go into the patch. words 1 = both built in, without effect until the switches are set: rep = w32 2c9e580 1, late = w32 2c9e500 number of jobs (+ 10 hex = only in pictures in which the chip still has work)",
+ "at": "da8000",
+ "work": "2c9e400",
+ "parts": {
+  "late": {
+   "files": [
+    "build/wf2/mem/flat/late/late.S"
+   ],
+   "defs": {
+    "W": "work+0",
+    "LIVE": 1
+   },
+   "zero": 320,
+   "places": [
+    [
+     "40f850",
+     "4bffb311",
+     "bl late_new"
+    ],
+    [
+     "410700",
+     "4820e0cd",
+     "bl late_end"
+    ],
+    [
+     "410780",
+     "4820e04d",
+     "bl late_end"
+    ]
+   ]
+  },
+  "rep": {
+   "files": [
+    "build/wf2/attack_rep/part/rep.S"
+   ],
+   "defs": {
+    "REPW": "work+0",
+    "LIVE": 1
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3e57f0",
+     "f821ff81",
+     "b rep_list"
+    ],
+    [
+     "3ceb78",
+     "48059f15",
+     "bl rep_fill"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "late",
+   "rep"
+  ]
+ }
+}

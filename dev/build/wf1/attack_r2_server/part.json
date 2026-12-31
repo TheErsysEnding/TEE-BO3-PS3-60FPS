@@ -1,0 +1,62 @@
+{
+ "at": "d30000",
+ "work": "2c96600",
+ "parts": {
+  "ik": {
+   "files": [
+    "build/wf1/attack_r2_server/final/ik.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "68c7cc",
+     "f821ff61",
+     "b ik_ask"
+    ]
+   ]
+  },
+  "pose2": {
+   "files": [
+    "build/wf1/attack_r2_server/final/pose2.S"
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "places": [
+    [
+     "630100",
+     "f821ff41",
+     "b .pb_hit"
+    ],
+    [
+     "630d74",
+     "f821ff51",
+     "b .pb_geo"
+    ],
+    [
+     "5efcb4",
+     "4bd9c211",
+     "bl h_svpose"
+    ],
+    [
+     "116a8c",
+     "4851c779",
+     "bl .pb_par"
+    ],
+    [
+     "191ec8",
+     "4bf84b59",
+     "bl h_clpose"
+    ]
+   ],
+   "zero": 8576
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ik",
+   "pose2"
+  ]
+ }
+}

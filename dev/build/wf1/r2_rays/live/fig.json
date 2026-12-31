@@ -1,0 +1,33 @@
+{
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "fig": {
+   "files": [
+    "build/wf1/r2_rays/parts/fig.S"
+   ],
+   "places": [
+    [
+     "5efca4",
+     "48731635",
+     "b h_fsv"
+    ],
+    [
+     "191eb4",
+     "48b8f425",
+     "b h_fcl"
+    ]
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "zero": 10240
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fig"
+  ]
+ }
+}

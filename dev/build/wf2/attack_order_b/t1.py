@@ -1,0 +1,5 @@
+"""t1.py: first run of the culling program with exact arithmetic on the snapshot's own camera"""
+import sys; sys.path.insert(0, '@BO3@/build/wf2/attack_order_b'); from fig import *; import time
+for name in ('r20', 'fire'):
+    w = World(name); print(name, len(w.F), 'figures', len(w.S), 'surfaces', sum(x.on for x in w.S), 'in main memory,', sum(x.nt for x in w.S), 'triangles', 'flags', sorted({hex(x.fl) for x in w.S})); cull = open(ME + '/sim/cull_org.bin', 'rb').read(); s = msim.Script(); w.base(s, cull); w.one(s, w.rec); t = time.time(); O, txt, rc = msim.run('', w.regs, s, 't1', exe='/tmp/aob_cull_org'); print('rc', rc, txt[-300:], '%.1f s' % (time.time() - t)); X, R, mem = w.lists(O); print('cycles', X[2], 'memory', mem, 'kept', sum(x.nt if r is None else len(r) for x, r in zip(w.S, R)), 'full lists', sum(r is None for r in R), 'empty', sum(r is not None and not len(r) for r in R))
+    r = camera(F32(w.rec[64:67]), 0, 0, 0); print('camera record like the game?', [['%.6g' % v for v in q] for q in F32(w.rec[:16]).reshape(4, 4)], '\n', [['%.6g' % v for v in q] for q in F32(r[:16]).reshape(4, 4)])

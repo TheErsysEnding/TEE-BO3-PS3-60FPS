@@ -1,0 +1,3 @@
+#!/bin/sh
+# simrun.sh blob ...: builds the SPE rebuild for the current fpo.bin/stub.bin, runs it over the blobs and compares the results of the programs before and after (in WSL)
+D=${D:-spe2}; W=/tmp/$D; mkdir -p $W; cd @BO3_WSL@/build && gcc -O1 -w -I../src/spe -c -o $W/sim.o $D/sim.c && gcc -O1 -w -I../src/spe -o $W/simtest ../src/spe/simtest.c $W/sim.o -lm && gcc -O2 -w -o $W/fpotest ../src/spe/fpotest.c ../src/spe/fpo.c -lm && for b in "$@"; do (D=$D PROF=@BO3_WSL@/build/$D/prof_$b.txt $W/simtest $b $W/$b.out | tail -12; $W/fpotest cmp $b $W/$b.out | tail -${TAILN:-14}) > $W/$b.txt & done; wait; for b in "$@"; do cat $W/$b.txt; done

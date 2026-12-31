@@ -1,0 +1,3 @@
+{"at": "dbe000", "work": "2c9c000",
+ "parts": {"keep": {"files": ["build/wf2/sim/lamp/part/keep.S", "build/wf2/sim/lamp/part/keep.c"], "defs": {"LK": "work+0"}, "zero": 3872, "final": {"LK": 1}, "places": [["3dc198", "4bff1b9d", "bl .lk_link"]]}},
+ "variants": {"0": [], "1": ["keep"]}}

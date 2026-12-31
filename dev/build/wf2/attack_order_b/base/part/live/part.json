@@ -1,0 +1,35 @@
+{
+ "note": "own index lists of the figures, test in the running game. After loading: words 1 (main program part, still off); then w32 1cc589c d69e00 and w32 1cc57fc d6cf80 (the two changed job programs); switch: w32 2c9e000 n (n = 1 to 4 extra jobs, 0 = lists of the game). Counters at 2c9e080 (12 words). Everything off: w32 2c9e000 0, w32 1cc57fc b81e80, w32 1cc589c bde180, words 0",
+ "at": "d66000",
+ "work": "2c9e000",
+ "parts": {
+  "view": {
+   "files": [
+    "build/wf2/order/part/view.S"
+   ],
+   "defs": {
+    "SWITCH": "work+0",
+    "HEAD": "0x36fb00",
+    "AT": "0xd66000",
+    "SKIN": "0xd69e00",
+    "LIT": "0xd6cf80",
+    "LIVE": 1,
+    "LIMV": "0x379b00"
+   },
+   "zero": 256,
+   "places": [
+    [
+     "419978",
+     "63c30000",
+     "bl cull_view"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "view"
+  ]
+ }
+}

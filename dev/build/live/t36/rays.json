@@ -1,0 +1,44 @@
+{
+ "at": "d44000",
+ "work": "2c9e800",
+ "parts": {
+  "map": {
+   "files": [
+    "build/wf1/attack_r2_main/parts/map.S"
+   ],
+   "places": [
+    [
+     "59a8a8",
+     "f821fed1",
+     "b t_tree"
+    ]
+   ]
+  },
+  "pbox": {
+   "files": [
+    "build/wf1/r2_rays/parts/pbox.S"
+   ],
+   "places": [
+    [
+     "966828",
+     "f821ffb1",
+     "b t_box"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "map",
+   "pbox"
+  ],
+  "2": [
+   "map"
+  ],
+  "3": [
+   "pbox"
+  ]
+ },
+ "note": "map in attack_r2_main form (finite numbers checked) + pbox"
+}

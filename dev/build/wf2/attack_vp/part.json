@@ -1,0 +1,29 @@
+{
+ "at": "db0000",
+ "work": "2c9e800",
+ "parts": {
+  "vpregen": {
+   "files": [
+    "build/wf2/attack_vp/ship/vpregen_figpos.c",
+    "build/wf2/attack_vp/ship/vphook_exact6.S"
+   ],
+   "defs": {
+    "VPST": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "1f34c0",
+     "48bd0241",
+     "bl vp_hook2"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "vpregen"
+  ]
+ }
+}

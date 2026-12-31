@@ -1,0 +1,29 @@
+{
+ "note": "r2_waitdraw: new culling of r_dpvs_static, 17920 bytes",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "dpvs": {
+   "files": [
+    "build/live/v20/dpvs.S"
+   ],
+   "places": [
+    [
+     "43e358",
+     "3ce000be",
+     "ha:3ce0 dp_static"
+    ],
+    [
+     "43e370",
+     "30e71300",
+     "lo:30e7 dp_static"
+    ],
+    [
+     "43e374",
+     "31084430",
+     "31084600"
+    ]
+   ]
+  }
+ }
+}

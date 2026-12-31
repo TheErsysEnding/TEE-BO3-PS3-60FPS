@@ -1,0 +1,13 @@
+head = 0x00027000;
+S_fd = 0x0002d600;
+S_o = 0x0002d5e0;
+S_oe = 0x0002d5d0;
+S_fresh = 0x0002d6e0;
+st = 0x0002d750;
+out = 0x0002f900;
+walk = 0x0002bb40;
+run = 0x00029c18;
+swap = 0x00027538;
+clock_ = 0x00027388;
+add = 0x00029558;
+fbase = 0x27000; fpart2 = 0x2b000; fin = 0x1f2c0;

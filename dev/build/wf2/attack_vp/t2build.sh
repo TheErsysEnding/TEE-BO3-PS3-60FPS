@@ -1,0 +1,4 @@
+# builds the test programs of the converter to ship; no output = right
+gcc -O2 -w -DSHIP -fsanitize=address,undefined -o conv2s conv2.c && gcc -O2 -w -DSHIP -c -o api_s.o api.c && gcc -O2 -w -DSHIP -fsanitize=address,undefined -fno-sanitize-recover=undefined -c -o api_ss.o api.c || exit 1
+g++ -O2 -w -DSHIP -o combo2s combo2.cpp api_s.o -lquadmath && g++ -O2 -w -DSHIP -fsanitize=address,undefined -fno-sanitize-recover=undefined -o fuzz2s fuzz2.cpp api_ss.o -lquadmath && g++ -O2 -w -fsanitize=address,undefined -fno-sanitize-recover=undefined -o dmg dmg.cpp api_ss.o || exit 1
+g++ -O2 -w -ffp-contract=off -o posb_0 posbits.cpp -lquadmath && g++ -O2 -w -DWIDE -ffp-contract=off -o posb_w posbits.cpp -lquadmath && g++ -O2 -w -DFUSED -ffp-contract=off -o posb_f posbits.cpp -lquadmath && g++ -O2 -w -DWIDE -DFUSED -ffp-contract=off -o posb_wf posbits.cpp -lquadmath || exit 1

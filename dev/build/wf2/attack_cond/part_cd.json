@@ -1,0 +1,56 @@
+{
+ "note": "attack_cond: C + D alone (mask2.S, far.S). In the recipe: instead of post/part/part_mask.json, and without the line 3cec20 in live/words20.json",
+ "at": "d3e600",
+ "work": "2c9e400",
+ "parts": {
+  "mask": {
+   "files": [
+    "build/wf2/attack_cond/mask2.S"
+   ],
+   "defs": {
+    "MASKW": "work+0"
+   },
+   "zero": 32,
+   "places": [
+    [
+     "3c69b8",
+     "60650000",
+     "bl cl_scan"
+    ],
+    [
+     "3c6a24",
+     "2c040000",
+     "bl cl_check"
+    ]
+   ]
+  },
+  "far": {
+   "files": [
+    "build/wf2/attack_cond/far.S"
+   ],
+   "defs": {
+    "CWORK": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3cec20",
+     "388000f3",
+     "bl c_mask"
+    ],
+    [
+     "3db884",
+     "60000000",
+     "bl c_paint"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "mask",
+   "far"
+  ]
+ }
+}

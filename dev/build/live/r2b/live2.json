@@ -1,0 +1,243 @@
+{
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "occ": {
+   "files": [
+    "build/wf1/r2_server/final/occ.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "3ee718",
+     "3c6000e1",
+     "b oc_loop"
+    ]
+   ]
+  },
+  "r2_wake": {
+   "files": [
+    "build/wf1/r2_main/parts/wake.S"
+   ],
+   "defs": {
+    "WK": "work+0"
+   },
+   "zero": 128,
+   "places": [
+    [
+     "1917c",
+     "48daaa09",
+     "bl wk_add"
+    ],
+    [
+     "19338",
+     "48daa84d",
+     "bl wk_wait"
+    ],
+    [
+     "180ec",
+     "48a23b89",
+     "bl wk_slp"
+    ]
+   ]
+  },
+  "r2_sys": {
+   "files": [
+    "build/wf1/r2_main/parts/sys.S"
+   ],
+   "defs": {
+    "KW": "work+0",
+    "PADT": "0x2c96050"
+   },
+   "zero": 192,
+   "places": [
+    [
+     "40f5d8",
+     "4862afdd",
+     "bl cb_real"
+    ],
+    [
+     "58ef8c",
+     "484ab629",
+     "bl cb_lim"
+    ],
+    [
+     "4c6390",
+     "48574225",
+     "bl cb_lim"
+    ],
+    [
+     "61e53c",
+     "f821ff71",
+     "b w0"
+    ],
+    [
+     "5d63a0",
+     "f821ff81",
+     "b ev"
+    ],
+    [
+     "58c08c",
+     "484adc29",
+     "bl act"
+    ],
+    [
+     "58c10c",
+     "484adba9",
+     "bl act"
+    ],
+    [
+     "58c9d0",
+     "484ad285",
+     "bl pst"
+    ],
+    [
+     "4ca23c",
+     "48488fcd",
+     "bl tim"
+    ],
+    [
+     "4c9f54",
+     "484892b5",
+     "bl tim"
+    ]
+   ]
+  },
+  "r2_spin": {
+   "files": [
+    "build/wf1/r2_main/parts/spin.S"
+   ],
+   "places": [
+    [
+     "282acc",
+     "48353615",
+     "bl sp_fx"
+    ],
+    [
+     "633c88",
+     "4bfa2459",
+     "bl sp_tr"
+    ]
+   ]
+  },
+  "r2_lob": {
+   "files": [
+    "build/wf1/r2_main/parts/lob.S"
+   ],
+   "places": [
+    [
+     "5102a4",
+     "4bfffc11",
+     "bl lob"
+    ]
+   ]
+  },
+  "ik": {
+   "files": [
+    "build/wf1/r2_server/final/ik.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "68c7cc",
+     "f821ff61",
+     "b ik_ask"
+    ]
+   ]
+  },
+  "pose2": {
+   "files": [
+    "build/wf1/r2_server/final/pose2.S"
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "places": [
+    [
+     "d21338",
+     "7c852378",
+     "b .pb_hit"
+    ],
+    [
+     "d212d8",
+     "7c8b2378",
+     "b .pb_geo"
+    ],
+    [
+     "d20710",
+     "88a301fa",
+     "b h_svpose"
+    ],
+    [
+     "d20b54",
+     "f821ff41",
+     "b .pb_par"
+    ],
+    [
+     "d20758",
+     "2c1f0000",
+     "b h_clpose"
+    ]
+   ],
+   "zero": 8576
+  },
+  "link": {
+   "files": [
+    "build/wf1/r2_server/final/link.S"
+   ],
+   "defs": {},
+   "places": [
+    [
+     "5eec80",
+     "f821fe61",
+     "b rl_link"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "occ",
+   "r2_wake",
+   "r2_sys",
+   "r2_spin",
+   "r2_lob"
+  ],
+  "2": [
+   "occ",
+   "r2_wake",
+   "r2_sys",
+   "r2_spin",
+   "r2_lob",
+   "ik"
+  ],
+  "3": [
+   "occ",
+   "r2_wake",
+   "r2_sys",
+   "r2_spin",
+   "r2_lob",
+   "ik",
+   "pose2"
+  ],
+  "4": [
+   "occ",
+   "r2_wake",
+   "r2_sys",
+   "r2_spin",
+   "r2_lob",
+   "link"
+  ],
+  "5": [
+   "occ",
+   "r2_wake",
+   "r2_sys",
+   "r2_spin",
+   "r2_lob",
+   "ik",
+   "pose2",
+   "link"
+  ]
+ }
+}

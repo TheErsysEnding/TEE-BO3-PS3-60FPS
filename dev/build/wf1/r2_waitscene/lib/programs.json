@@ -1,0 +1,198 @@
+{
+"phys_gjk_collide_jq": [
+"deda34",
+14978704
+],
+"phys_jq_constraint_solver": [
+"deda40",
+14978836
+],
+"entity_offload_spu": [
+"da5280",
+123776
+],
+"dobj_bone": [
+"d0ca80",
+35584
+],
+"db_auth_edge": [
+"c8f780",
+28816
+],
+"fx_draw_sprite_geo": [
+"cf1d00",
+35604
+],
+"fx_draw_trail_geo": [
+"cfa880",
+35988
+],
+"fx_elemsetup": [
+"d03580",
+38040
+],
+"fx_add_mark": [
+"d15580",
+106960
+],
+"r_sceneents_model": [
+"c24100",
+37072
+],
+"r_stream_alloc": [
+"c1be80",
+33344
+],
+"r_stream_decompress": [
+"c01d80",
+89620
+],
+"r_stream_update_treenodes": [
+"bfeb00",
+12820
+],
+"r_stream_update_staticmodels": [
+"bf7c00",
+14612
+],
+"r_stream_update_staticsurfaces": [
+"bfb580",
+13588
+],
+"r_stream_update_dynamicmodels": [
+"bf3980",
+16916
+],
+"r_stream_combine": [
+"c17c00",
+16916
+],
+"r_stream_sort": [
+"bf0680",
+12948
+],
+"r_add_bsp": [
+"b63080",
+19888
+],
+"r_add_bsp_sun": [
+"b67e80",
+16276
+],
+"r_add_staticmodel": [
+"b6be80",
+25876
+],
+"r_add_staticmodel_sun": [
+"b72400",
+21652
+],
+"r_add_bsp_dlight": [
+"b77900",
+19136
+],
+"r_add_smodels_dlight": [
+"b7c400",
+23104
+],
+"r_draw_lit": [
+"b81e80",
+132704
+],
+"r_draw_lit_bsp": [
+"ba2500",
+75056
+],
+"r_draw_lit_static_model": [
+"bb4a80",
+79856
+],
+"r_draw_depth": [
+"bc8280",
+89856
+],
+"r_model_skin": [
+"bde180",
+12608
+],
+"r_dpvs_static": [
+"be1300",
+17456
+],
+"r_dpvs_dynmodel": [
+"be5780",
+11924
+],
+"fx_update": [
+"d2f780",
+92880
+],
+"fx_update_portalled": [
+"d46280",
+101376
+],
+"fx_update_remaining": [
+"d5ee80",
+99456
+],
+"fx_draw": [
+"ce1900",
+66496
+],
+"dobj_skel": [
+"cc6580",
+55552
+],
+"dobj_skin": [
+"cb6500",
+65664
+],
+"model_skel": [
+"cd3e80",
+55936
+],
+"r_shaderpatch_ps3": [
+"be8680",
+32672
+],
+"fx_spawn": [
+"d77300",
+81104
+],
+"snapshot": [
+"c2d200",
+110720
+],
+"nuge_physics": [
+"c48280",
+72880
+],
+"nuge_physics_collision": [
+"c59f80",
+62000
+],
+"sd_decode_ps3_mp3_spu": [
+"c96880",
+13844
+],
+"sd_mix_master": [
+"ca2180",
+24596
+],
+"sd_mix_radverb": [
+"ca8200",
+20116
+],
+"sd_mix_voice": [
+"c99f00",
+33300
+],
+"snd_occlusion": [
+"cad100",
+37784
+],
+"glass_gen_verts": [
+"b59f00",
+37168
+]
+}

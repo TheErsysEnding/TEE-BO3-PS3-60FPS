@@ -1,0 +1,5 @@
+"""fxpmem.py fire|r20 fxp|fxp4: what the loader of the effect programs (pd/part/part_<name>.json, machine code in the interpreter) leaves in the memory of the snapshot -> x/<name>_<snap>.pkl"""
+import os, sys, json, pickle; os.environ['BUILD'] = 'bo3zm19s'; sn, nm = sys.argv[1:3]; sys.argv = ['x']; sys.path[:0] = ['@BO3@/src/ppc', '@BO3@/src', '@BO3@/src/layout']; import partlive as pl, ppcrun
+H = '@BO3@/build/wf2/fx/lit/x/'; os.makedirs(H + nm, exist_ok=True); pl.O = H + nm + '/'; J = json.load(open('@BO3@/build/wf2/fx/pd/part/part_%s.json' % nm)); B, V, info = pl.make(J)
+sym = {l.split()[2]: int(l.split()[0], 16) for l in pl.run(pl.BIN + 'nm.exe', pl.O + 'fxp.elf').splitlines() if len(l.split()) == 3}; M = ppcrun.Machine(ppcrun.BASE, snap='@BO3@/logs/snap/' + sn); [M.write(a, b) for a, b in B]; M.call(sym['.fxp_end'])
+L = [(a, x) for a, o, x in M.changed() if 0x10000 <= a < 0x30d0000 or 0x30000000 <= a < 0x39f00000]; print(nm, sn, 'work', M.r32(0x2c9e000, 12), 'changed pieces', len(L), sum(len(x) for a, x in L), 'bytes'); pickle.dump(L, open(H + '%s_%s.pkl' % (nm, sn), 'wb'))

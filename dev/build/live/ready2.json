@@ -1,0 +1,555 @@
+{
+ "at": "d66000",
+ "work": "2c96600",
+ "final": true,
+ "parts": {
+  "scene_post": {
+   "files": [
+    "@BO3@/build/live/src_ready2/scene_post__post.S"
+   ],
+   "defs": {
+    "POSTW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "e44ac",
+     "f821ff51",
+     "b post_job"
+    ],
+    [
+     "8e240",
+     "f821ff71",
+     "b post_srv"
+    ],
+    [
+     "e2e50",
+     "f821ff81",
+     "b post_own"
+    ]
+   ],
+   "final": {
+    "POSTW": 1
+   }
+  },
+  "scene_anim": {
+   "files": [
+    "@BO3@/build/live/src_ready2/scene_anim__anim.S",
+    "@BO3@/build/live/src_ready2/scene_anim__anim.c"
+   ],
+   "defs": {
+    "ANIMW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "16b87c",
+     "f821ff41",
+     "b .anim_all"
+    ]
+   ],
+   "final": {
+    "ANIMW": 1
+   }
+  },
+  "scene_texr": {
+   "files": [
+    "@BO3@/build/live/src_ready2/scene_texr__texr.S"
+   ],
+   "defs": {
+    "TEXW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "43834c",
+     "4bffef2d",
+     "bl tex_touch"
+    ],
+    [
+     "438350",
+     "4bfff211",
+     "bl tex_mark"
+    ]
+   ],
+   "final": {
+    "TEXW": 1
+   }
+  },
+  "scene_area": {
+   "files": [
+    "@BO3@/build/live/src_ready2/scene_area__area.S"
+   ],
+   "defs": {
+    "AREAW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "1939b8",
+     "32f7ffff",
+     "b area_loop"
+    ],
+    [
+     "122e70",
+     "48070c7d",
+     "bl area_touch"
+    ]
+   ],
+   "final": {
+    "AREAW": 1
+   }
+  },
+  "scene_copy": {
+   "files": [
+    "@BO3@/build/live/src_ready2/scene_copy__copy.S"
+   ],
+   "defs": {
+    "COPYW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "1536a0",
+     "7d462814",
+     "b copy_a"
+    ],
+    [
+     "1501a0",
+     "7c68d014",
+     "b copy_b"
+    ],
+    [
+     "1c8b98",
+     "7c694014",
+     "b copy_c"
+    ],
+    [
+     "41a31c",
+     "7c7d3014",
+     "b copy_d"
+    ],
+    [
+     "41de60",
+     "7c674014",
+     "b copy_e"
+    ],
+    [
+     "419f98",
+     "7c673014",
+     "b copy_f"
+    ],
+    [
+     "41c104",
+     "7c642814",
+     "b copy_g"
+    ],
+    [
+     "5c3f30",
+     "7c65f014",
+     "b copy_k"
+    ],
+    [
+     "9c080c",
+     "30e50184",
+     "b copy_h"
+    ]
+   ],
+   "final": {
+    "COPYW": 1
+   }
+  },
+  "leaf_draw_texprio": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_texprio__tex.S"
+   ],
+   "places": [
+    [
+     "437278",
+     "f821ff21",
+     "b tx_prio"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_texuse": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_texuse__texuse.S"
+   ],
+   "places": [
+    [
+     "437560",
+     "f821ff11",
+     "b tx_use"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_box": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_box__box.S"
+   ],
+   "places": [
+    [
+     "3f1ad0",
+     "f821ff81",
+     "b oc_box"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_cell": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_cell__cell.S"
+   ],
+   "places": [
+    [
+     "3ea1ec",
+     "3cc00197",
+     "b ce_out"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_sort": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_sort__sort.S"
+   ],
+   "places": [
+    [
+     "3f1ce0",
+     "f821fec1",
+     "b so_rt"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_draw_bsp": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_bsp__bsp.S"
+   ],
+   "defs": {
+    "BSPW": "work+0"
+   },
+   "zero": 512,
+   "places": [
+    [
+     "3e6d18",
+     "3c800198",
+     "b ce_bsp"
+    ]
+   ]
+  },
+  "leaf_draw_clip": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_draw_clip__clip.S"
+   ],
+   "places": [
+    [
+     "3ebea8",
+     "f821fce1",
+     "b cl_poly"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_box": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_trace_box__box.S"
+   ],
+   "places": [
+    [
+     "5a4afc",
+     "f821ff71",
+     "b tr_box"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_start": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_trace_start__start.S"
+   ],
+   "places": [
+    [
+     "59b4ac",
+     "4bfff3fd",
+     "bl tr_st1"
+    ],
+    [
+     "59e1a0",
+     "4bffc709",
+     "bl tr_st1"
+    ],
+    [
+     "193f24",
+     "4840849d",
+     "bl tr_st2"
+    ],
+    [
+     "59d468",
+     "4bffef59",
+     "bl tr_st2"
+    ],
+    [
+     "59db7c",
+     "4bffe845",
+     "bl tr_st2"
+    ]
+   ],
+   "defs": {
+    "W": "work+0"
+   },
+   "zero": 512
+  },
+  "leaf_trace_anim": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_trace_anim__anim.S"
+   ],
+   "places": [
+    [
+     "637fd0",
+     "f821ff41",
+     "b tr_anim"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_mark": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_trace_mark__mark.S"
+   ],
+   "places": [
+    [
+     "641dd8",
+     "3ca001cb",
+     "b tr_mark"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_trace_upd": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_trace_upd__upd.S"
+   ],
+   "places": [
+    [
+     "636a18",
+     "f821ff31",
+     "b tr_upd"
+    ]
+   ],
+   "defs": {}
+  },
+  "prefetch_nopool": {
+   "files": [
+    "@BO3@/build/live/src_ready2/prefetch_nopool__nopool.S"
+   ],
+   "places": [
+    [
+     "3f046c",
+     "48236ba5",
+     "bl nopool"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_parts": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_fig_parts__parts.S"
+   ],
+   "places": [
+    [
+     "b3ed8",
+     "f821ff41",
+     "b fig_parts"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_loop1": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_fig_loop1__loop1.S"
+   ],
+   "places": [
+    [
+     "e4c04",
+     "3ba00000",
+     "b fig_loop1"
+    ]
+   ],
+   "defs": {}
+  },
+  "leaf_fig_loop4": {
+   "files": [
+    "@BO3@/build/live/src_ready2/leaf_fig_loop4__loop4.S"
+   ],
+   "places": [
+    [
+     "e5710",
+     "603b0000",
+     "b fig_loop4"
+    ]
+   ],
+   "defs": {}
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ],
+  "2": [
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ],
+  "3": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy"
+  ],
+  "4": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ],
+  "5": [
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip"
+  ],
+  "6": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "prefetch_nopool",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ],
+  "7": [
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd"
+  ],
+  "8": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ],
+  "9": [
+   "prefetch_nopool"
+  ],
+  "10": [
+   "scene_post",
+   "scene_anim",
+   "scene_texr",
+   "scene_area",
+   "scene_copy",
+   "leaf_draw_texprio",
+   "leaf_draw_texuse",
+   "leaf_draw_box",
+   "leaf_draw_cell",
+   "leaf_draw_sort",
+   "leaf_draw_bsp",
+   "leaf_draw_clip",
+   "leaf_trace_box",
+   "leaf_trace_start",
+   "leaf_trace_anim",
+   "leaf_trace_mark",
+   "leaf_trace_upd",
+   "prefetch_nopool"
+  ],
+  "11": [
+   "leaf_fig_parts",
+   "leaf_fig_loop1",
+   "leaf_fig_loop4"
+  ]
+ },
+ "groups": {
+  "scene": 2,
+  "leaf_draw": 4,
+  "leaf_trace": 6,
+  "prefetch": 8,
+  "leaf_fig": 10
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "main": "0x58f774",
+ "maincall": "0x7c8128",
+ "modlist": "0xdeda1c",
+ "pool": "0xe46480",
+ "workers": "0xded9f8",
+ "nworkers": "0xe46700",
+ "threads": "0x246cd30",
+ "ctrlslot": "0xdd3c9c",
+ "maxfps": "0x2167a20",
+ "vsync": "0x19743b8",
+ "sites": [
+  "0x5b5dec:M",
+  "0x5e8168:S",
+  "0x5e81c0:S",
+  "0x5b598c:M",
+  "0x1e3d98:M",
+  "0x1e4d48:M",
+  "0x3c73b0:R",
+  "0x3c7730:R"
+ ],
+ "site_swap": "0x3c73b0",
+ "site_main": "0x5b5dec",
+ "site_server": "0x5e8168",
+ "plugin": "/app_home/tee_bo3_auto.sprx",
+ "log1": "/dev_hdd0/tmp/tee_bo3_auto.txt",
+ "log2": "/dev_hdd0/game/BLES02166/USRDIR/tee_bo3_auto.txt",
+ "okmsg": "TEE-AUTO: plugin loaded\n",
+ "nomsg": "TEE-AUTO: no plugin, game runs like the original\n",
+ "errfile": "/dev_hdd0/tmp/tee_bo3_prof.err",
+ "plugin2": "/dev_hdd0/tmp/tee_bo3_auto_r4.sprx",
+ "patches": [
+  [
+   "0x7c80b0",
+   "0x3c6000b3",
+   "0x4800006c"
+  ]
+ ],
+ "cb": {
+  "pad": "0x58cb00",
+  "info": "0x58c8f4",
+  "main": "0x5b5dec",
+  "srv": "0x5e8168"
+ },
+ "budget": 260,
+ "gpu": [
+  [
+   "0x3c7414",
+   "AUSGABE+2D gesamt"
+  ],
+  [
+   "0x3c740c",
+   "3D gesamt"
+  ],
+  [
+   "0x3c6c80",
+   "2D/HUD"
+  ],
+  [
+   "0x3c6cbc",
+   "Ausgabe 43d278"
+  ],
+  [
+   "0x3c6e98",
+   "Ausgabe 3c695c"
+  ],
+  [
+   "0x3ce798",
+   "Start 43d278"
+  ],
+  [
+   "0x3ce900",
+   "Tiefe: Zeichen"
+  ],
+  [
+   "0x3ce924",
+   "Tiefe: Auftrag"
+  ],
+  [
+   "0x3ceb4c",
+   "Schatten 3dd758"
+  ],
+  [
+   "0x3ceb5c",
+   "Schatten 3dc0dc"
+  ],
+  [
+   "0x3cec54",
+   "3c815c"
+  ],
+  [
+   "0x3cec80",
+   "3cd710 a"
+  ],
+  [
+   "0x3cec94",
+   "3cd710 b"
+  ],
+  [
+   "0x3ced08",
+   "3c81a0"
+  ],
+  [
+   "0x3cedb8",
+   "DEPTH_HACK"
+  ],
+  [
+   "0x3cedf0",
+   "LIT_BSP"
+  ],
+  [
+   "0x3cee28",
+   "LIT_STATIC_MODEL"
+  ],
+  [
+   "0x3cee58",
+   "LIT"
+  ],
+  [
+   "0x3cee88",
+   "LIGHTMAP_BSP"
+  ],
+  [
+   "0x3ceeb4",
+   "LIGHTMAP_STATIC_MODEL"
+  ],
+  [
+   "0x3ceee0",
+   "LIGHT_MAP"
+  ],
+  [
+   "0x3cef08",
+   "EMISSIVE_OPAQUE"
+  ],
+  [
+   "0x3cef30",
+   "LIT_QUASI_OPAQUE"
+  ],
+  [
+   "0x3cefcc",
+   "Aufloesen 1"
+  ],
+  [
+   "0x3cf064",
+   "LIT_BSP_POST"
+  ],
+  [
+   "0x3cf094",
+   "LIT_STATIC_MODEL_POST"
+  ],
+  [
+   "0x3cf0c4",
+   "LIT_POST"
+  ],
+  [
+   "0x3cf0f8",
+   "LM_BSP_POST"
+  ],
+  [
+   "0x3cf128",
+   "LM_STATIC_POST"
+  ],
+  [
+   "0x3cf158",
+   "LM_POST"
+  ],
+  [
+   "0x3cf170",
+   "Aufloesen 2"
+  ],
+  [
+   "0x3cf198",
+   "TRANS"
+  ],
+  [
+   "0x3cf28c",
+   "3db194"
+  ],
+  [
+   "0x3cf29c",
+   "3dbe64"
+  ],
+  [
+   "0x3cf3b0",
+   "Aufloesen 3"
+  ],
+  [
+   "0x3cf440",
+   "TRANS_POST"
+  ],
+  [
+   "0x3cf468",
+   "EMISSIVE_FX"
+  ],
+  [
+   "0x3cf560",
+   "TRANS_POST_FX"
+  ],
+  [
+   "0x3cf588",
+   "VIEWMODEL_FX"
+  ],
+  [
+   "0x3cf594",
+   "3d9d24"
+  ],
+  [
+   "0x3cf61c",
+   "Aufloesen 4"
+  ],
+  [
+   "0x3cf6ac",
+   "VIEWMODEL_TRANS"
+  ],
+  [
+   "0x3cf6c4",
+   "3ce4a0"
+  ],
+  [
+   "0x3cf77c",
+   "3c0168"
+  ],
+  [
+   "0x3cf798",
+   "3cdf9c"
+  ],
+  [
+   "0x3cfa08",
+   "NACHBEARBEITUNG 3d5ae0"
+  ],
+  [
+   "0x3cfa20",
+   "Ende 43d278"
+  ],
+  [
+   "0x3cfa4c",
+   "Ende 421594"
+  ]
+ ],
+ "switch": [],
+ "names": {
+  "0x5b5160": "Com_Frame",
+  "0x328340": "G_RunFrame",
+  "0x5ed9bc": "SV_SendClientMessages",
+  "0x1e4de4": "SCR_UpdateScreen",
+  "0x16dee0": "Szene",
+  "0x41055c": "Bildende",
+  "0x3c6024": "RB_SwapBuffers",
+  "0x3c7378": "RB_ExecuteFrame"
+ }
+}

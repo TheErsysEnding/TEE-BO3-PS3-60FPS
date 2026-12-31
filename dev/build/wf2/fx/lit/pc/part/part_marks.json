@@ -1,0 +1,150 @@
+{
+ "note": "own code in the drawing job r_draw_lit: 1. particle clouds (rain, snow, dust: 4 to 6 per picture on zm_zod, always 1024 drops = 2048 triangles each) only where the camera looks; 2. the marks per draw of the effect programs (fxp) reach the draws. Work word 0: 1 = clouds as the game draws them, 2 = no marks, 4 = no clouds at all (only for measurements), 0 = both on. Form for the patch: the buffer of the game gets 6144 bytes more (3e4f44), the copy is made at the end of the function that fills it (3e5260). THIS FILE: clouds and marks per draw; ONLY together with fxp from build/wf2/fx/pd/part/part_fxp.json or part_fxp4.json (or attack_sprite/part.json), because only these programs know the number -1.",
+ "at": "d42000",
+ "work": "2c9e700",
+ "parts": {
+  "fxl": {
+   "files": [
+    "build/wf2/fx/lit/pc/fxl.S",
+    "build/wf2/fx/lit/pc/cldset.c"
+   ],
+   "defs": {
+    "CLW": "work+0"
+   },
+   "zero": 16,
+   "places": [
+    [
+     "3e4f44",
+     "38603080",
+     "38604880"
+    ],
+    [
+     "3e5260",
+     "e8010160",
+     "b .cld_new"
+    ],
+    [
+     "b991b0",
+     "40800005",
+     "330174cf"
+    ],
+    [
+     "b991b4",
+     "126d3f96",
+     "40800005"
+    ],
+    [
+     "b992d4",
+     "230026a2",
+     "33317ecf"
+    ],
+    [
+     "b99330",
+     "1c0228cd",
+     "3331774f"
+    ],
+    [
+     "b99334",
+     "12000e14",
+     "1c0228cd"
+    ],
+    [
+     "b99d4c",
+     "original",
+     "3300014f"
+    ],
+    [
+     "b99d50",
+     "original",
+     "32000880"
+    ],
+    [
+     "b99d54",
+     "original",
+     "33ae5fce"
+    ],
+    [
+     "b99d58",
+     "original",
+     "33800703"
+    ],
+    [
+     "b99d5c",
+     "original",
+     "415c5c87"
+    ],
+    [
+     "b99d60",
+     "original",
+     "40888004"
+    ],
+    [
+     "b99d64",
+     "original",
+     "43a00005"
+    ],
+    [
+     "b99d68",
+     "original",
+     "4088c806"
+    ],
+    [
+     "b99d6c",
+     "original",
+     "1801c183"
+    ],
+    [
+     "b99d70",
+     "original",
+     "210001ce"
+    ],
+    [
+     "b99d74",
+     "original",
+     "330b1480"
+    ],
+    [
+     "b99d78",
+     "original",
+     "00400000"
+    ],
+    [
+     "b99d7c",
+     "original",
+     "32302080"
+    ],
+    [
+     "b99d80",
+     "original",
+     "4020007f"
+    ],
+    [
+     "b99d84",
+     "original",
+     "00200000"
+    ],
+    [
+     "b99d88",
+     "original",
+     "4020007f"
+    ],
+    [
+     "b99d8c",
+     "original",
+     "00200000"
+    ],
+    [
+     "b99d90",
+     "original",
+     "b fxl_ref"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fxl"
+  ]
+ }
+}

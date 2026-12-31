@@ -1,0 +1,42 @@
+{
+ "note": "form for the finished patch: stands INSTEAD of fxp (attack_fx/part/part_fxp.json, same place 24a86c); fix_fz of attack_post (3cdcf4) stays for the pictures that still get the copy. Switched on from the first moment (work memory 0). Test switch: mcall d58000 n (address = start of the part), see nd/part/part_ndz.json",
+ "at": "d58000",
+ "work": "2c9d000",
+ "parts": {
+  "ndz": {
+   "files": [
+    "build/wf2/post/nd/c/ndz_entry.S",
+    "build/wf2/post/nd/c/ndz.c",
+    "build/wf2/post/nd/c/ndz_hooks.S",
+    "build/wf2/post/nd/c/ndz_data.S"
+   ],
+   "defs": {
+    "NDZW": "work+0"
+   },
+   "zero": 1664,
+   "places": [
+    [
+     "24a86c",
+     "60000000",
+     "bl .ndz_end"
+    ],
+    [
+     "3cdc78",
+     "57c307bc",
+     "bl .ndz_copy"
+    ],
+    [
+     "41f0d8",
+     "60000000",
+     "bl .ndz_views"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ndz"
+  ]
+ }
+}

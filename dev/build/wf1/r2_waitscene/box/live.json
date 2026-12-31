@@ -1,0 +1,4 @@
+{"at": "d84d00", "work": "2c9e400", "parts": {"box": {"files": ["build/wf1/r2_waitscene/box/box.S"], "places": [
+ ["1cf10", "48949919", "bl bx_v"], ["1d588", "489492a1", "bl bx_v"], ["1d850", "48948fd9", "bl bx_v"], ["1d8f8", "48948f31", "bl bx_v"], ["1d9dc", "48948e4d", "bl bx_v"], ["1e824", "48948005", "bl bx_v"],
+ ["966ee8", "4bfff941", "bl bx_v"], ["9670d0", "4bfff759", "bl bx_v"], ["967124", "4bfff705", "bl bx_v"], ["9672a8", "4bfff581", "bl bx_v"], ["9672fc", "4bfff52d", "bl bx_v"]]}},
+ "variants": {"0": [], "1": ["box"]}}

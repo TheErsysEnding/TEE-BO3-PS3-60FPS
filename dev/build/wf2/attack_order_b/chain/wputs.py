@@ -1,0 +1,4 @@
+"""wputs.py snap stage : where does the drawing job of version 19 write its commands (transfers to the memory of the chip)?"""
+import sys, re, collections; MY = sys.argv[1:]; sys.path.insert(0, "@BO3@/build/wf2/attack_order_b/chain"); sys.argv = ["x", MY[0]]; import litjob, skinjob; from litjob import *; import snap, simlib
+name, stage = MY[0], int(MY[1]); m = snap.S(name); cur = m.u(0xe0be58); fd = {0x1a8ac80: 0x1997400, 0x1997400: 0x1a8ac80}[cur]; cmd = cmdwords(m, fd, stage); s = simlib.Script(); s.L(0, bytes(0x40000)); s.L(0x4000, open(IMG[REF], 'rb').read()); start(s, m, cmd); s.D(fd + 0xda260, 16)
+O, txt, rc = simlib.run(REF, setup(name), s, 'j_puts', dict(SECS=60, LOG='1')); P = [(int(a, 16), int(n, 16)) for a, n in re.findall(r'dma 20 ls \w+ ea (\w+) n (\w+)', txt)]; print(len(P), 'puts'); print([(hex(a), hex(n)) for a, n in P][:12]); print(txt[-300:])

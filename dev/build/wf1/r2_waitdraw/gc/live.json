@@ -1,0 +1,30 @@
+{
+ "note": "live form of the PPE half (gc.S). The SPE half is switched with w32: 2cc34d8 2cf32d0 2cda720 2d0b9f0 = 35000000 (on) / 40f9a04f (off)",
+ "at": "d4d800",
+ "work": "2c9e000",
+ "parts": {
+  "fxgc": {
+   "files": [
+    "build/wf1/r2_waitdraw/gc/gc.S"
+   ],
+   "places": [
+    [
+     "28ee30",
+     "4bff2881",
+     "bl gc_sort"
+    ],
+    [
+     "281e08",
+     "33deffff",
+     "b gc_pf"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "fxgc"
+  ]
+ }
+}

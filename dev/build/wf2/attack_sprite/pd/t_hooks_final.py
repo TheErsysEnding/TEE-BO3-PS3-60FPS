@@ -1,0 +1,7 @@
+"""t_hooks_final.py [fire|r20]: fx's test of the drawing loop (t_hooks.py) with the machine code of the COMBINED file attack_sprite/part.json (effect programs in pass order, address and work memory as there) and with the surfaces my own run of the changed job wrote"""
+import sys, os, json; os.environ['BUILD'] = 'bo3zm19s'; A = sys.argv[1:]; H0 = '@BO3@/build/wf2/attack_sprite/'; sys.path[:0] = ['@BO3@/src']; sys.argv = ['x']; import partlive as pl; pl.O = H0 + 'x/obj/'
+C = json.load(open(H0 + 'part.json')); B, V, info = pl.make(C); at = B[2][0]; wk = int(info['fxp']['work'], 16); code_ = B[2][1]; W = dict(V['1']); sym_ = {l.split()[2]: int(l.split()[0], 16) for l in pl.run(pl.BIN + 'nm.exe', pl.O + 'fxp.elf').splitlines() if len(l.split()) == 3}
+s = open('@BO3@/build/wf2/fx/pd/t_hooks.py', encoding='utf8').read(); a = s.index("E=open("); b = s.index("def machine(new):"); s = s[:a] + s[b:]
+s = s.replace('AT,WK=0xd3c000,0x2c9e000', 'AT,WK=%d,%d' % (at, wk)).replace("for a,o,n in PL[1:3]: a=int(a,16); assert m.r32(a)==int(o,16),'%x'%a; m.w32(a,branch(a,n))", "for a in (0x3ddf9c,0x3de0d0): m.w32(a,W[a])")
+s = s.replace("['wsl','-e','cat','/tmp/fxjob/%s_%s.out'%(v,sn)]", "['cmd','/c','type',(H0+'x/%s_%s.out'%(v,sn)).replace('/','\\\\')]"); assert 'W[a]' in s and 'H0+' in s and 'AT,WK=%d' % at in s
+sys.argv = ['x'] + A; exec(compile(s, 't_hooks', 'exec'), dict(globals(), code=code_, sym=sym_, __name__='t'))

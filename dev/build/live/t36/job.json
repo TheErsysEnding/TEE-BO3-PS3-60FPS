@@ -1,0 +1,29 @@
+{
+ "at": "d4a000",
+ "work": "2c9e200",
+ "variants": {
+  "0": [],
+  "1": [
+   "jobt"
+  ]
+ },
+ "parts": {
+  "jobt": {
+   "files": [
+    "@BO3@/build/wf1/r2_server/job/live/jobt.S"
+   ],
+   "defs": {
+    "WORK": "work+0"
+   },
+   "zero": 320,
+   "places": [
+    [
+     "d20128",
+     "81030004",
+     "b jt_0"
+    ]
+   ]
+  }
+ },
+ "note": "copy of wf1/r2_server/job/live_job.json for bo3zmt36s"
+}

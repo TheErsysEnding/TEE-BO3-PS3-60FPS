@@ -1,0 +1,7 @@
+{
+ "note": "late form of the flat lists: own SPE job at the end of a picture's preparation. words 1 = built in (without effect until a number of jobs is set), words 0 = taken out. Switches: 2c9e500 number of jobs (0 = off, 1 to 5; 11 to 15 hex = only in pictures in which the chip still has work from the picture before), 2c9e504 lists that stay as they are (bit = number of the list), 2c9e508 switches of late.c (4 = keep the useless 'condition off'); counters from 2c9e404: jobs, lists done, lists given up, reasons, ticks of all jobs, longest job, then ticks per list",
+ "at": "da8000", "work": "2c9e400",
+ "parts": { "late": { "files": ["build/wf2/mem/flat/late/late.S"], "defs": { "W": "work+0", "LIVE": 1 }, "zero": 320,
+   "places": [["40f850", "4bffb311", "bl late_new"], ["410700", "4820e0cd", "bl late_end"], ["410780", "4820e04d", "bl late_end"]] } },
+ "variants": { "0": [], "1": ["late"] }
+}

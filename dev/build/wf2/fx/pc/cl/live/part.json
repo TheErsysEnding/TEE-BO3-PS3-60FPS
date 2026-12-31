@@ -1,0 +1,30 @@
+{
+ "note": "particle clouds (rain, snow, dust: 4 to 6 per picture on zm_zod, always 1024 drops = 2048 triangles each) only where the camera looks; every pixel stays the same. Live test: after 'words 1' once  mcall <.cld_live> 32b7e000  (makes the copy of the places in free memory); switch = first word of the work memory, 1 = as the game does it.",
+ "at": "d42000",
+ "work": "2c9d600",
+ "parts": {
+  "cloud": {
+   "files": [
+    "build/wf2/fx/pc/cl/cloud.S",
+    "build/wf2/fx/pc/cl/cloud.c"
+   ],
+   "defs": {
+    "CLW": "work+0"
+   },
+   "zero": 224,
+   "places": [
+    [
+     "3df5d8",
+     "480452b9",
+     "bl .cld_draw"
+    ]
+   ]
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "cloud"
+  ]
+ }
+}

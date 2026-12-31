@@ -1,0 +1,19 @@
+{
+ "note": "r_sceneents_model: new light calculation (spe_ents). One word: program address in the module record 19740d8+12",
+ "at": "d92000",
+ "work": "2c9e000",
+ "parts": {
+  "ents": {
+   "files": [
+    "build/wf1/spe_ents/live/ents.S"
+   ],
+   "places": []
+  }
+ },
+ "variants": {
+  "0": [],
+  "1": [
+   "ents"
+  ]
+ }
+}

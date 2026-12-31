@@ -1,0 +1,4 @@
+{"note": "new culling of the SPE job r_dpvs_static. After the upload once: w32 1cc58c8 4600 (size of the program; the old one just gets 464 unused bytes more, stays like that). new: w32 1cc58c4 d48000   old: w32 1cc58c4 be1300. Final build: constants of the registration 43e358 / 43e370 (address), 43e374 31084430 -> 31084600 (size)",
+ "at": "d48000", "work": "2c9e000",
+ "parts": {"static": {"files": ["build/wf1/r2_waitdraw/dpvs/static.S"], "places": []}},
+ "variants": {"0": [], "1": ["static"]}}

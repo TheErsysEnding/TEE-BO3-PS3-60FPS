@@ -1,0 +1,8 @@
+"""chklive.py part.json : the exact bytes that partlive.py would write into the running game (BUILD) -> job image + program for the runner (work/live/depth.img, prog.bin); then: SIMDEF=-DHEAD_EA=0x2c9e900 mkrun2.py live work/live/depth.img work/live/prog.bin@27000"""
+import sys, os, json, struct; A=sys.argv[1:]; H='@BO3@/build/wf2/shadow/mesh/'; T=H+'work/live/'; os.makedirs(T,exist_ok=True); sys.path[:0]=['@BO3@/src','@BO3@/src/layout']; sys.argv=['x',T+'x']; import partlive as PL
+from seg import off
+C=json.load(open(A[0])); B,V,info=PL.make(C); f=bytearray(PL.E); r=lambda a,k=4: bytes(f[off(f,a):off(f,a)+k]); ways=lambda v: [struct.pack_into('>I',f,off(f,a),w) for a,w in V[v]]
+prog=[(a,b) for a,b in B if len(b)>9000][0]; at,b=prog; p=b[0x100:]; head=struct.unpack_from('>I',p,16)[0]; ref=open(H+'cut.bin','rb').read(); assert p[:16]==ref[:16] and p[32:len(ref)]==ref[32:] and p[16:32]==struct.pack('>4I',head,0,0,0),'not the tested program'
+ways('1'); w=struct.unpack('>I',r(0xbddf90))[0]; assert (w+0xb8be0000)&0xffffffff==at+0x100,hex(w); j=struct.unpack('>I',r(0x40f8cc))[0]; print('jump at 40f8cc -> %x, program %x, header %x'%(0x40f8cc+((j&0x3fffffc)^0x2000000)-0x2000000,at+0x100,head)); d=r(0xbc8280,89856); open(T+'depth.img','wb').write(d); open(T+'prog.bin','wb').write(p[:len(ref)+127&~127])
+m=bytearray(open(H+'mesh.img','rb').read()); n=[i for i in range(0,89856,4) if m[i:i+4]!=d[i:i+4]]; print('words of the job that differ from the image of the tests:',len(n),['%x: %s %s'%(i,m[i:i+4].hex(),d[i:i+4].hex()) for i in n[:12]]); open(T+'where.txt','w').write('%x %x'%(at+0x100,head))
+for a,b in B: print('block %x..%x'%(a,a+len(b)))

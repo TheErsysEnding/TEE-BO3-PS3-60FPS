@@ -1,0 +1,13 @@
+{
+ "at": "d3a000",
+ "work": "2c9eac0",
+ "parts": {
+  "mask": {
+   "files": ["build/wf2/post/part/mask.S"],
+   "defs": {"MASKW": "work+0"},
+   "zero": 32,
+   "places": [["3c69b8", "60650000", "bl cl_scan"], ["3c6a24", "2c040000", "bl cl_check"]]
+  }
+ },
+ "variants": {"0": [], "1": ["mask"]}
+}

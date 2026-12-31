@@ -1,0 +1,3 @@
+{"at": "dc3400", "work": "2c9e300",
+ "parts": {"near": {"files": ["build/wf2/sim/near/near.S"], "defs": {"NEARW": "work+0"}, "zero": 16, "final": {"NEARW": 2}, "places": [["41646c", "4bfff2d9", "bl so_near"], ["4164f4", "4bfff251", "bl so_near"], ["4165b8", "4bfff18d", "bl so_near"]]}},
+ "variants": {"0": [], "1": ["near"]}}
