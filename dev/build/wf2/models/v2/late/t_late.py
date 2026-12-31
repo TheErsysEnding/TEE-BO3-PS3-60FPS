@@ -11,16 +11,17 @@ for snap in ('r20c', 'fire'):
     m = ppcrun.Machine(ELF, snap='@BO3@/logs/snap/' + snap); m.quiet()
     m.map(CTX, 0x10000); m.map(REP, 0x40000); m.map(AT, (len(code) + 0xfff) & ~0xfff)
     m.write(AT, code); m.symbols({k: v for k, v in s.items() if AT <= v < AT + len(code)}, True)
-    m.hook(0x9083d0, ret=0); m.hook(0x90853c, ret=0); m.hook(0x908a5c, ret=0); m.hook(0x908af4, ret=0)
+    m.hook(0x9083d0, ret=0); m.hook(0x90853c, ret=0); m.hook(0x908af4, ret=0)
+    for h in (0x3e5660, 0x3f3cf8, 0x3e5760, 0x421594, 0x3e57f0): m.hook(h, ret=0)
     m.hook(0xa39d14, ret=0); m.hook(0xa39eb4, ret=REP); m.hook(0xa3a094, ret=CTX + 0x800)
     m.hook(0x3dcfd4, ret=0); m.hook(0x3e130c, ret=0); m.hook(0x421678, ret=0); m.hook(0x3e52b8, ret=0)
     m.hook(0x3c5ec4, ret=0); m.hook(0x621bd0, ret=0); m.hook(0x3fea3c, ret=0)
     POOL = {b: m.r32(b + 0xca508) for b in BL}
     m.w32(0x02c7dd80, CTX); m.w32(CTX + 0, FIFO); m.w32(CTX + 4, FIFO + 0x4000); m.w32(CTX + 8, FIFO)
     m.write(W, bytes(64))
-    assert m.r32(0x3c6160) == 0x48016e75 and m.r32(0x3c640c) == 0x48542651
-    for a, n in ((0x3c6160, 'late_beg'), (0x3c640c, 'late_end')):
-        m.w32(a, 0x48000001 | ((s[n] - a) & 0x3fffffc))
+    assert m.r32(0x3c6160) == 0x48016e75 and m.r32(0x3cdf9c) == 0xf821ff41
+    m.w32(0x3c6160, 0x48000001 | ((s['late_beg'] - 0x3c6160) & 0x3fffffc))
+    m.w32(0x3cdf9c, 0x48000000 | ((s['late_end'] - 0x3cdf9c) & 0x3fffffc))
     m.keep()
 
     # Part 1: Verify full 3c6024 -> late_end emits exact RSX timestamps and preserves TOC/ABI
@@ -34,7 +35,8 @@ for snap in ('r20c', 'fire'):
         N += 1; bad += not ok
         if not ok: print('WRONG beg', snap, hex(b), r1.abi, hex(m.r32(W)), hex(w0), hex(w1))
         p_before = m.r32(CTX + 8)
-        r2 = m.call(s['late_end'], CTX, 0)
+        m.w32(CTX + 0x770, CTX + 0x1000)
+        r2 = m.call(0x3cdf9c, CTX, 0)
         p2 = m.r32(CTX + 8)
         e0, e1 = m.r32(p2 - 8), m.r32(p2 - 4)
         ok2 = (not r2.abi and p2 == p_before + 8 and e0 == 0x00041800 and e1 == (0x01000000 | ((idx_base + 1) << 4)) and m.r32(W + 24) == 1 and m.r32(W + 28) == 1)
@@ -47,26 +49,26 @@ for snap in ('r20c', 'fire'):
     m.reset(); m.write(W, bytes(64)); m.write(REP, bytes(0x40000))
     idx_base = m.r32(0x19874ec) - 400
     state = 0; streak = 0; slot = 0; pend = 0; prev_ts0 = 0
-    lim = [2000, 800, 8]; t_ns = 10_000_000_000
+    lim = [4400, 3950, 4, 4]; t_ns = 10_000_000_000
     slot_ts = [(0, 0)] * 4
     off_cnt = 0; gpu_bound_on = 0; cpu_bound_off = 0; vsync_calm_off = 0; spike_on = 0; fire700_off = 0
     for i in range(3044):
-        if i < 60:          # 500/650 GPU-bound
-            frame_us, gpu_us = 18500, 18500
-        elif i < 120:       # clip 1 8 8 / 700/850 CPU-bound
-            frame_us, gpu_us = 17000, 12000
-        elif i < 180:       # 60 FPS VSync-capped calm
-            frame_us, gpu_us = 16667, 12500
-        elif i < 240:       # Sudden GPU spike
-            frame_us, gpu_us = 18000, 18000
-        elif i < 300:       # 700/850 Dauerfeuer
-            frame_us, gpu_us = 17800, 14200
+        if i < 60:          # 500/650 GPU-bound (3D = 14.8 ms -> slack 3.7 ms)
+            frame_us, gpu_us = 18500, 14800
+        elif i < 120:       # clip 1 8 8 / 700/850 CPU-bound (3D = 10.0 ms -> slack 7.0 ms)
+            frame_us, gpu_us = 17000, 10000
+        elif i < 180:       # 60 FPS VSync-capped calm with headroom (3D = 10.5 ms -> slack 6.2 ms)
+            frame_us, gpu_us = 16667, 10500
+        elif i < 240:       # Sudden GPU spike (3D = 14.5 ms -> slack 3.5 ms)
+            frame_us, gpu_us = 18000, 14500
+        elif i < 300:       # 700/850 Dauerfeuer (3D = 11.2 ms -> slack 6.6 ms; single jitter frame at 275!)
+            frame_us, gpu_us = (17800, 14200) if i == 275 else (17800, 11200)
         else:
             if i % 300 == 0:
-                lim = random.choice([[2000, 800, 8], [2000, 800, 8], [0xffffffff, 800, 8], [1500, 500, 4], [2500, 1000, 1]])
+                lim = random.choice([[4400, 3950, 4, 4], [4400, 3950, 4, 4], [0xffffffff, 3950, 4, 4], [4300, 3500, 4, 1], [5200, 4400, 1, 3]])
                 for j, v in enumerate(lim): m.w32(s['late_set'] + 4 * j, v)
             frame_us = random.choice([16667, 17000, 17800, 19500, 22000, 33333, 250000])
-            gpu_us = random.choice([8000, 12000, 14500, 15500, 16500, 18000, 20000])
+            gpu_us = random.choice([6000, 9500, 11500, 13000, 14000, 16000, 18000])
             if gpu_us > frame_us: gpu_us = frame_us
 
         b = BL[i & 1]; nl = POOL[b] + 0x36f000
@@ -95,7 +97,10 @@ for snap in ('r20c', 'fire'):
                                 if streak >= lim[2]: streak, state = 0, 8
                             else: streak = 0
                         else:
-                            if sl < lim[1]: state, streak = 0, 0
+                            if sl < lim[1]:
+                                streak += 1
+                                if streak >= (lim[3] or 1): streak, state = 0, 0
+                            else: streak = 0
                 prev_ts0 = ts0
 
         got_st = m.r32(W + 12); got_fl = m.r32(POOL[b] + 0x36f088)

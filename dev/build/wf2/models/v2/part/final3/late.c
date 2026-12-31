@@ -1,7 +1,7 @@
 /* late.c - RSX-timestamp self-switching for own index lists (models/v2).
  * Zero TOC / .rodata accesses: late_set is passed in r3 by late.S; all constants are 32-bit immediates.
  * Uses 8 free main-memory RSX report slots (4 ring slots x 2 timestamps) at rep_end - 400 (7792..7799, strictly below auto.c's 7808..8191).
- * Start timestamp at 3c6160 (after initial RSX state at 3c6158); end timestamp at 3c640c (before VSync WaitFlip at 3c65c0).
+ * Start timestamp at 3c6160 (after initial RSX state at 3c6158); end timestamp at 3cf788 (end of 3D pass, before 3cdf9c VSync/idle wait).
  *
  * LATEW (64 bytes, 0 at start):
  *   W[0]  rep_base (main-memory report buffer base)
@@ -88,7 +88,14 @@ void late_on_beg(const volatile u32 *set)
                                     W[5] = 0u;
                                 }
                             } else {
-                                if (slack < set[1]) { W[3] = 0u; W[5] = 0u; }
+                                if (slack < set[1]) {
+                                    u32 st = W[5] + 1u;
+                                    u32 need = set[3] ? set[3] : 1u;
+                                    if (st >= need) { W[5] = 0u; W[3] = 0u; }
+                                    else W[5] = st;
+                                } else {
+                                    W[5] = 0u;
+                                }
                             }
                         }
                     }

@@ -17,6 +17,24 @@ def main():
         open(H + 'part/%s/late.S' % k, 'w', newline='\n').write(open(H + 'late/late.S').read())
         open(H + 'part/%s/late.c' % k, 'w', newline='\n').write(open(H + 'late/late.c').read())
         note = {'live3': 'own index lists for depth pass, fixed models, walls and the rigid draws of steps 14 + 15. Loaded = still off (words 1 puts the hooks into the four drawing jobs, switch 0 = lists of the game). Switch: code %x n   n = 0 off, 1 depth pass (lists 29, 30), 4 fixed models, 8 walls, 10 step 14 (weapon), 20 step 15 (movable models), 3d all, +40 = only when the chip is late (7d), +2 = count into %x' % (AT + 4, WORK), 'final3': 'own index lists for depth pass, fixed models, walls and the rigid draws of steps 14 + 15, form for the patch; may lie anywhere; switch = second word of the part (7d = all, but only when the chip is late; 3d = all, always; 1d = without step 15, d = without steps 14 + 15, 0 = off)'}[k]
-        P = {'files': ['build/wf2/models/v2/part/%s/filt.S' % k, 'build/wf2/models/v2/part/%s/late.S' % k, 'build/wf2/models/v2/part/%s/late.c' % k], 'defs': {'CNT': 'work+0', 'LATEW': 'work+128'} if k == 'live3' else {'LATEW': 'work+0'}, 'zero': 256 if k == 'live3' else 64, 'places': pl + [['3c6160', '48016e75', 'bl late_beg'], ['3c640c', '48542651', 'bl late_end']]}
-        json.dump({'note': note, 'at': '%x' % AT, 'work': '%x' % (WORK if k == 'live3' else WORK + 128), 'parts': {'ilists': P}, 'variants': {'0': [], '1': ['ilists']}}, open(H + 'part/%s/part.json' % k, 'w', newline='\n'), indent=1); print(k, len(pl) + 2, 'words,', len(d) + len(l), 'bytes + late.S/late.c')
+        # Flush-before-shaderpatch fix (33 SPU words in SM/BSP/LIT): prevents r_shaderpatch_ps3 from racing flush() DMA on map start
+        sp_fix = [
+            # r_draw_lit_static_model (bbec8c..bbecb4)
+            ['bbec8c', '04002883', '1c080083'], ['bbec90', '40800084', '3fe02804'], ['bbec94', '33048c80', '33088a80'],
+            ['bbec98', '04002883', '1c080083'], ['bbec9c', '337cae80', '04002804'], ['bbeca0', '1c080083', '3308df00'],
+            ['bbeca4', '3fe02804', '04002883'], ['bbeca8', '33088800', '40800084'], ['bbecac', '1c080083', '33048980'],
+            ['bbecb0', '04002804', '40200000'], ['bbecb4', '3308dc80', '00200000'],
+            # r_draw_lit_bsp (bab114..bab13c)
+            ['bab114', '04002883', '1c080083'], ['bab118', '40800084', '3fe02804'], ['bab11c', '3304ca80', '3308c880'],
+            ['bab120', '04002883', '1c080083'], ['bab124', '337cae80', '04002804'], ['bab128', '1c080083', '33091d00'],
+            ['bab12c', '3fe02804', '04002883'], ['bab130', '3308c600', '40800084'], ['bab134', '1c080083', '3304c780'],
+            ['bab138', '04002804', '40200000'], ['bab13c', '33091a80', '00200000'],
+            # r_draw_lit (b91c4c..b91c74)
+            ['b91c4c', '04002883', '1c080083'], ['b91c50', '40800084', '3fe02804'], ['b91c54', '3305a680', '33163080'],
+            ['b91c58', '04002883', '1c080083'], ['b91c5c', '337c9f80', '04002804'], ['b91c60', '1c080083', '33168300'],
+            ['b91c64', '3fe02804', '04002883'], ['b91c68', '33162e00', '40800084'], ['b91c6c', '1c080083', '3305a380'],
+            ['b91c70', '04002804', '40200000'], ['b91c74', '33168080', '00200000'],
+        ]
+        P = {'files': ['build/wf2/models/v2/part/%s/filt.S' % k, 'build/wf2/models/v2/part/%s/late.S' % k, 'build/wf2/models/v2/part/%s/late.c' % k], 'defs': {'CNT': 'work+0', 'LATEW': 'work+128'} if k == 'live3' else {'LATEW': 'work+0'}, 'zero': 256 if k == 'live3' else 64, 'places': pl + [['3c6160', '48016e75', 'bl late_beg'], ['3cdf9c', 'f821ff41', 'b late_end']] + sp_fix}
+        json.dump({'note': note, 'at': '%x' % AT, 'work': '%x' % (WORK if k == 'live3' else WORK + 128), 'parts': {'ilists': P}, 'variants': {'0': [], '1': ['ilists']}}, open(H + 'part/%s/part.json' % k, 'w', newline='\n'), indent=1); print(k, len(pl) + 2 + len(sp_fix), 'words,', len(d) + len(l), 'bytes + late.S/late.c')
 main()

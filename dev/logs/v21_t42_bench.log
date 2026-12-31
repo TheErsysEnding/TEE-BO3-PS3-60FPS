@@ -1,0 +1,50 @@
+=== Version 21 RC1 (bo3zmt42s) Official Benchmark ===
+--- v20check ---
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9ea00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea80: 6 0 1dad 27d 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ed00: 0 4 3 8 9d a5 106 1491f4 102 49 2c96100 1
+mask_mask          2c9f380: 0 0 5406 3e4d 8679 0 0 0 0 0 0 0
+mask_far           2c9f400: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f480: 0 0 18d0054 0 4c52805a 1e5d 3 0 0 0 0 0
+trim_trimtab       2c9f500: 0 8 b61 0 3a 261fb e042ad 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+00000 00000000
+client 018c42e8 pos 748 -5231 128 ang 0 0 0 health 00640064 leveltime 127250 t=207707ms
+done 8 t=207707ms
+
+--- 500/650 crowdbase 4 (OUT-OF-THE-BOX) ---
+1 ohne       16.6 ms = 60.1 FPS
+1 mit Feuer  18.4 ms = 54.4 FPS
+2 ohne       16.7 ms = 59.8 FPS
+2 mit Feuer  19.3 ms = 51.8 FPS
+3 ohne       16.7 ms = 60.0 FPS
+3 mit Feuer  18.5 ms = 54.2 FPS
+4 ohne       16.7 ms = 59.9 FPS
+4 mit Feuer  18.9 ms = 52.9 FPS
+ohne       Mittel 16.7 ms = 59.9 FPS
+mit Feuer  Mittel 18.8 ms = 53.3 FPS
+  LATEW (500 after crowdbase): gpu3d=10.88ms frame=16.66ms slack=5.78ms state=8 (OFF) streak=0
+  shadow2 (500 after crowdbase): evict=0 max_pool=0x314000
+Saved screenshot v21_500_easy0.png
+
+--- 700/850 crowdbase 4 (OUT-OF-THE-BOX) ---
+1 ohne       16.7 ms = 60.1 FPS
+1 mit Feuer  18.2 ms = 54.8 FPS
+2 ohne       16.7 ms = 59.8 FPS
+2 mit Feuer  17.1 ms = 58.6 FPS
+3 ohne       16.7 ms = 59.7 FPS
+3 mit Feuer  17.5 ms = 57.0 FPS
+4 ohne       16.7 ms = 59.9 FPS
+4 mit Feuer  18.1 ms = 55.2 FPS
+ohne       Mittel 16.7 ms = 59.9 FPS
+mit Feuer  Mittel 17.7 ms = 56.4 FPS
+  LATEW (700 after crowdbase): gpu3d=9.87ms frame=16.62ms slack=6.80ms state=8 (OFF) streak=0
+  shadow2 (700 after crowdbase): evict=0 max_pool=0x314000
+Saved screenshot v21_700_easy0.png

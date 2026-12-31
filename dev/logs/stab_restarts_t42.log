@@ -1,0 +1,106 @@
+19:21:02 === TEST 1: Death -> Game Over -> Lobby -> New Match ===
+19:21:19 After god 0 (15s): run 176 t=3096170ms
+god ok
+client 018c42e8 pos 1561 -1519 842 ang 0 291 0 health 00640064 leveltime 2884450 t=3111170ms
+done 176 t=3111170ms
+19:22:50 New match load: run 178 t=3155528ms
+client 018c42e8 pos 762 -5329 128 ang 0 0 0 health 00640064 leveltime 35650 t=3202428ms
+done 178 t=3202428ms
+19:23:01 New match live: t=3204246ms
+god ok
+dvar 019083c4 flags 01800100 old 0 new 1 t=3210746ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 45500 t=3212246ms
+done 179 t=3212246ms
+19:23:01 DEATH -> NEW MATCH OK!
+19:23:01 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t42s.parts.json
+19:23:04 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 17f 59 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9ea00: 9b f8 3f 6 0 0 0 0 0 0 0 0
+nach_cube          2c9ea80: 4 0 29694 2d32 13a5dd8 1410860 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ed00: 0 6 3 8 9d a5 106 10409d 102 49 2c96100 1
+mask_mask          2c9f380: 0 0 7c992 55f4a a9134 0 0 0 0 0 0 0
+mask_far           2c9f400: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f480: 0 0 18d0054 0 2e73deab 298c6 bb 0 0 0 0 0
+trim_trimtab       2c9f500: 0 12 b61 0 3a 261fb e042ad 0 0 0 0 0
+Eckpunktprogramme [155, 248, 63, 6] ANDERS ALS ERWARTET (125 145 42 4)
+unbekannte Figurenprogramme 0 | Grenze richtig
+00 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 48650 t=3215439ms
+done 180 t=3215439ms
+19:23:04 === TEST 2: Cold Restart #1 ===
+19:23:04 == python @BO3@/src/autorun.py quit
+19:23:28 19:23:26 Ende: MEM: 2,328 KB (XMB) HD
+19:23:28 Takt im XMB (500, 650, 650)
+19:23:36 == python @BO3@/src/autorun.py start 0
+19:26:00 19:23:56 Disc-Symbol passt zu 1.00
+19:24:55 Titel 080 t=43758ms
+done 1 t=44436ms
+19:24:57 Menue "Lokal" passt zu 0.86
+19:25:48 Runde 0 health 00640064 leveltime 17700 t=98519ms
+done 2 t=98519ms
+19:26:00 s 00800100 old 0 new 1 t=109866ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=109866ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30000 t=110866ms
+done 3 t=110866ms
+19:26:00 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t42s.parts.json
+19:26:04 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9ea00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea80: b 0 a09 15a 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ed00: 0 4 3 8 9d a5 106 ebf43 102 49 2c96100 1
+mask_mask          2c9f380: 0 0 152f 14b2 3211 0 0 0 0 0 0 0
+mask_far           2c9f400: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f480: 0 0 18d0054 0 8455e01a 98e 3 0 0 0 0 0
+trim_trimtab       2c9f500: 0 8 b61 0 3a 261fb d8ff4a 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 34150 t=114974ms
+done 4 t=114974ms
+19:26:04 === TEST 3: Cold Restart #2 ===
+19:26:04 == python @BO3@/src/autorun.py quit
+19:26:28 19:26:25 Ende: MEM: 2,328 KB (XMB) HD
+19:26:28 Takt im XMB (500, 650, 650)
+19:26:36 == python @BO3@/src/autorun.py start 0
+19:28:59 19:26:55 Disc-Symbol passt zu 1.00
+19:27:54 Titel 080 t=43926ms
+done 1 t=44274ms
+19:27:56 Menue "Lokal" passt zu 0.71
+19:28:47 Runde 0 health 00640064 leveltime 17650 t=97774ms
+done 2 t=97774ms
+19:28:59 s 00800100 old 0 new 1 t=109126ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=109126ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30000 t=110126ms
+done 3 t=110126ms
+19:28:59 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t42s.parts.json
+19:29:02 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9ea00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea80: 9 0 a10 12f 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ed00: 0 4 3 8 9d a5 106 fe4c6 102 49 2c96100 1
+mask_mask          2c9f380: 0 0 153f 1495 3215 0 0 0 0 0 0 0
+mask_far           2c9f400: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f480: 0 0 18d0054 0 d598c65a 983 2 0 0 0 0 0
+trim_trimtab       2c9f500: 0 8 b61 0 3a 261fb dfda8c 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 34150 t=114275ms
+done 4 t=114275ms
+19:29:02 === Clean exit to XMB (500/650) ===
+19:29:02 == python @BO3@/src/autorun.py quit
+19:29:26 19:29:24 Ende: MEM: 2,328 KB (XMB) HD
+19:29:26 Takt im XMB (500, 650, 650)
+19:29:26 ALL_STABILITY_OK
