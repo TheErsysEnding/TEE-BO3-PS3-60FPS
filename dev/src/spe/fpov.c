@@ -30,7 +30,7 @@ static const vu REV[16] = { Z4(0, 8, 4, 12), Z4(2, 10, 6, 14), Z4(1, 9, 5, 13), 
 static const vu H2R[16] = { Z4(0, 4, 4, 4), Z4(8, 12, 12, 12), Z4(8, 12, 12, 12), Z4(8, 12, 12, 12) }, R2H[4] = { Z4(0, 3, 12, 15) }, FULL[16] = { Z4(0, 0, 0, 1), Z4(0, 0, 0, 1), Z4(0, 0, 0, 1), Z4(2, 2, 2, 3) };
 static const vf SCL[8] = { { 1, 1, 1, 1 }, { 2, 2, 2, 2 }, { 4, 4, 4, 4 }, { 8, 8, 8, 8 }, { 1, 1, 1, 1 }, { .5f, .5f, .5f, .5f }, { .25f, .25f, .25f, .25f }, { .125f, .125f, .125f, .125f } };
 typedef struct { vu w, c; vf sv[3], rv; vu a, k; } FI;    /* a: kind, mask, condition always true, 1 constant in use | 2 alive; k: known components of the operands and of the result */
-static vu PAT[256]; static vf RV[130]; static vu RK[130], LN[130]; static FI P[NMAX]; static u32 ready;
+static vu PAT[256]; static vf RV[130]; static vu RK[130], LN[130]; static FI P[NMAX]; static u32 ready __attribute__((section(".data"))) = 1;
 static void init(void) { int i; for (i = 0; i < 256; i++) { vu v = spu_and(spu_rlmask(spu_splats((u32)i), ((vi){ 0, -2, -4, -6 })), 3); v = spu_or(spu_sl(v, 2), spu_sl(v, 10)); PAT[i] = spu_add(spu_or(v, spu_sl(v, 16)), 0x00010203); } ready = 0x5a5a; }
 static inline vf rcp(vf x) { vf y = spu_re(x); return spu_madd(spu_nmsub(x, y, spu_splats(1.f)), y, y); }
 static inline vf rsq(vf x) { vf y = spu_rsqrte(x), h = spu_splats(.5f); return spu_madd(spu_mul(h, y), spu_nmsub(spu_mul(x, y), y, spu_splats(1.f)), y); }

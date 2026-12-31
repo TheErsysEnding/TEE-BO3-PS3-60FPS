@@ -14,7 +14,7 @@ typedef vector float vf; typedef vector unsigned int vu; typedef vector signed i
 #endif
 #define FDS 0x3422080u                       /* 1997400 + 1a8ac80: the two picture blocks take turns, so this minus our block = block of the picture before */
 #define NOTE 0x36f000                        /* 128 bytes at the end of each of the two command memories: pieces taken by our lists in its last picture, one word per kind of list. Everybody takes pieces of 16 KB, the last one ends at 36c000; behind 36fa80 other parts have their places */
-#define ROOM 0x35c000                        /* game + our lists together shall end here (36c000 without 4 pieces) */
+#define ROOM 0x32c000                        /* game + our lists together shall end here (stays below shadow's 32fb00 cutoff with world form c0000) */
 #define TOP 0x39f00000u                      /* end of the mapped main memory */
 #define RING 2048                            /* corners in the window (power of two) */
 #define PI 768                               /* indices per piece (a multiple of 48) */

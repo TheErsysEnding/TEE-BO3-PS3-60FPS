@@ -47,7 +47,7 @@ static const vb L2W[3] = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1
 static const vb OV1[3] = { { 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7 }, { 0, 1, 2, 3, 8, 9, 10, 11, X, X, X, X, X, X, X, X }, { X, X, X, X, X, X, X, X, 0, 1, 2, 3, 8, 9, 10, 11 } }, OV2 = { 8, 9, 10, 11, 8, 9, 10, 11, 12, 13, 14, 15, 12, 13, 14, 15 };
 static const vu OVH[3] = { O4, F4, F4 };
 typedef struct { vu w, c; vf v0, v1, v2, r; vu a, pad; } FI;                 /* a: kind (forwards), condition always true, 0, 1 constant in use | 2 alive */
-static vu PAT[256]; static vf RV[194]; static vu LV[65]; static FI P[NMAX + 1]; static u32 ready;
+static vu PAT[256]; static vf RV[194]; static vu LV[65]; static FI P[NMAX + 1]; static u32 ready __attribute__((section(".data"))) = 1;
 static void init(void) { int i; vu a = { 0, 1, 2, 3 }; const vu st = spu_splats(4u); for (i = 0; i < 256; i += 4) { int k; for (k = 0; k < 4; k++) { vu n = spu_splats((u32)(i + k)), v = spu_and(spu_rlmask(n, ((vi){ 0, -2, -4, -6 })), 3); v = spu_or(spu_sl(v, 2), spu_sl(v, 10)); PAT[i + k] = spu_add(spu_or(v, spu_sl(v, 16)), 0x00010203); } } (void)a; (void)st; ready = 0x5a5a; }
 static inline vf rcp(vf x) { vf y = spu_re(x); return spu_madd(spu_nmsub(x, y, spu_splats(1.f)), y, y); }
 static inline vf rsq(vf x) { vf y = spu_rsqrte(x), h = spu_splats(.5f); return spu_madd(spu_mul(h, y), spu_nmsub(spu_mul(x, y), y, spu_splats(1.f)), y); }

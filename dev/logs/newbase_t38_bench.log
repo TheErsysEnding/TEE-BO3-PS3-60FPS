@@ -1,0 +1,87 @@
+XMB match: 1.0
+== 13:27:08 python -u autorun.py start 0
+13:27:28 Disc-Symbol passt zu 1.00
+13:28:27 Titel 080 t=44120ms
+done 2 t=44728ms
+13:28:29 Menue "Lokal" passt zu 0.84
+13:29:20 Runde 0 health 00640064 leveltime 17900 t=98194ms
+done 3 t=98194ms
+13:29:32 s 00800101 old 0 new 1 t=109838ms
+dvar 019083c4 flags 01800101 old 0 new 1 t=109838ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30550 t=110838ms
+done 4 t=110838ms
+== 13:29:40 python -u v20check.py ../build/patch/zm_t38s.parts.json
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9e980: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea00: 1 0 bc8 14c 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec00: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ec80: 0 4 3 8 9d a5 106 fbbfa 102 49 2c96100 1
+mask_mask          2c9f300: 0 0 1a8a 181f 391b 0 0 0 0 0 0 0
+mask_far           2c9f380: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f400: 0 0 18d0054 0 417d6707 b45 3 0 0 0 0 0
+trim_trimtab       2c9f480: 0 8 b61 0 3a 261fb dd15fd 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 42650 t=122971ms
+done 5 t=122971ms
+== 13:29:52 python -u autorun.py clock 700
+13:30:07 GPU 700, VRAM 850/850
+== 13:30:15 python -u zkill.py
+Tabelle 0x37ae2900
+run 9 t=175458ms
+dump 37ae2900 002896a0 t=175627ms
+done 9 t=175627ms
+2660000 Byte
+13:31:00 Runde 20 laeuft
+13:31:48 run 11 t=202900ms
+client 018c42e8 pos 880 -5236 128 ang 0 0 0 health 00640064 leveltime 168600 t=248900ms
+done 11 t=248900ms
+== 13:31:56 python -u crowdbase.py 4
+1 ohne       16.6 ms = 60.1 FPS
+1 mit Feuer  18.2 ms = 54.9 FPS
+2 ohne       16.7 ms = 59.9 FPS
+2 mit Feuer  18.9 ms = 52.9 FPS
+3 ohne       16.7 ms = 59.9 FPS
+3 mit Feuer  16.9 ms = 59.0 FPS
+4 ohne       16.6 ms = 60.2 FPS
+4 mit Feuer  18.5 ms = 54.2 FPS
+ohne       Mittel 16.7 ms = 60.0 FPS
+mit Feuer  Mittel 18.1 ms = 55.2 FPS
+== 13:34:36 python -u autorun.py clock 500
+13:34:48 GPU 500, VRAM 650/650
+== 13:34:56 python -u crowdbase.py 4
+1 ohne       17.6 ms = 56.9 FPS
+1 mit Feuer  17.8 ms = 56.1 FPS
+2 ohne       16.6 ms = 60.2 FPS
+2 mit Feuer  19.1 ms = 52.5 FPS
+3 ohne       16.7 ms = 59.8 FPS
+3 mit Feuer  18.3 ms = 54.8 FPS
+4 ohne       17.8 ms = 56.2 FPS
+4 mit Feuer  18.2 ms = 54.9 FPS
+ohne       Mittel 17.2 ms = 58.2 FPS
+mit Feuer  Mittel 18.3 ms = 54.5 FPS
+== 13:37:35 python -u v20check.py ../build/patch/zm_t38s.parts.json
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9e980: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea00: 5 0 723f 821 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec00: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ec80: 0 4 3 8 9d a5 106 fbbfa 102 49 2c96100 1
+mask_mask          2c9f300: 1 0 1626e f2b7 1f180 0 0 0 0 0 0 0
+mask_far           2c9f380: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f400: 0 0 18d0054 0 11ebae3b 7886 d 0 0 0 0 0
+trim_trimtab       2c9f480: 0 8 b61 0 3a 261fb dd15fd 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+0000 00000000
+client 018c42e8 pos 857 -5330 127 ang 0 0 0 health 00640064 leveltime 517050 t=597376ms
+done 38 t=597376ms
+FERTIG 13:37:46

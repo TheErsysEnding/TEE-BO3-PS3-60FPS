@@ -1,47 +1,128 @@
-"""t_late.py [elf]: late.S in the interpreter over the recordings r20c and fire.
-1. late_note and late_fin one behind the other, thousands of pictures with made-up times and limits, against the same rule written down again in python
-2. the game's own functions 3c6024 (beginning of a picture in the drawing thread) and 3e5410 (the chip's interrupt) with and without our jumps: nothing else may change"""
-import sys, random; sys.path.insert(0, '@BO3@/src/ppc'); import ppcrun, struct
-ELF = sys.argv[1] if len(sys.argv) > 1 else ppcrun.BASE; W = 0x2c9e680; AT = 0xdcf000; BL = (0x1997400, 0x1a8ac80); bad = N = 0; seen = {}; U = 0xffffffff
+"""t_late.py [elf]: RSX-timestamp late.S + late.c built with the real Windows ppu-lv2-gcc toolchain (partlive.build) and verified in ppcrun over r20c and fire."""
+import sys, os, random, struct; os.environ.setdefault('BUILD', 'bo3zmt36s'); sys.path[:0] = ['@BO3@/src/ppc', '@BO3@/src']; import ppcrun, partlive
+ELF = sys.argv[1] if len(sys.argv) > 1 else ppcrun.BASE
+W = 0x2c9e680; AT = 0xdcf000; BL = (0x1997400, 0x1a8ac80); REP = 0x39d00000; CTX = 0x3a00000; FIFO = 0x3a01000
+bad = N = 0; seen = {}
+
+code, s = partlive.build('t_late', ['build/wf2/models/v2/late/late.S', 'build/wf2/models/v2/late/late.c'], {'LATEW': W}, AT)
+print('built late.S + late.c:', len(code), 'bytes, syms:', {k: hex(v) for k, v in s.items() if 'late' in k})
+
 for snap in ('r20c', 'fire'):
-    m = ppcrun.Machine(ELF, snap='@BO3@/logs/snap/' + snap); m.quiet(); m.hook(0x9083d0, ret=0)          # 9083d0 only tells the chip how far the commands are written (its register is not in the recording)
-    m.map(0x3a00000, 0x1000); m.hook(0xa3a094, ret=0x3a00000); POOL = {b: m.r32(b + 0xca508) for b in BL}; m.write(W, bytes(16)); m.keep(); C = [(g, f, o, b) for g, f in ((100, 100), (100, 99), (0, U), (None, None)) for o in (0, 8) for b in BL]; R = {}
-    for new in (0, 1):
-        m.reset()
-        if new:
-            s = m.loadcode(['@BO3@/build/wf2/models/v2/late/late.S'], AT, defs=['LATEW=%#x' % W]); assert m.r32(0x3c60a8) == 0x7c2004ac and m.r32(0x3e5448) == 0x93e4b8e8
-            for a, n in ((0x3c60a8, 'late_note'), (0x3e5448, 'late_fin')): m.w32(a, 0x48000001 | (s[n] - a & 0x3fffffc))
-            m.keep()
-        for c in C:                                                                        # part 2, whole functions
-            m.reset(); g, f, o, b = c; m.option('tb', 5000000); m.option('tbstep', 1000)
-            if g is not None: m.w32(0xe0b8e4, g); m.w32(0xe0b8e8, f)
-            m.w32(W + 12, o); m.w32(POOL[b] + 0x36f088, 0x55); nl = POOL[b] + 0x36f000; m.write(nl, bytes(range(1, 129))); r = m.call(0x3c6024, b); x = m.changed(); R[new, 'begin', c] = r.r3, [y for y in x if not (W <= y[0] < W + 16 or nl <= y[0] < nl + 0x80 or nl + 0x88 <= y[0] < nl + 0x8c)], m.r32(nl + 0x88), r.n, m.read(nl, 128) == (bytes(128) if new and o else bytes(range(1, 129)))
-            for cause in (0x00020000, 0x00010005):
-                m.reset(); m.w32(0xe0b8e8, f or 7); m.option('tb', 6000000); m.option('tbstep', 1000); r = m.call(0x3e5410, cause); x = m.changed(); R[new, 'fin', c, cause] = 0, [y for y in x if not W <= y[0] < W + 4], m.r32(W), r.n, m.r32(0xe0b8e8)
-    for k in [k for k in R if k[0] == 0]:
-        a, b = R[k], R[(1,) + k[1:]]; ok = a[:2] == b[:2] and a[4:] == b[4:] and (k[1] == 'fin' or a[4] is True); N += 1
-        ok = ok and (b[2] in (0, 8) and a[2] == 0x55 if k[1] == 'begin' else b[2] in (6000000, 6001000, 6002000, 6003000) and a[2] == 0); bad += not ok; seen[snap, k[1]] = 'instructions %d -> %d' % (a[3], b[3])
-        if not ok and bad < 4: print('WRONG', snap, k, [x[2:] for x in (a, b)], a[1][:4], b[1][:4])
-    random.seed(5); st = [0, 0, 0, 0]; g = f = 100; t = 1000; lim = [240000, 40000, 16]; sw = off = 0                 # part 1
-    m.reset(); m.write(W, bytes(16)); m.w32(0xe0b8e4, g); m.w32(0xe0b8e8, f); m.option('tbstep', 0)
-    for i in range(3000):
-        if i % 250 == 0:
-            lim = random.choice([[240000, 40000, 16], [240000, 40000, 16], [100, 50, 1], [U, 40000, 16], [0, 0, 1], [240000, 40000, 3], [0x80000000, 0x7fffffff, 2]]); [m.w32(s['late_set'] + 4 * j, v) for j, v in enumerate(lim)]; calm = random.choice([0.02, 0.1, 0.5])
-            if random.random() < .3: g = f = U - 3; m.w32(0xe0b8e4, g); m.w32(0xe0b8e8, f)
-        g = g + 1 & U; m.w32(0xe0b8e4, g)                                                 # the drawing thread gives the picture away
-        rest = random.choice([240000, 239999, 40000, 39999, 0, 1, 1 << 31, 300000]) if random.random() < calm else random.randrange(200000, 900000); late = random.random() < calm / 5
-        t = t + random.randrange(1, 1500000) & U
-        if not late or f != g - 1 & U:
-            m.option('tb', t | random.getrandbits(8) << 32); m.call('late_fin', 247, 0xe10000, regs={'r31': f + 1 & U}) if 0 else None
-            f = g; m.w32(0xe0b8e8, f); m.w32(W, t); st[0] = t
-        now = t + rest & U; m.option('tb', now | random.getrandbits(8) << 32); b = random.choice(BL); no = random.random() < .03
-        m.w32(0x1947d00, b); m.w32(b + 0xca508, 0 if no else POOL[b]); m.w32(POOL[b] + 0x36f088, 0x77); nl = POOL[b] + 0x36f000; m.write(nl, bytes(range(1, 129))); was = st[3]; m.call('late_note')
-        left = (now - st[0] & U) if g == f else 0; st[1] = left
-        if st[3]: st[3] = 8 if left >= lim[1] else 0
+    m = ppcrun.Machine(ELF, snap='@BO3@/logs/snap/' + snap); m.quiet()
+    m.map(CTX, 0x10000); m.map(REP, 0x40000); m.map(AT, (len(code) + 0xfff) & ~0xfff)
+    m.write(AT, code); m.symbols({k: v for k, v in s.items() if AT <= v < AT + len(code)}, True)
+    m.hook(0x9083d0, ret=0); m.hook(0x90853c, ret=0); m.hook(0x908a5c, ret=0); m.hook(0x908af4, ret=0)
+    m.hook(0xa39d14, ret=0); m.hook(0xa39eb4, ret=REP); m.hook(0xa3a094, ret=CTX + 0x800)
+    m.hook(0x3dcfd4, ret=0); m.hook(0x3e130c, ret=0); m.hook(0x421678, ret=0); m.hook(0x3e52b8, ret=0)
+    m.hook(0x3c5ec4, ret=0); m.hook(0x621bd0, ret=0); m.hook(0x3fea3c, ret=0)
+    POOL = {b: m.r32(b + 0xca508) for b in BL}
+    m.w32(0x02c7dd80, CTX); m.w32(CTX + 0, FIFO); m.w32(CTX + 4, FIFO + 0x4000); m.w32(CTX + 8, FIFO)
+    m.write(W, bytes(64))
+    assert m.r32(0x3c6160) == 0x48016e75 and m.r32(0x3c640c) == 0x48542651
+    for a, n in ((0x3c6160, 'late_beg'), (0x3c640c, 'late_end')):
+        m.w32(a, 0x48000001 | ((s[n] - a) & 0x3fffffc))
+    m.keep()
+
+    # Part 1: Verify full 3c6024 -> late_end emits exact RSX timestamps and preserves TOC/ABI
+    for b in BL:
+        m.reset(); m.w32(0x1947d00, b); m.w32(CTX + 8, FIFO); m.w32(POOL[b] + 0x36f088, 0x55)
+        r1 = m.call(0x3c6024, b)
+        p1 = m.r32(CTX + 8)
+        idx_base = m.r32(0x19874ec) - 400
+        w0, w1 = m.r32(p1 - 8), m.r32(p1 - 4)
+        ok = (not r1.abi and m.r32(W) == REP and m.r32(W + 40) == idx_base and w0 == 0x00041800 and w1 == (0x01000000 | (idx_base << 4)) and m.r32(POOL[b] + 0x36f088) == 0)
+        N += 1; bad += not ok
+        if not ok: print('WRONG beg', snap, hex(b), r1.abi, hex(m.r32(W)), hex(w0), hex(w1))
+        p_before = m.r32(CTX + 8)
+        r2 = m.call(s['late_end'], CTX, 0)
+        p2 = m.r32(CTX + 8)
+        e0, e1 = m.r32(p2 - 8), m.r32(p2 - 4)
+        ok2 = (not r2.abi and p2 == p_before + 8 and e0 == 0x00041800 and e1 == (0x01000000 | ((idx_base + 1) << 4)) and m.r32(W + 24) == 1 and m.r32(W + 28) == 1)
+        N += 1; bad += not ok2
+        if not ok2: print('WRONG end', snap, hex(b), r2.abi, hex(e0), hex(e1), m.r32(W + 24), m.r32(W + 28))
+        seen[snap] = 'beg %d insns, end %d insns' % (r1.n, r2.n)
+
+    # Part 2: Reference model over 3044 simulated frames across all regimes
+    random.seed(7)
+    m.reset(); m.write(W, bytes(64)); m.write(REP, bytes(0x40000))
+    idx_base = m.r32(0x19874ec) - 400
+    state = 0; streak = 0; slot = 0; pend = 0; prev_ts0 = 0
+    lim = [2000, 800, 8]; t_ns = 10_000_000_000
+    slot_ts = [(0, 0)] * 4
+    off_cnt = 0; gpu_bound_on = 0; cpu_bound_off = 0; vsync_calm_off = 0; spike_on = 0; fire700_off = 0
+    for i in range(3044):
+        if i < 60:          # 500/650 GPU-bound
+            frame_us, gpu_us = 18500, 18500
+        elif i < 120:       # clip 1 8 8 / 700/850 CPU-bound
+            frame_us, gpu_us = 17000, 12000
+        elif i < 180:       # 60 FPS VSync-capped calm
+            frame_us, gpu_us = 16667, 12500
+        elif i < 240:       # Sudden GPU spike
+            frame_us, gpu_us = 18000, 18000
+        elif i < 300:       # 700/850 Dauerfeuer
+            frame_us, gpu_us = 17800, 14200
         else:
-            st[2] = st[2] + 1 if left >= lim[0] else 0
-            if st[2] >= lim[2]: st[2], st[3] = 0, 8
-        off += st[3] > 0; N += 1; got = [m.r32(W + 4 * j) for j in range(4)]; fl = m.r32(POOL[b] + 0x36f088); ok = got == st and fl == (0x77 if no else st[3]) and m.read(nl, 128) == (bytes(128) if was and not no else bytes(range(1, 129))); bad += not ok; sw += 1
-        if not ok and bad < 4: print('WRONG', snap, i, lim, 'got', got, 'want', st, hex(fl), no); print(was, no, '%x' % nl, m.read(nl, 128).hex())
-    print(snap, seen[snap, 'begin'], '| interrupt', seen[snap, 'fin'], '| made-up pictures', sw, 'of them with lists off', off); del m
+            if i % 300 == 0:
+                lim = random.choice([[2000, 800, 8], [2000, 800, 8], [0xffffffff, 800, 8], [1500, 500, 4], [2500, 1000, 1]])
+                for j, v in enumerate(lim): m.w32(s['late_set'] + 4 * j, v)
+            frame_us = random.choice([16667, 17000, 17800, 19500, 22000, 33333, 250000])
+            gpu_us = random.choice([8000, 12000, 14500, 15500, 16500, 18000, 20000])
+            if gpu_us > frame_us: gpu_us = frame_us
+
+        b = BL[i & 1]; nl = POOL[b] + 0x36f000
+        m.w32(0x1947d00, b); m.w32(CTX + 8, FIFO); m.w32(POOL[b] + 0x36f088, 0x77)
+        m.write(nl, bytes(range(1, 129)))
+
+        was_off = state
+        r = m.call(s['.late_on_beg'], s['late_set'])
+        assert not r.abi, r.abi
+
+        old = (slot + 1) & 3
+        if pend & (1 << old):
+            ts0, ts1 = slot_ts[old]
+            pend &= ~(1 << old)
+            if ts0 and ts1 and ts1 >= ts0:
+                g_us = min(1000000, (ts1 - ts0) // 1000)
+                if prev_ts0 and ts0 > prev_ts0:
+                    df = ts0 - prev_ts0
+                    if 5_000_000 <= df <= 200_000_000:
+                        f_us = df // 1000
+                        bud = max(f_us, 16667)
+                        sl = max(0, bud - g_us)
+                        if state == 0:
+                            if sl >= lim[0]:
+                                streak += 1
+                                if streak >= lim[2]: streak, state = 0, 8
+                            else: streak = 0
+                        else:
+                            if sl < lim[1]: state, streak = 0, 0
+                prev_ts0 = ts0
+
+        got_st = m.r32(W + 12); got_fl = m.r32(POOL[b] + 0x36f088)
+        got_nl = m.read(nl, 128)
+        ok = (got_st == state and got_fl == state and got_nl == (bytes(128) if was_off else bytes(range(1, 129))))
+        N += 1; bad += not ok
+        if not ok and bad < 5:
+            print('WRONG step', snap, i, 'got_st', got_st, 'want', state, 'fl', got_fl, 'was_off', was_off)
+
+        r = m.call(s['.late_on_end'])
+        assert not r.abi, r.abi
+        ts0_now = t_ns; ts1_now = t_ns + gpu_us * 1000
+        slot_ts[slot] = (ts0_now, ts1_now)
+        r_off = REP + 16 * (idx_base + 2 * slot)
+        m.write(r_off, struct.pack('>Q', ts0_now))
+        m.write(r_off + 16, struct.pack('>Q', ts1_now))
+        pend |= (1 << slot); slot = (slot + 1) & 3
+        t_ns += frame_us * 1000
+        off_cnt += (state == 8)
+        if 20 <= i < 60 and state == 0: gpu_bound_on += 1
+        if 80 <= i < 120 and state == 8: cpu_bound_off += 1
+        if 140 <= i < 180 and state == 8: vsync_calm_off += 1
+        if 200 <= i < 240 and state == 0: spike_on += 1
+        if 260 <= i < 300 and state == 8: fire700_off += 1
+
+    assert gpu_bound_on == 40 and cpu_bound_off == 40 and vsync_calm_off == 40 and spike_on == 40 and fire700_off == 40, (snap, gpu_bound_on, cpu_bound_off, vsync_calm_off, spike_on, fire700_off)
+    print(snap, seen[snap], '| 3044 frames, off:', off_cnt, '| 500-GPU ON 40/40, clip OFF 40/40, 60fps OFF 40/40, spike ON 40/40, 700-fire OFF 40/40')
+    del m
+
 print('cases', N, 'wrong', bad)

@@ -27,7 +27,7 @@ class World:
         def link(q): s.links.append(struct.unpack('>12I', q.read(q.regs.r[4] & 0xffffffff, 48))[5]); return 0
         m.hook(0x3e57f0, py=link); m.hook(0x421594, ret=0); m.keep()
         m.write = m.poke; m.w32 = lambda a, *x: m.poke(a, struct.pack('>%dI' % len(x), *[y & 0xffffffff for y in x])); m.wf = lambda a, *x: m.poke(a, struct.pack('>%df' % len(x), *x))
-    def fresh(s, on=1, hook=True, P=0x1000): s.m.reset(); s.m.w32(0x3dc198, 0x48000000 | (sym['.lk_link'] - 0x3dc198) & 0x3fffffc | 1 if hook else s.old); s.m.w32(WK, on); s.P = P
+    def fresh(s, on=0, hook=True, P=0x1000): s.m.reset(); s.m.w32(0x3dc198, 0x48000000 | (sym['.lk_link'] - 0x3dc198) & 0x3fffffc | 1 if hook else s.old); s.m.w32(WK, on); s.P = P
     def block(s, P): return s.b[P & 1]
     def pic(s, P=None, other='begun', mine=False, full=False):
         """picture P (default: the next one) -> tuple of the maps that are drawn"""

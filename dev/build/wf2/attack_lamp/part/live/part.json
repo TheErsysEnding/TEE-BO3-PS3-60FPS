@@ -1,5 +1,5 @@
 {
- "note": "CHECKED AND CORRECTED (attack_lamp): the shadow maps of the lamps stay in the chip while nothing in their light moves (step 9), console form for bo3zmt35s. words 1 = hook in, still off; w32 2c9c000 1 = on, 2 = on without the drawing once in 128 pictures (only for tests), 0 = as the game. Read only: 2c9c004 maps kept, 2c9c008 maps drawn, 2c9c00c last reason for a drawing (1 other things, 2 turn of the refresh, 3 unknown or too much, 4 drawing not verified yet, 5 may not be kept, 6 commands changed), 2c9c010 last unknown key, 2c9c014 comparisons, 2c9c018 lists read. One block of 3d8 bytes for each lamp from 2c9c020 on: +4 state (2 = kept), +30 no list could be read, +34 other commands, +38 list of the same picture read, +3c no list. Way back: w32 2c9c000 0; words 0",
+ "note": "CHECKED AND CORRECTED (attack_lamp): the shadow maps of the lamps stay in the chip while nothing in their light moves (step 9), console form for bo3zmt35s. w32 2c9c000 0 = on (default when zeroed), 2 = on without the drawing once in 128 pictures (only for tests), 1 = as the game. Read only: 2c9c004 maps kept, 2c9c008 maps drawn, 2c9c00c last reason for a drawing (1 other things, 2 turn of the refresh, 3 unknown or too much, 4 drawing not verified yet, 5 may not be kept, 6 commands changed), 2c9c010 last unknown key, 2c9c014 comparisons, 2c9c018 lists read. One block of 3d8 bytes for each lamp from 2c9c020 on: +4 state (2 = kept), +30 no list could be read, +34 other commands, +38 list of the same picture read, +3c no list. Way back: w32 2c9c000 1; words 0",
  "at": "dbe000",
  "work": "2c9c000",
  "parts": {
@@ -12,9 +12,6 @@
     "LK": "work+0"
    },
    "zero": 3968,
-   "final": {
-    "LK": 1
-   },
    "places": [
     [
      "3dc198",

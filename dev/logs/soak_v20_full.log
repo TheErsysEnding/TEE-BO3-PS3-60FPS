@@ -1,0 +1,117 @@
+==== SOAK PART 1: 30 MIN @ 700/850 (14:01:48) ====
+14:02:38   0.8 min  Runde   0  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 237500  frei 180 KB
+14:03:24   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 281500  frei 180 KB
+14:04:03   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 318150  frei 180 KB
+14:04:43   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 355150  frei 180 KB
+14:05:22   3.6 min  Runde   4  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 392000  frei 180 KB
+14:06:01   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 428900  frei 180 KB
+14:06:40   4.9 min  Runde   6  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 465700  frei 180 KB
+14:07:20   5.5 min  Runde   7  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 502700  frei 180 KB
+14:07:59   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 539500  frei 180 KB
+14:08:38   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 576200  frei 180 KB
+14:09:17   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 613150  frei 180 KB
+14:09:57   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 650050  frei 180 KB
+14:10:36   8.8 min  Runde  12  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 686950  frei 180 KB
+14:11:15   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 723850  frei 180 KB
+14:11:54  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 760550  frei 180 KB
+14:12:41  10.9 min  Runde  15  smg_fastfire     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 805000  frei 180 KB
+14:13:20  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 841850  frei 180 KB
+14:13:59  12.2 min  Runde  17  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 878800  frei 180 KB
+14:14:39  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 915600  frei 180 KB
+14:15:18  13.5 min  Runde  19  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 952300  frei 180 KB
+14:15:57  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 989000  frei 180 KB
+14:16:36  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1025900  frei 180 KB
+14:17:15  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1062650  frei 180 KB
+14:17:54  16.1 min  Runde  23  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1099500  frei 180 KB
+14:18:33  16.7 min  Runde  24  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1136300  frei 180 KB
+14:19:13  17.4 min  Runde  25  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 1173200  frei 180 KB
+14:19:52  18.1 min  Runde  26  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1210000  frei 180 KB
+14:20:31  18.7 min  Runde  27  smg_fastfire     da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1247150  frei 180 KB
+14:21:11  19.4 min  Runde  28  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1284150  frei 180 KB
+14:21:50  20.0 min  Runde  29  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1320900  frei 180 KB
+14:22:36  20.8 min  Runde  30  lmg_light        da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1364750  frei 180 KB
+14:23:15  21.4 min  Runde  31  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1401600  frei 180 KB
+14:23:54  22.1 min  Runde  32  ar_marksman      da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1438350  frei 180 KB
+14:24:33  22.7 min  Runde  33  sniper_fastbolt  da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1475050  frei 180 KB
+14:25:13  23.4 min  Runde  34  smg_standard     da   Feuer+Laufen 59.9 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 1512400  frei 180 KB
+14:25:52  24.1 min  Runde  35  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1549050  frei 180 KB
+14:26:31  24.7 min  Runde  36  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1586150  frei 180 KB
+14:27:11  25.4 min  Runde  37  ar_standard      da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1622850  frei 180 KB
+14:27:50  26.0 min  Runde  38  pistol_standard  da   Feuer+Laufen 60.0 FPS, Umsehen 60.1 FPS  health 00640064  Levelzeit 1659900  frei 180 KB
+14:28:29  26.7 min  Runde  39  smg_fastfire     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1696550  frei 180 KB
+14:29:08  27.3 min  Runde  40  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1733650  frei 180 KB
+14:29:47  28.0 min  Runde  41  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1770150  frei 180 KB
+14:30:27  28.6 min  Runde  42  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1807200  frei 180 KB
+14:31:06  29.3 min  Runde  43  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1843950  frei 180 KB
+14:31:45  29.9 min  Runde  44  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1880800  frei 180 KB
+14:32:24  30.6 min  Runde  45  sniper_fastbolt  da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1917550  frei 180 KB
+14:32:31 ENDE nach 30.7 min, 46 Runden, Mittel Feuer+Laufen 60.0, Umsehen 59.9 FPS
+==== SWITCH TO 500/650 (14:32:32) ====
+14:32:51 GPU 500, VRAM 650/650
+==== SOAK PART 2: 30 MIN @ 500/650 (14:32:57) ====
+14:33:46   0.8 min  Runde   0  minigun          da   Feuer+Laufen 57.2 FPS, Umsehen 48.8 FPS  health 00640064  Levelzeit 1997450  frei 180 KB
+14:34:33   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 52.2 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 2041500  frei 180 KB
+14:35:12   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 58.7 FPS, Umsehen 58.6 FPS  health 00640064  Levelzeit 2078500  frei 180 KB
+14:35:51   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 58.3 FPS, Umsehen 59.1 FPS  health 00640064  Levelzeit 2115250  frei 180 KB
+14:36:31   3.6 min  Runde   4  ray_gun          da   Feuer+Laufen 51.6 FPS, Umsehen 57.3 FPS  health 00640064  Levelzeit 2152250  frei 180 KB
+14:37:10   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 58.1 FPS, Umsehen 56.6 FPS  health 00640064  Levelzeit 2188900  frei 180 KB
+14:37:49   4.9 min  Runde   6  lmg_light        da   Feuer+Laufen 56.1 FPS, Umsehen 58.8 FPS  health 00640064  Levelzeit 2225700  frei 180 KB
+14:38:28   5.5 min  Runde   7  minigun          da   Feuer+Laufen 52.9 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 2262750  frei 180 KB
+14:39:07   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 53.5 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 2299500  frei 180 KB
+14:39:47   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 57.1 FPS, Umsehen 57.1 FPS  health 00640064  Levelzeit 2336100  frei 180 KB
+14:40:26   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 51.7 FPS, Umsehen 57.4 FPS  health 00640064  Levelzeit 2372900  frei 180 KB
+14:41:05   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 58.7 FPS, Umsehen 57.9 FPS  health 00640064  Levelzeit 2409600  frei 180 KB
+14:41:44   8.8 min  Runde  12  minigun          da   Feuer+Laufen 59.0 FPS, Umsehen 54.4 FPS  health 00640064  Levelzeit 2446600  frei 180 KB
+14:42:23   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 51.9 FPS, Umsehen 57.5 FPS  health 00640064  Levelzeit 2483400  frei 180 KB
+14:43:02  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 58.1 FPS, Umsehen 54.1 FPS  health 00640064  Levelzeit 2520100  frei 180 KB
+14:43:49  10.9 min  Runde  15  smg_fastfire     da   Feuer+Laufen 58.4 FPS, Umsehen 56.7 FPS  health 00640064  Levelzeit 2564050  frei 180 KB
+14:44:28  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 51.1 FPS, Umsehen 57.3 FPS  health 00640064  Levelzeit 2600750  frei 180 KB
+14:45:07  12.2 min  Runde  17  shotgun_pump     da   Feuer+Laufen 57.8 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 2637850  frei 180 KB
+14:45:46  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 54.1 FPS, Umsehen 55.7 FPS  health 00640064  Levelzeit 2674300  frei 180 KB
+14:46:25  13.5 min  Runde  19  minigun          da   Feuer+Laufen 51.5 FPS, Umsehen 58.2 FPS  health 00640064  Levelzeit 2711150  frei 180 KB
+14:47:04  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 58.4 FPS, Umsehen 58.6 FPS  health 00640064  Levelzeit 2748200  frei 180 KB
+14:47:44  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 54.5 FPS, Umsehen 53.6 FPS  health 00640064  Levelzeit 2784850  frei 180 KB
+14:48:23  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 51.7 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 2821650  frei 180 KB
+14:49:02  16.1 min  Runde  23  ray_gun          da   Feuer+Laufen 58.7 FPS, Umsehen 57.9 FPS  health 00640064  Levelzeit 2858350  frei 180 KB
+14:49:41  16.7 min  Runde  24  minigun          da   Feuer+Laufen 57.1 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 2895500  frei 180 KB
+14:50:20  17.4 min  Runde  25  ar_standard      da   Feuer+Laufen 51.5 FPS, Umsehen 57.5 FPS  health 00640064  Levelzeit 2932200  frei 180 KB
+14:50:59  18.0 min  Runde  26  pistol_standard  da   Feuer+Laufen 58.9 FPS, Umsehen 55.2 FPS  health 00640064  Levelzeit 2969000  frei 180 KB
+14:51:39  18.7 min  Runde  27  smg_fastfire     da   Feuer+Laufen 57.7 FPS, Umsehen 48.5 FPS  health 00640064  Levelzeit 3005900  frei 180 KB
+14:52:18  19.3 min  Runde  28  ray_gun          da   Feuer+Laufen 51.6 FPS, Umsehen 58.0 FPS  health 00640064  Levelzeit 3042800  frei 180 KB
+14:52:57  20.0 min  Runde  29  shotgun_pump     da   Feuer+Laufen 57.0 FPS, Umsehen 57.1 FPS  health 00640064  Levelzeit 3079550  frei 180 KB
+14:53:36  20.7 min  Runde  30  lmg_light        da   Feuer+Laufen 57.5 FPS, Umsehen 58.4 FPS  health 00640064  Levelzeit 3116650  frei 180 KB
+14:54:23  21.4 min  Runde  31  minigun          da   Feuer+Laufen 50.8 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 3160500  frei 180 KB
+14:55:02  22.1 min  Runde  32  ar_marksman      da   Feuer+Laufen 58.2 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 3196900  frei 180 KB
+14:55:41  22.7 min  Runde  33  sniper_fastbolt  da   Feuer+Laufen 58.8 FPS, Umsehen 48.9 FPS  health 00640064  Levelzeit 3234050  frei 180 KB
+14:56:20  23.4 min  Runde  34  smg_standard     da   Feuer+Laufen 51.9 FPS, Umsehen 57.1 FPS  health 00640064  Levelzeit 3270800  frei 180 KB
+14:56:59  24.0 min  Runde  35  ray_gun          da   Feuer+Laufen 58.9 FPS, Umsehen 55.6 FPS  health 00640064  Levelzeit 3307500  frei 180 KB
+14:57:39  24.7 min  Runde  36  minigun          da   Feuer+Laufen 58.3 FPS, Umsehen 52.1 FPS  health 00640064  Levelzeit 3344650  frei 180 KB
+14:58:18  25.3 min  Runde  37  ar_standard      da   Feuer+Laufen 51.3 FPS, Umsehen 57.4 FPS  health 00640064  Levelzeit 3381250  frei 180 KB
+14:58:57  26.0 min  Runde  38  pistol_standard  da   Feuer+Laufen 58.3 FPS, Umsehen 57.9 FPS  health 00640064  Levelzeit 3417900  frei 180 KB
+14:59:36  26.6 min  Runde  39  smg_fastfire     da   Feuer+Laufen 54.3 FPS, Umsehen 53.8 FPS  health 00640064  Levelzeit 3454700  frei 180 KB
+15:00:15  27.3 min  Runde  40  ray_gun          da   Feuer+Laufen 50.7 FPS, Umsehen 58.3 FPS  health 00640064  Levelzeit 3491500  frei 180 KB
+15:00:54  27.9 min  Runde  41  shotgun_pump     da   Feuer+Laufen 57.3 FPS, Umsehen 57.9 FPS  health 00640064  Levelzeit 3528200  frei 180 KB
+15:01:33  28.6 min  Runde  42  lmg_light        da   Feuer+Laufen 56.2 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 3565250  frei 180 KB
+15:02:13  29.3 min  Runde  43  minigun          da   Feuer+Laufen 51.6 FPS, Umsehen 58.1 FPS  health 00640064  Levelzeit 3601900  frei 180 KB
+15:02:52  29.9 min  Runde  44  ar_marksman      da   Feuer+Laufen 58.0 FPS, Umsehen 56.8 FPS  health 00640064  Levelzeit 3638650  frei 180 KB
+15:03:31  30.6 min  Runde  45  sniper_fastbolt  da   Feuer+Laufen 54.6 FPS, Umsehen 51.1 FPS  health 00640064  Levelzeit 3675450  frei 180 KB
+15:03:38 ENDE nach 30.7 min, 46 Runden, Mittel Feuer+Laufen 55.5, Umsehen 56.4 FPS
+==== SOAK 60 MIN COMPLETE (15:03:38) ====
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9e980: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea00: f 0 34233 382d 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec00: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ec80: 0 4 3 8 9d a5 106 fb45e 102 49 2c96100 1
+mask_mask          2c9f300: 0 0 9c81b 6bf14 d4e2a 0 0 0 0 0 0 0
+mask_far           2c9f380: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f400: 0 0 18d0054 0 534d1a3 34729 13a 0 0 0 0 0
+trim_trimtab       2c9f480: 0 8 b61 0 3a 261fb d6884d 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000
+client 018c42e8 pos 1304 -5269 127 ang 0 -78 0 health 00640064 leveltime 3687900 t=3982005ms
+done 209 t=3982005ms

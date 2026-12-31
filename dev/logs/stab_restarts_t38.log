@@ -1,0 +1,79 @@
+== 13:53:01 python -u autorun.py quit
+13:53:23 Ende: MEM: 2,328 KB (XMB) HD
+13:53:25 Takt im XMB (500, 650, 650)
+== 13:53:33 python -u autorun.py start 0
+13:53:53 Disc-Symbol passt zu 1.00
+13:54:51 Titel 080 t=43688ms
+done 1 t=44008ms
+13:54:53 Menue "Lokal" passt zu 0.81
+13:55:44 Runde 0 health 00640064 leveltime 17450 t=97447ms
+done 2 t=97447ms
+13:55:56 s 00800100 old 0 new 1 t=109110ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=109110ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30150 t=110110ms
+done 3 t=110110ms
+== 13:56:04 python -u v20check.py ../build/patch/zm_t38s.parts.json
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9e980: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea00: 4 0 b7f 151 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec00: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ec80: 0 4 3 8 9d a5 106 10592f 102 49 2c96100 1
+mask_mask          2c9f300: 0 0 1a19 17bb 3812 0 0 0 0 0 0 0
+mask_far           2c9f380: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f400: 0 0 18d0054 0 afc3ad7f b00 2 0 0 0 0 0
+trim_trimtab       2c9f480: 0 8 b61 0 3a 261fb df5abb 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 41950 t=121926ms
+done 4 t=121926ms
+== 13:56:16 python -u autorun.py quit
+13:56:37 Ende: MEM: 2,328 KB (XMB) HD
+13:56:40 Takt im XMB (500, 650, 650)
+== 13:56:48 python -u autorun.py start 0
+13:57:08 Disc-Symbol passt zu 1.00
+13:58:03 Titel 080 t=43712ms
+done 1 t=44036ms
+13:58:05 Menue "Lokal" passt zu 0.81
+13:58:56 Runde 0 health 00640064 leveltime 17650 t=94750ms
+done 2 t=94750ms
+13:59:08 s 00800100 old 0 new 1 t=106686ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=106686ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30600 t=107686ms
+done 3 t=107686ms
+== 13:59:16 python -u v20check.py ../build/patch/zm_t38s.parts.json
+Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9e980: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9ea00: 4 0 ac4 147 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ec00: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ec80: 0 4 3 8 9d a5 106 fb45e 102 49 2c96100 1
+mask_mask          2c9f300: 0 0 1862 162c 3592 0 0 0 0 0 0 0
+mask_far           2c9f380: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f400: 0 0 18d0054 0 41382f20 a57 3 0 0 0 0 0
+trim_trimtab       2c9f480: 0 8 b61 0 3a 261fb d6884d 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 42350 t=119456ms
+done 4 t=119456ms
+== 13:59:27 python -u autorun.py clock 700
+13:59:42 GPU 700, VRAM 850/850
+== 13:59:50 python -u zkill.py
+Tabelle 0x37ae2900
+run 8 t=172021ms
+dump 37ae2900 002896a0 t=172173ms
+done 8 t=172173ms
+2660000 Byte
+14:00:35 Runde 20 laeuft
+14:01:23 run 10 t=199474ms
+client 018c42e8 pos 831 -5232 128 ang 0 0 0 health 00640064 leveltime 168400 t=245474ms
+done 10 t=245474ms
+RESTARTS_OK 14:01:31

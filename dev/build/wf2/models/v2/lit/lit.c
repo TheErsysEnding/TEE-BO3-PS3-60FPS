@@ -88,8 +88,8 @@ __attribute__((section(".start"), noinline)) void lit(u32 *B, u32 x, u32 y, u32 
         dma(fbase, f, 0x4000, GET); dma(fpart2, f + 0x4000, FSIZE - 0x4000, GET); done(); spu_sync();
         list(hd, end);
         for (k = 0; k < KEEPN / 16; k++) ((vu *)KEEP)[k] = keep[k]; for (k = 0; k < 3; k++) ((vu *)B)[k] = keep[KEEPN / 16 + k];
-        /* the job kernel does not load a program again when the next job on this SPE has the same one: so the code that lay here must come back. Job + 120 = place of the program in main memory, it lies at 4000 */
-        f = *(u32 *)(JOB + 120) + ((u32)_low - 0x4000); dma(_low, f, 0x4000, GET); dma(_low + 0x4000, f + 0x4000, _lend - _low - 0x4000, GET); done(); spu_sync();
+        /* the job kernel does not load a program again when the next job on this SPE has the same one: so the code that lay here AND the 6 cache notes 24580..2463f must come back. Job + 120 = place of the program in main memory, it lies at 4000 */
+        f = *(u32 *)(JOB + 120) + ((u32)_low - 0x4000); dma(_low, f, 0x4000, GET); dma(_low + 0x4000, f + 0x4000, _lend - _low - 0x4000, GET); dma((void *)0x24580, *(u32 *)(JOB + 120) + 0x20580, 0xc0, GET); done(); spu_sync();
     }
     fin(B);
 }

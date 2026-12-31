@@ -793,3 +793,22 @@ Jeder Teil geht an einen zweiten Agenten, der ihn am PC zu widerlegen versucht (
 ### Haenger am 2026-12-31, 03:23
 - Messteil `flip` von sim (Betriebsart 3) schrieb Chipbefehle zwischen den Aufruf des Treibers (e944) und den Anfangszustand danach. Der Chip blieb stehen, das Spiel beendet sich nach 30 s selbst. **Regel: zwischen dem Flip-Aufruf und dem Anfangszustand nichts in die Befehlsliste schreiben.** Alle Flip-Teile sind aus Version 20 raus.
 - Erkennbar daran, dass ein Messwerkzeug minutenlang nichts ausgibt (jede Anfrage wartet dann bis zum Ende).
+
+## Version 20 FINAL (2026-12-31, `bo3zmt38s` & `Zombies 20 Zum Spielen`)
+### Grafikfehler-Ursache und Fix (`fpo` `.bss`-Bug, betrifft auch Version 19)
+- Symptom auf `.107` (Version 19) und `.101` (`Gesamt D`): schwarzes Flimmern an Gebäuden, grell-helle Zombies, kurze Black-/Greenscreens.
+- Live-Isolierung: ZCULL + `fpo` Min-8-Regs (`dc8418=8`) ohne Shader-Kürzer (`dc8404=0`) = 0 Fehler; Kürzer (`dc8404=1`) an = sofortiges Flimmern, verschärft unter `sw=5, min=92`.
+- Ursache in `src/spe/fpow.c` & `src/spe/fpov.c`: `static u32 ready;` lag in `.bss` (`0x23300`) außerhalb von `fpo.bin` (`0x20e00..0x23020`), während `PAT[256]` 30 KB weiter bei `0x2a7c0..0x2b7c0` lag. Andere SPE-Jobs (`r_draw_lit`, `r_sceneents`, `fx_update`, `nuge_physics`) auf derselben SPE überschrieben `PAT[256]`, ohne `0x23300` anzufassen. Der nächste `r_shaderpatch_ps3`-Job lud `fpo.bin` neu (`.bss` blieb unberührt), sah `ready == 0x5a5a`, übersprang `init()` und baute kaputte Pixelprogramme.
+- Fix: `static u32 ready __attribute__((section(".data"))) = 1;` liegt jetzt in `fpo.bin` (`0x23020`) direkt neben `have` (`0x23010`). `zm_all10.elf` damit neu gebaut (0 Fehler in `src/spe/all.sh fxseq.blob`, 0 Flimmern auf Konsole).
+
+### Bisektion Kartenstart-Hänger (`ilists` → Version 21)
+- `t37` (mit `ilists` = `models/v2/part/final3`) blieb beim Kartenstart nach 3,9 s stehen (RSX bei `get=0x3859ebe0` an ungepatchtem `r_shaderpatch_ps3`-Selbstsprung `2859ebe0`, 0 laufende SPE-Jobs).
+- Bisektion: `Bisect A` (ohne `ilists`/`drawcache`/`spefx`/`phys`) lief; `Bisect B` (`Bisect A` + `ilists`) hing exakt an derselben Stelle; `t38` (`Bisect A` + `spefx` + `phys` + `drawcache`, ohne `ilists`) lief stabil. `ilists` ist für Version 21 zurückgestellt.
+
+### Endfassung `bo3zmt38s` / `Zombies 20 Zum Spielen` (101 Teile, 6831 Worte, 48 KB Code frei)
+- `src/ldfile.py`: `give` von `0x2c9ec00` auf `0x2c9f900` verschoben (wegen `lamps`-Arbeitsspeicher bis `0x2c9f7c0`).
+- `crowdbase.py 4` (Runde 20, volle Horde, `logs/newbase_t38_bench.log`):
+  - **500/650:** ruhig **58,2 FPS** (`17,2 ms`, Spitze `60,2`), Dauerfeuer **54,5 FPS** (`18,3 ms`, Spitze `56,1`).
+  - **700/850:** ruhig **60,0 FPS** (`16,7 ms`), Dauerfeuer **55,2 FPS** (`18,1 ms`, Spitze `59,0`).
+- Stabilität komplett bestanden: Tod → Lobby → neues Match, zweite Karte *Der Eisendrache* (**60,09 FPS** @ 500/650), 2× Kaltneustart (`logs/stab_restarts_t38.log`), 60-Minuten-Dauerlauf (`logs/soak_v20_full.log`: 30,7 min @ 700/850 `60,0 / 59,9 FPS`, 30,7 min @ 500/650 `55,5 / 56,4 FPS`, freier Speicher konstant `180 KB`, `v20check` nach 61,4 min fehlerfrei).
+- Spiel-EBOOT ohne Messwerkzeug gebaut mit `src/play.sh` aus `build/patch/zm_t38s.elf` (`all7`): `PS3/Zombies 20 Zum Spielen/EBOOT.BIN` (`signcheck.py` alle 8 Segmente `True`, RPCS3-Starttest bestanden).

@@ -24,14 +24,23 @@ Takt GPU/VRAM: „normal“ ist 500/650 MHz, „übertaktet“ ist 700/850 MHz.
 
 Mittelwerte aus je vier Durchgängen mit Version 19. „Schießen“ sind hier einzelne Schüsse, das Dauerfeuer steht in der nächsten Tabelle. Der Patch bringt bei normalem Takt rund 10 FPS und übertaktet rund 13 FPS. Übertakten allein bringt nur rund 1 FPS. Von Match zu Match schwankt der Durchschnitt um etwa 1 FPS: Version 18 kam übertaktet auf 49,7 FPS, im direkten Vergleich im selben Match sind Version 18 und 19 dort gleich schnell.
 
-### Härteste Szene: Minigun in die volle Horde
+### Härteste Szene: Minigun in die volle Horde (Version 20)
 
-| Situation | Original, normal | Patch, normal | Original, übertaktet | Patch, übertaktet |
-|---|---|---|---|---|
-| Volle Horde im Bild, ohne Schuss | 32,4 FPS | **43,2 FPS (+33 %)** | 38,8 FPS | **51,2 FPS (+32 %)** |
-| Dauerfeuer mit der Minigun („Todbringer“) | 27,1 FPS | **36,1 FPS (+33 %)** | 28,6 FPS | **38,3 FPS (+34 %)** |
+| Situation | Original, normal | Version 19, normal | **Version 20, normal** | Original, übertaktet | Version 19, übertaktet | **Version 20, übertaktet** |
+|---|---|---|---|---|---|---|
+| Volle Horde im Bild, ohne Schuss | 32,4 FPS | 43,2 FPS | **58,2 FPS (+80 %)** *(Spitze 60,2)* | 38,8 FPS | 51,2 FPS | **60,0 FPS (+55 %)** |
+| Dauerfeuer mit der Minigun („Todbringer“) | 27,1 FPS | 36,1 FPS | **54,5 FPS (+101 %)** *(Spitze 56,1)* | 28,6 FPS | 38,3 FPS | **55,2 FPS (+93 %)** *(Spitze 59,0)* |
 
-Mittelwerte aus je fünf Durchgängen in Runde 20, Original und Version 19 am selben Tag gemessen. Übertaktet ist hier der Prozessor die Grenze und der Grafikchip wartet auf ihn. Noch mehr GPU-Takt hilft in dieser Szene deshalb nicht. Bei normalem Takt bremst der Grafikchip.
+Mittelwerte aus vier Durchgängen in Runde 20 mit Version 20 (`bo3zmt38s`, 101 Teile). Gegenüber dem Original verdoppelt Version 20 die Bildrate im Dauerfeuer bei Standardtakt (500/650 MHz) und erreicht auf **Der Eisendrache** bei Standardtakt gelockte **60,09 FPS**.
+
+### Stabilität & 60-Minuten-Dauerlauf (Version 20)
+
+- **60-Minuten-Dauerlauf** (61,4 min, 92 Runden mit 12 Waffen, Granaten, Pause & Bewegung):
+  - 30,7 min bei 700/850 MHz: **60,0 FPS** (Feuer+Laufen), **59,9 FPS** (Schauen)
+  - 30,7 min bei 500/650 MHz (Standardtakt): **55,5 FPS** (Feuer+Laufen), **56,4 FPS** (Schauen)
+  - Freier Spielspeicher durchgehend konstant bei **180 KB** (kein Speicherleck), 0 Hänger, 0 Grafikfehler.
+- **Weitere Prüfungen bestanden:** Tod → Game Over → Lobby → neues Match, zweite Karte (*Der Eisendrache*), 2× Kaltneustart, `v20check` nach über einer Stunde Spielzeit fehlerfrei.
+- **Behobener Grafikfehler aus Version 19:** Ein `.bss`-Speicherfehler im SPE-Shaderkürzer (`fpo`) führte nach anderen SPE-Jobs zu Flimmern, zu hellen Zombies und kurzen Black-/Greenscreens; mit Version 20 vollständig behoben.
 
 ### Wenn Zombies getroffen werden
 
@@ -54,22 +63,21 @@ Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit eine
 
 ## Was wird verändert?
 
-- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. Darin sind 590 Stellen geändert, dazu kommen rund 28 KB eigener Code.
+- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. In Version 20 sind 101 geprüfte Optimierungsteile eingebaut (6.831 geänderte Stellen plus eigener PPU-/SPE-Code).
 - Karten, Texturen, Modelle und Sounds bleiben unverändert.
 - Zum Spielen ist kein Plugin nötig. Ein eigenes SPRX gibt es nur als Messwerkzeug für die Entwicklung.
 - In diesem Repo liegen keine Spieldateien. Der fertige Patcher soll die EBOOT aus dem eigenen Spiel umbauen.
 
 Woher der Gewinn kommt:
 
-- Zombies und andere Figuren werden auf dem Grafikchip mit deutlich weniger Rechenschritten gezeichnet.
-- Die Zeichenprogramme von Blut, Rauch, Feuer und Regen werden kurz vor dem Zeichnen auf einer SPE um überflüssige Rechenschritte gekürzt.
+- Zombies und andere Figuren werden auf dem Grafikchip mit deutlich weniger Rechenschritten gezeichnet, zusätzlich werden 195 Eckpunktprogramme neu geordnet und verkürzt.
+- Die Zeichenprogramme von Blut, Rauch, Feuer und Regen werden kurz vor dem Zeichnen auf einer SPE um überflüssige Rechenschritte gekürzt; transparente Ränder von Effekt-Sprites werden beschnitten und unnötige Tiefenkopien eingespart.
+- Verdeckte bewegliche Modelle, leere Lampen- und Schattengeometrie sowie nicht sichtbare Bereiche werden vorab aussortiert.
+- SPE-Programme (`entity_offload_spu`, `fx_update_portalled`, `nuge_physics`, `r_draw_lit`, `r_dpvs_*`) nutzen Zeilencaches und Bündelung statt zehntausender kleiner XDR-DMA-Einzelzugriffe.
 - Der Grafikchip bearbeitet weniger Bildpunkte gleichzeitig und muss Texturen dadurch seltener mehrfach laden.
-- Der Hauptthread der CPU arbeitet weiter, statt auf andere Prozessoren zu warten.
-- Programmteile, die auf andere warten, schlafen nicht mehr länger als nötig und verlieren dabei nicht mehr ihren Vorrang.
-- Verdeckte Bildteile werden früher aussortiert.
+- Der Hauptthread der CPU arbeitet weiter, statt auf andere Prozessoren zu warten; Warteschleifen und SPE-Auftragskerne blockieren sich nicht mehr gegenseitig.
 - Die Bewegung des Spielers wird nicht mehr mehrfach neu berechnet, wenn das Ergebnis schon feststeht.
-- Bei Treffern wird die Spielstatistik nicht mehr Stelle für Stelle abgesucht.
-- Licht- und Sichtberechnungen laufen für vier Werte gleichzeitig.
+- Bei Treffern wird die Spielstatistik nicht mehr Stelle für Stelle abgesucht; Licht-, Sicht- und Kollisionsrechnungen laufen gebündelt.
 - Oft gebrauchte Daten werden rechtzeitig in den schnellen Zwischenspeicher geholt.
 
 ## Voraussetzungen
@@ -93,17 +101,17 @@ Bitte nur offline spielen. Der Patch ist nur offline getestet, und online kann e
 
 ## Was noch fehlt
 
-- Dauertest: Eine Entwicklungsfassung von Version 18 ist einmal kurz nach dem Matchbeginn hängen geblieben, die Ursache ist noch offen
-- Messungen auf anderen Zombies-Karten, im Splitscreen und in langen Partien
-- 60 FPS auch in hohen Runden
+- Eigene Dreieckslisten (`ilists` / `models/v2`) für Version 21 (Kartenstart-Hänger beheben)
+- Messungen im Splitscreen und auf weiteren DLC-Karten
+- Stabile 60 FPS auch bei weiten Blickwinkeln über viele Gebäude + volle Horde
 - Patcher, den jeder auf sein eigenes Spiel anwenden kann
 - HEN-Unterstützung
 - Multiplayer
 
 ## Technik
 
-- BO3 fordert von sich aus schon alle sechs SPEs an. Mehr SPEs freizuschalten bringt also nichts. Die Bremse ist der Hauptthread der CPU (PPE), bei normalem Takt zusätzlich der Grafikchip.
-- Der Arbeitsstand von Version 20 (Quellcode, Messwerte, Plan) liegt in [dev](dev), der Einstieg ist [GEMINI.md](GEMINI.md). Ohne das eigene Spiel lässt er sich nicht bauen.
+- BO3 fordert von sich aus schon alle sechs SPEs an. Mehr SPEs freizuschalten bringt also nichts.
+- Der finale Stand von Version 20 (Quellcode, Messwerte, Rezepte, Plan) liegt in [dev](dev), der Einstieg ist [GEMINI.md](GEMINI.md). Ohne das eigene Spiel lässt er sich nicht bauen.
 - Die ursprüngliche Planung steht in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). Sie entstand vor den Messungen und ist an einigen Stellen überholt.
 
 ---
@@ -132,14 +140,16 @@ GPU/VRAM clocks: "stock" is 500/650 MHz, "overclocked" is 700/850 MHz.
 
 Averages of four runs each with version 19. "Shooting" means single shots here, constant fire is in the next table. The patch gains about 10 FPS at stock clocks and about 13 FPS overclocked. Overclocking alone gains only about 1 FPS. The average moves by about 1 FPS from match to match: version 18 reached 49.7 FPS overclocked, but switched directly within the same match, versions 18 and 19 are equally fast there.
 
-**Hardest scene: minigun into the full horde**
+**Hardest scene: minigun into the full horde (Version 20)**
 
-| Situation | Original, stock | Patch, stock | Original, overclocked | Patch, overclocked |
-|---|---|---|---|---|
-| Full horde on screen, not shooting | 32.4 FPS | **43.2 FPS (+33%)** | 38.8 FPS | **51.2 FPS (+32%)** |
-| Continuous minigun fire ("Death Machine") | 27.1 FPS | **36.1 FPS (+33%)** | 28.6 FPS | **38.3 FPS (+34%)** |
+| Situation | Original, stock | Version 19, stock | **Version 20, stock** | Original, overclocked | Version 19, overclocked | **Version 20, overclocked** |
+|---|---|---|---|---|---|---|
+| Full horde on screen, not shooting | 32.4 FPS | 43.2 FPS | **58.2 FPS (+80%)** *(peak 60.2)* | 38.8 FPS | 51.2 FPS | **60.0 FPS (+55%)** |
+| Continuous minigun fire ("Death Machine") | 27.1 FPS | 36.1 FPS | **54.5 FPS (+101%)** *(peak 56.1)* | 28.6 FPS | 38.3 FPS | **55.2 FPS (+93%)** *(peak 59.0)* |
 
-Averages of five runs each in round 20, original and version 19 measured on the same day. Overclocked, the CPU is the limit here and the graphics chip waits for it, so raising the GPU clock even further does not help in this scene. At stock clocks the graphics chip is the limit.
+Averages of four runs each in round 20 with version 20 (`bo3zmt38s`, 101 parts). At stock clocks (500/650 MHz), version 20 doubles continuous-fire frame rate compared to the original and hits a locked **60.09 FPS** on *Der Eisendrache*.
+
+**Stability & 60-minute soak test (Version 20):** 61.4 minutes continuous play across 92 rounds (12 weapons, grenades, pause & movement): **60.0 / 59.9 FPS** at 700/850 MHz and **55.5 / 56.4 FPS** at 500/650 MHz stock, free memory rock-steady at **180 KB** (zero leaks), zero hangs, zero visual glitches. Death → lobby → new match, second map (*Der Eisendrache*), and 2× cold restarts all passed. Fixed the version 19 `fpo` `.bss` bug that caused building flicker, overly bright zombies, and brief black/green screens.
 
 **When zombies are hit**
 
@@ -197,15 +207,15 @@ Please play offline only. The patch has only been tested offline, and going onli
 
 ### Still to do
 
-- Stability testing: a development build of version 18 froze once shortly after a match started, the cause is still open
-- Measurements on other Zombies maps, in split screen and in long sessions
-- 60 FPS in high rounds as well
+- Fix map-start hang in custom triangle lists (`ilists` / `models/v2`) for version 21
+- Split-screen and additional DLC map testing
+- Locked 60 FPS in wide building-heavy viewpoints with a full horde
 - A patcher that anyone can apply to their own game
 - HEN support
 - Multiplayer
 
 ### Technical notes
 
-- BO3 already requests all six SPEs by itself, so unlocking more SPEs gains nothing. The bottleneck is the CPU's main thread (PPE), plus the graphics chip at stock clocks.
-- The work in progress for version 20 (sources, measurements, plan; mostly German) is in [dev](dev), start with [GEMINI.md](GEMINI.md). It cannot be built without your own copy of the game.
+- BO3 already requests all six SPEs by itself, so unlocking more SPEs gains nothing.
+- The final version 20 sources, measurements, recipes and plan (mostly German) are in [dev](dev), start with [GEMINI.md](GEMINI.md). It cannot be built without your own copy of the game.
 - The original plan (German) is in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). It was written before any measurements and is outdated in some places.

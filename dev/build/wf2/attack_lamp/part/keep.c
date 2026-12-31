@@ -10,7 +10,7 @@
    16 pictures after its drawing and then once in 64 pictures the finished list is read again and a sum of its commands is compared with the one of the drawing (textures and meshes that arrive later, everything that the look does not see).  Never more than two lists are read in a picture.
    Every map is drawn anew once in 128 pictures anyway, and always when a picture was left out, a new map was loaded or the kind of a thing is not known.
    While something moves in the light of a lamp it is compared only in 2 of 9 pictures (time of the main processor).
-   Work memory: LK words 0 switch (0 as the game, 1 keep, 2 keep without the drawing once in 128 pictures: only for tests), 1 maps kept, 2 maps drawn, 3 last reason for drawing (1 other things, 2 turn of the refresh, 3 unknown or too much, 4 drawing not verified yet, 5 may not be kept, 6 commands changed),
+   Work memory: LK words 0 switch (0 keep, 1 as the game, 2 keep without the drawing once in 128 pictures: only for tests), 1 maps kept, 2 maps drawn, 3 last reason for drawing (1 other things, 2 turn of the refresh, 3 unknown or too much, 4 drawing not verified yet, 5 may not be kept, 6 commands changed),
    4 last unknown key, 5 number of comparisons, 6 number of lists read, 7 picture in which a list was read last (inverted: the list of a kept map); from +32 on one block per lamp */
 typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8; typedef unsigned long long u64;
 #define W ((u32 *)LK)
@@ -192,11 +192,11 @@ u32 lk_same(u32 data, u32 view, u32 i, u32 buf)
 {
     struct slot *s = SLOT + i; struct look l; u64 sig = 0; const u32 *p; u32 *q;
     u32 pic = R(data + 0xca60c), list = R(buf + 20), pool = R(data + 0xca508), ok = 0, keep = 0, mine = 0, why = 1, j, k = 0;
-    if (W[0] - 1 > 1 || i > 3) { if (i < 4) s->ok = 0; return 0; }
+    if ((W[0] & ~2u) || i > 3) { if (i < 4) s->ok = 0; return 0; }
     if (s->pic + 1 != pic) s->ok = s->diff = s->wait = 0, s->sig = s->bad = 0;                  /* a picture was left out: nothing is known */
     if (s->wait) s->wait--;
     else {
-        const u32 turn = W[0] == 1 && !((pic + 32 * i) & 127);                                  /* turn of the refresh */
+        const u32 turn = !W[0] && !((pic + 32 * i) & 127);                                      /* turn of the refresh */
         if (turn) s->bad = 0;
         W[5]++;
         if (!look(data, view, i, &l)) s->wait = 7, why = 3;
