@@ -10,7 +10,7 @@ from vpx import assemble, encode; from vpgen import finish, block; from fpasm im
 IO, CH = 0x30000000, 0xc0000000; WORD, HOME = 0x1987500, 0x1084
 LIST, LEND, VTX, IDX, MEND = 0x39180000, 0x391f8000, 0x391f8000, 0x3923c000, 0x39272000
 TEXA, TEXB, COL, DEP, VTXC, IDXC, FPC, CEND = 0xcdcdc000, 0xcdce8000, 0xcdd00000, 0xcde00000, 0xcdf00000, 0xcdf44000, 0xcdf7a000, 0xcdf7b000
-AT = 0xd40000; COPY = [0x78630020, 0x78840020, 0x54a5f0be, 0x7ca903a6, 0x80040000, 0x90030000, 0x38840004, 0x38630004, 0x4200fff0, 0x7c0004ac, 0x4e800020]; WIPE = [0x78630020, 0x38000000, 0x5484f0be, 0x7c8903a6, 0x90030000, 0x38630004, 0x4200fff8, 0x7c0004ac, 0x4e800020]      # copy(to, from, bytes), wipe(at, bytes) with plain word accesses
+AT = 0xd64000; COPY = [0x78630020, 0x78840020, 0x54a5f0be, 0x7ca903a6, 0x80040000, 0x90030000, 0x38840004, 0x38630004, 0x4200fff0, 0x7c0004ac, 0x4e800020]; WIPE = [0x78630020, 0x38000000, 0x5484f0be, 0x7c8903a6, 0x90030000, 0x38630004, 0x4200fff8, 0x7c0004ac, 0x4e800020]      # copy(to, from, bytes), wipe(at, bytes) with plain word accesses
 STAMP, REPM, REPC, YES, NO, YESC, NOC = 7808, 8056, 1024, 8184, 8185, 1152, 1153          # numbers of the chip's reports: the ones the plugin uses for its own time stamps (gpu 1, off here); in the chip 1024..1153 (the game uses none there)
 fl = lambda v: struct.unpack('>I', struct.pack('>f', v))[0]
 class L:

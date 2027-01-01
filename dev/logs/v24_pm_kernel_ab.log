@@ -1,0 +1,64 @@
+11:00:59 Using already-running Round 20 @ 700/850...
+11:01:02 Pre-check: run 22 t=301639ms | 00e474a4: 00b0a100 00000000 00e48a00 00001dc0 | 00d66000: 42a11602 42b51882 42ff1902 43907d82 | 00d68800: 42a11602 42b51882 42ff1902 43907d82 | done 22 t=301639ms
+11:01:02 Uploading take.bin (9984B -> d66000) and kn.bin (10112B -> d68800)
+11:01:08 === Queue Pop Verification (Calm) ===
+11:01:21   [base] queue e46810 taken in ~1.5s =   82645 (   55097/s)
+11:01:35   [take] queue e46810 taken in ~1.5s =   81763 (   54509/s)
+11:01:49   [kn  ] queue e46810 taken in ~1.5s =   82613 (   55075/s)
+11:01:52 === SUITE 700_real (clip 0 0 0, 4 rounds x 3 kernels) ===
+11:02:42   r1 base (20z): 16.86 ms =  59.3 FPS
+11:03:10   r1 take (20z): 17.41 ms =  57.4 FPS
+11:03:37   r1 kn   (20z): 16.69 ms =  59.9 FPS
+11:04:15   r2 kn   (20z): 17.03 ms =  58.7 FPS
+11:04:42   r2 take (20z): 17.18 ms =  58.2 FPS
+11:05:10   r2 base (21z): 18.07 ms =  55.3 FPS
+11:05:48   r3 base (20z): 18.09 ms =  55.3 FPS
+11:06:16   r3 take (20z): 17.61 ms =  56.8 FPS
+11:06:43   r3 kn   (20z): 16.85 ms =  59.3 FPS
+11:07:21   r4 kn   (20z): 17.52 ms =  57.1 FPS
+11:07:48   r4 take (20z): 18.12 ms =  55.2 FPS
+11:08:16   r4 base (20z): 17.12 ms =  58.4 FPS
+11:08:21 --- SUMMARY 700_real ---
+11:08:21   base: 17.54 ms =  57.0 FPS | Sz=15.64ms SPE_starve=20.4% qwait=10.7 RSX_idle=14.3%
+11:08:21   take: 17.58 ms =  56.9 FPS | Sz=15.70ms SPE_starve=19.3% qwait=10.8 RSX_idle=13.4%
+11:08:21   kn  : 17.02 ms =  58.8 FPS | Sz=14.48ms SPE_starve=19.5% qwait= 9.8 RSX_idle=11.6%
+11:08:21 === SUITE 700_cpu (clip 1 8 8, 4 rounds x 3 kernels) ===
+11:09:02   r1 base (20z): 17.54 ms =  57.0 FPS
+11:09:30   r1 take (20z): 17.48 ms =  57.2 FPS
+11:09:57   r1 kn   (20z): 16.67 ms =  60.0 FPS
+11:10:35   r2 kn   (20z): 17.19 ms =  58.2 FPS
+11:11:03   r2 take (19z): 17.70 ms =  56.5 FPS
+11:11:31   r2 base (20z): 17.31 ms =  57.8 FPS
+11:12:09   r3 base (20z): 17.96 ms =  55.7 FPS
+11:12:36   r3 take (20z): 17.69 ms =  56.5 FPS
+11:13:04   r3 kn   (20z): 17.22 ms =  58.1 FPS
+11:13:42   r4 kn   (20z): 16.85 ms =  59.4 FPS
+11:14:10   r4 take (20z): 16.78 ms =  59.6 FPS
+11:14:37   r4 base (20z): 17.63 ms =  56.7 FPS
+11:14:43 --- SUMMARY 700_cpu ---
+11:14:43   base: 17.61 ms =  56.8 FPS | Sz=16.06ms SPE_starve=30.3% qwait=10.8 RSX_idle=52.7%
+11:14:43   take: 17.41 ms =  57.4 FPS | Sz=15.70ms SPE_starve=22.4% qwait=10.0 RSX_idle=53.5%
+11:14:43   kn  : 16.98 ms =  58.9 FPS | Sz=15.25ms SPE_starve=17.8% qwait= 9.8 RSX_idle=49.5%
+11:14:43 Switching to 500/650 Stock...
+11:14:55   11:14:55 GPU 500, VRAM 650/650
+11:14:59 === SUITE 500_real (clip 0 0 0, 4 rounds x 3 kernels) ===
+11:15:40   r1 base (20z): 18.83 ms =  53.1 FPS
+11:16:07   r1 take (17z): 17.72 ms =  56.4 FPS
+11:16:35   r1 kn   (20z): 18.86 ms =  53.0 FPS
+11:17:12   r2 kn   (20z): 18.09 ms =  55.3 FPS
+11:17:40   r2 take (20z): 18.40 ms =  54.3 FPS
+11:18:07   r2 base (20z): 17.72 ms =  56.4 FPS
+11:18:44   r3 base (20z): 17.38 ms =  57.5 FPS
+11:19:12   r3 take (20z): 18.02 ms =  55.5 FPS
+11:19:40   r3 kn   (20z): 17.63 ms =  56.7 FPS
+11:20:17   r4 kn   (20z): 18.08 ms =  55.3 FPS
+11:20:45   r4 take (20z): 18.07 ms =  55.3 FPS
+11:21:12   r4 base (20z): 17.79 ms =  56.2 FPS
+11:21:18 --- SUMMARY 500_real ---
+11:21:18   base: 17.93 ms =  55.8 FPS | Sz=16.10ms SPE_starve=54.1% qwait=12.5 RSX_idle= 0.3%
+11:21:18   take: 18.05 ms =  55.4 FPS | Sz=16.14ms SPE_starve=52.6% qwait=11.9 RSX_idle= 0.5%
+11:21:18   kn  : 18.16 ms =  55.1 FPS | Sz=16.30ms SPE_starve=50.9% qwait=12.4 RSX_idle= 0.5%
+11:21:20 Quitting cleanly to XMB...
+11:21:44   11:21:42 Ende: MEM: 2,328 KB (XMB) HD
+11:21:44   11:21:44 Takt im XMB (500, 650, 650)
+11:21:44 V24_PM_KERNEL_AB_DONE

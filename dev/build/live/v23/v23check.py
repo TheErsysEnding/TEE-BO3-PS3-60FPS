@@ -5,7 +5,8 @@ sys.stdout.reconfigure(encoding='utf8', errors='replace')
 from ps3 import ftp
 from remote import send
 
-P = json.load(open('@BO3@/build/patch/zm_t44.parts.json'))['parts']
+parts_path = sys.argv[1] if len(sys.argv) > 1 else '@BO3@/build/patch/zm_t44.parts.json'
+P = json.load(open(parts_path))['parts']
 W = {k: int(P[k]['work'], 16) for k in ('anw_anw', 'glow1_glow', 'down_down', 'schatten_cut', 'ilists_ilists', 'nach_fixp', 'nach_cube') if P.get(k, {}).get('work')}
 
 cmds = [f'r32 {a:x} 10' for a in W.values()]

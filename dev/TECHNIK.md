@@ -851,3 +851,19 @@ Jeder Teil geht an einen zweiten Agenten, der ihn am PC zu widerlegen versucht (
   - **500/650 Stock:** ruhig **59,9 FPS** (`16,7 ms`, +0,6 FPS), Dauerfeuer **54,5 FPS** (`18,3 ms`, +1,3 FPS, Spitze 56,2).
   - **700/850 OC:** ruhig **59,9 FPS** (`16,7 ms`), Dauerfeuer **57,9 FPS** (`17,3 ms`, +0,3 FPS, R4: **60,0 FPS**).
 - **Stabilität (`ALL_V23_STABILITY_OK`, 44,5 min):** 31-Minuten-Dauerlauf (23 Runden @ 700/850: **59,9 / 59,9 FPS**; 23 Runden @ 500/650: **57,2 / 57,8 FPS**; freier Speicher konstant **500 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` + `v23check` 0 Fehler.
+
+## Version 24 FINAL (`t45`, 01.01.2027)
+- **Umfang:** 119 Teile, 8.653 geänderte Worte, Code `d15580..d61700` (304 KB, 87 KB frei bis `d77300`), Arbeitsspeicher `2c96300..2c9fc00` (0 B Extra-Arbeitsspeicher), freier Spielspeicher konstant **500 KB**.
+- **Unsterbliche-Horde-Dauerfeuer-Analyse (`src/crowdbase_hard.py`, `logs/v24_probe.log`):**
+  - Fixiert alle ~20+ lebenden Zombies auf `32.767 HP` vor 3,5 s Minigun-Dauerfeuer (0 Kills).
+  - Befund auf v23: bei 700/850 MHz (`56,1 FPS`) lag **`RSX_idle = 16,41 %`** und **`SPE frei, obwohl Arbeit wartet = 20,24 %` (`11,02` wartende Jobs)** — hartes Dauerfeuer war bei 700/850 zu 100 % CPU+SPE-limitiert, nicht GPU-limitiert!
+  - RSX-Hardware-Probe (`boundsbench_500`): PS3-RSX Depth Bounds Test verwirft ferne Pixel in 8×8-Blöcken zu `0,017×` Kosten (`98,3 %` früh verworfen, `0,000 ms` Overhead) — als Grundlage für spätere 500/650-Effekt-Optimierungen dokumentiert.
+- **Neu gegenüber Version 23 — `pm_kn` SPE-Job-Queue-Kernel (`build/live/v24/part_pmkn.json`, `wf1/r2_server/pm/`, 27 Stellen + 1.920 B `kn.S`):**
+  - Verhindert 214×/Frame nutzloses Spin-Requeuing blockierter `r_model_skin`-Jobs, reduziert Job-Übernahme von 26 → 9 DMA-Transfers, lädt das nächste SPE-Programm vorab, ruhiges Polling.
+  - Offline-Multi-SPE-Simulator (`pmtest.py`, `kn_ip` exakt wie in `t45`): **200 Durchläufe, 2.109.444 Schritte, 0 Fehler** (`2.077` Live-Fetches, `39.006` ok / `3.850` verlorene `putllc`).
+  - Live-A/B (`logs/v24_pm_kernel_ab.log`): **700/850 echtes Bild** `57,0 → 58,8 FPS` (**+1,8 FPS**, Main-Szene `-1,16 ms`); **700/850 CPU+SPE (`clip 1 8 8`)** `56,8 → 58,9 FPS` (**+2,1 FPS**, `SPE_starve 30,3 % → 17,8 %`), 4/4 Runden gewonnen.
+- **Ergebnisse (`logs/v24_t45_bench.log`):**
+  - **Standard `crowdbase.py 4`:** 700/850 ruhig **59,9 FPS** / Dauerfeuer **58,5 FPS** (+0,6 FPS ggü. v23, R3 **59,8 FPS**); 500/650 ruhig **59,9 FPS** / Dauerfeuer **54,6 FPS** (Spitze **56,5 FPS**).
+  - **Unsterbliche Horde `crowdbase_hard.py 4`:** 700/850 ruhig **59,9 FPS** / HART Dauerfeuer **57,6 FPS** (**+1,5 FPS** ggü. v23 `56,1`, Main-Szene `-1,47 ms` auf `14,17 ms`); 500/650 ruhig **60,0 FPS** / HART Dauerfeuer **53,9 FPS** (`RSX_idle 0,11 %`, CPU+SPE `59,1 FPS`).
+- **Stabilität (`ALL_V24_STABILITY_OK`, 43 min 44 s, `logs/stab_restarts_t45.log`):** 31-Minuten-Dauerlauf (23 Runden @ 700/850: **60,0 / 59,9 FPS**; 23 Runden @ 500/650: **56,6 / 57,5 FPS**; freier Speicher konstant **500 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` + `v24check` 0 Fehler (`121.179` Frames geprüft).
+- **Release-PKG-Skript (`build/live/v24/make_pkg.py`):** Baut lokal ein `ContentType=0x04` (GameData) / `PackageType=0x08` (Overwrite) `.pkg` mit originaler `PARAM.SFO` (`CATEGORY=GD`) + `USRDIR/EBOOT.BIN` (`make_self_npdrm`), finalisiert mit `package_finalize` und kryptografisch gegen den Retail-AES-CTR-Key + SHA-1-Footer geprüft.

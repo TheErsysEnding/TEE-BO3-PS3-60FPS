@@ -1,0 +1,379 @@
+13:51:24 PS3 .101 state: MEM: 2,328 KB (XMB) HDD: 62.3 GB frei GESCHWINDIGKEIT: 40% (0x66) 00:03:52 368d 15:56
+13:51:26 Remote EBOOT already matches e0015638198c0058 (7234736 bytes)
+13:51:26 Verify remote EBOOT: MATCH=True
+13:51:26 >>> hold_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py hold 700
+13:55:26   13:51:45 Disc-Symbol passt zu 1.00
+13:55:26   13:52:44 Titel 080 t=44102ms
+13:55:26   done 1 t=44524ms
+13:55:26   13:52:46 Menue "Lokal" passt zu 0.88
+13:55:26   13:53:37 Runde 0 health 00640064 leveltime 17650 t=98327ms
+13:55:26   done 2 t=98327ms
+13:55:26   13:53:49 s 00800100 old 0 new 1 t=109963ms
+13:55:26   dvar 019083c4 flags 01800100 old 0 new 1 t=109963ms
+13:55:26   client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30300 t=110963ms
+13:55:26   done 3 t=110963ms
+13:55:26   Tabelle 0x37ae2900
+13:55:26   run 5 t=120754ms
+13:55:26   dump 37ae2900 002896a0 t=120945ms
+13:55:26   done 5 t=120945ms
+13:55:26   2660000 Byte
+13:55:26   13:54:23 Runde 20 laeuft
+13:55:26   13:55:11 run 7 t=148221ms
+13:55:26   client 018c42e8 pos 860 -5236 128 ang 0 0 0 health 00640064 leveltime 113550 t=194221ms
+13:55:26   done 7 t=194221ms
+13:55:26   13:55:26 Takt im Spiel (700, 850, 850)
+13:55:29 >>> v20check_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/patch/zm_t45.parts.json
+13:55:33   Grenze Speicher    1b7e508: 36fb00
+13:55:33     Kopie            2552460: 36fb00
+13:55:33   Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+13:55:33   Listenauftrag      1cc57fc: b81e80
+13:55:33     Listenprogramm   1cc589c: bde180
+13:55:33   vpregen_vpregen    2c9ef00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+13:55:33   nach_cube          2c9ef80: a 0 1f15 296 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+13:55:33   nach_fixp          2c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+13:55:33   fxp_ndz            2c9f300: 0 4 3 8 9d a5 106 f4ef5 102 49 2c96100 1
+13:55:33   mask_mask          2c9f980: 0 0 587b 4163 8cf7 0 0 0 0 0 0 0
+13:55:33   mask_far           2c9fa00: 0 0 0 0 0 0 0 0 0 0 0 0
+13:55:33   hud3d_clear3d      2c9fa80: 0 0 18d0054 0 197762f 1ff3 9 0 0 0 0 0
+13:55:33   trim_trimtab       2c9fb00: 0 8 b61 0 3a 261fb d10e54 0 0 0 0 0
+13:55:33   Eckpunktprogramme [127, 153, 42, 4] richtig
+13:55:33   unbekannte Figurenprogramme 0 | Grenze richtig
+13:55:33   00000 00000000
+13:55:33   client 018c42e8 pos 860 -5236 128 ang 0 0 0 health 00640064 leveltime 134250 t=214932ms
+13:55:33   done 8 t=214932ms
+13:55:33 >>> v24check_700_pre: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+13:55:36   anw_anw         02c9da80: 10007060 1 10007060 0 1ca 36983b80 21938 0 0 0
+13:55:36   glow1_glow      02c9f200: 0 0 223c 37 1 0 30642490 c31dc600 0 13
+13:55:36   down_down       02c9f280: 0 2273 0 0 1 0 306411c0 0 c31dbc40 0
+13:55:36   schatten_cut    02c9fb80: 1 c0000 3 1448 100573 384d6500 380d4500 91187 9f46 41bb55
+13:55:36   ilists_ilists   02c9ee80: 39d00000 294b 4104 8 17d0 0 0 e 70 fbd7cd40
+13:55:36   nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+13:55:36   nach_cube       02c9ef80: 2 0 1fd1 2a2 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+13:55:36     anw:   frames=763 early_srv=351367 early_own=9250 deferred_notes=13037
+13:55:36     glow1: off=0 split=0 drawn=8764 left=55 installed=1 unknown=0
+13:55:36     down:  mode=0 done=8819 left=0 why=0 installed=1 unknown=0
+13:55:36     schatten+0x60 (w24..w31): 0 2dfa 2dfa 10 2ec000 0 0 0 (state=0, peak=2ec000)
+13:55:36   00000 00000000
+13:55:36   client 018c42e8 pos 860 -5236 128 ang 0 0 0 health 00640064 leveltime 137600 t=218271ms
+13:55:36   done 9 t=218271ms
+13:55:43 Screenshot 700: @BO3@/logs/shots/v24_700_easy0.png
+13:55:43 >>> crowdbase_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase.py 4
+13:58:14   1 ohne       16.7 ms = 59.9 FPS
+13:58:14   1 mit Feuer  17.3 ms = 57.9 FPS
+13:58:14   2 ohne       16.7 ms = 59.9 FPS
+13:58:14   2 mit Feuer  17.4 ms = 57.6 FPS
+13:58:14   3 ohne       16.7 ms = 59.9 FPS
+13:58:14   3 mit Feuer  16.7 ms = 59.8 FPS
+13:58:14   4 ohne       16.7 ms = 59.9 FPS
+13:58:14   4 mit Feuer  17.0 ms = 58.8 FPS
+13:58:14   ohne       Mittel 16.7 ms = 59.9 FPS
+13:58:14   mit Feuer  Mittel 17.1 ms = 58.5 FPS
+13:58:16 >>> hardfire_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase_hard.py 4 v24_700
+14:03:29   1 ohne (20z)        16.72 ms =  59.8 FPS
+14:03:29   1 HART (21->18z)    17.26 ms =  58.0 FPS
+14:03:29   2 ohne (21z)        16.68 ms =  60.0 FPS
+14:03:29   2 HART (20->22z)    17.59 ms =  56.9 FPS
+14:03:29   3 ohne (21z)        16.68 ms =  60.0 FPS
+14:03:29   3 HART (20->19z)    17.46 ms =  57.3 FPS
+14:03:29   4 ohne (21z)        16.69 ms =  59.9 FPS
+14:03:29   4 HART (20->20z)    17.11 ms =  58.4 FPS
+14:03:29   ohne           Mittel 16.69 ms =  59.9 FPS
+14:03:29   HART Feuer     Mittel 17.36 ms =  57.6 FPS
+14:03:29   
+14:03:29   --- hf_v24_700 (zombies=20) ---
+14:03:29   === t=660s  FPS 59.94  Bild ms: Mittel 16.68 min 13.33 max 22.38  PHASE hf_v24_700
+14:03:29   SPE belegt 3.75 von 6 = 62.53%  Verteilung 0:9% 1:14% 2:11% 3:8% 4:6% 5:8% 6:40% 7+:0% 
+14:03:29   SPE frei, obwohl SPE-Arbeit wartet  19.52%  PPE-Jobs im Mittel 0.57  beide 0.60  Jobs wartend 10.36
+14:03:29   RSX-Befehlspuffer leer   8.05%  PPE-Leerlauf in diesem Abschnitt nicht gemessen
+14:03:29   J   10.04     0.94 S+P entity_offload_spu
+14:03:29   J    5.61     0.04 SPE r_draw_depth
+14:03:29   J    4.47     0.20 SPE r_shaderpatch_ps3
+14:03:29   J    4.23     0.45 SPE dobj_skin
+14:03:29   J    4.00     0.29 SPE r_dpvs_static
+14:03:29   J    3.98     0.93 SPE fx_update_portalled
+14:03:29   J    3.97     0.68 SPE model_skel
+14:03:29   J    3.50     0.46 SPE r_draw_lit
+14:03:29   J    3.20     0.42 SPE r_model_skin
+14:03:29   J    3.02     0.06 PPE updatesound_worker
+14:03:29   J    2.61     0.06 SPE r_draw_lit_bsp
+14:03:29   J    2.51     0.12 SPE r_stream_alloc
+14:03:29   J    2.05     0.17 SPE fx_update_remaining
+14:03:29   J    2.02     0.00 SPE sd_mix_radverb
+14:03:29   J    1.85     0.00 SPE snapshot
+14:03:29   J    1.77     0.00 SPE sd_mix_voice
+14:03:29   J    1.66     0.67 SPE dobj_skel
+14:03:29   J    1.62     0.11 SPE r_draw_lit_static_model
+14:03:29   J    1.61     0.38 SPE r_sceneents_model
+14:03:29   J    1.28     0.03 PPE Draw2D
+14:03:29   J    1.26     0.00 SPE sd_decode_ps3_mp3_spu
+14:03:29   J    1.24     0.00 SPE fx_elemsetup
+14:03:29   J    1.21     0.00 SPE fx_draw
+14:03:29   J    1.14     0.15 PPE fx_post_update
+14:03:29   J    1.13     0.36 PPE r_stream_update_fileblocks
+14:03:29   J    0.79     0.06 SPE r_add_staticmodel_sun
+14:03:29   J    0.76     0.00 SPE fx_draw_sprite_geo
+14:03:29   J    0.74     0.06 SPE nuge_physics_collision
+14:03:29   J    0.72     0.22 SPE r_add_bsp
+14:03:29   J    0.71     0.00 SPE snd_occlusion
+14:03:29   J    0.63     0.02 SPE fx_update
+14:03:29   J    0.61     0.06 SPE r_add_staticmodel
+14:03:29   J    0.58     0.05 PPE fx_marks_draw
+14:03:29   J    0.58     0.02 SPE nuge_physics
+14:03:29   J    0.57     0.19 PPE r_sceneents_dobj
+14:03:29   J    0.56     0.00 SPE sd_mix_master
+14:03:29   J    0.47     0.86 PPE r_dpvs_sceneent
+14:03:29   J    0.37     0.00 SPE r_stream_combine
+14:03:29   J    0.31     0.31 PPE server_entity_offload
+14:03:29   J    0.28     0.59 PPE entity_offload_postprocess
+14:03:29   J    0.28     0.06 PPE UI_CollectGarbage
+14:03:29   J    0.27     0.00 PPE r_add_draw_calls
+14:03:29   J    0.23     0.00 SPE r_stream_update_dynamicmodels
+14:03:29   J    0.22     0.04 SPE r_dpvs_dynmodel
+14:03:29   J    0.20     0.03 SPE fx_spawn
+14:03:29   P   16.66     1.00    22.35 Main   005b5dec 005b5160 Com_Frame
+14:03:29   P   15.66     1.00    19.93 Main   005b598c 001e4de4 SCR_UpdateScreen
+14:03:29   P   14.80     1.00    17.51 Render 003c7730 003c7378 RB_ExecuteFrame
+14:03:29   P   14.17     0.99    18.65 Main   001e3d98 0016dee0 Szene
+14:03:29   P    6.00     0.33    24.95 Server 005e8168 00328340 G_RunFrame
+14:03:29   P    2.20     0.32     9.14 Server 005e81c0 005ed9bc SV_SendClientMessages
+14:03:29   P    1.05     1.00     5.72 Main   001e4d48 0041055c Bildende
+14:03:29   P    0.02     1.00     0.25 Render 003c73b0 003c6024 RB_SwapBuffers
+14:03:29   
+14:03:29   --- hfcpu_v24_700 (zombies=20) ---
+14:03:29   === t=682s  FPS 59.85  Bild ms: Mittel 16.73 min 12.69 max 23.04  PHASE hfcpu_v24_700
+14:03:29   SPE belegt 3.70 von 6 = 61.82%  Verteilung 0:11% 1:14% 2:10% 3:8% 4:6% 5:8% 6:40% 7+:0% 
+14:03:29   SPE frei, obwohl SPE-Arbeit wartet  17.50%  PPE-Jobs im Mittel 0.50  beide 0.61  Jobs wartend 10.44
+14:03:29   RSX-Befehlspuffer leer  39.41%  PPE-Leerlauf in diesem Abschnitt nicht gemessen
+14:03:29   J   10.21     1.02 S+P entity_offload_spu
+14:03:29   J    5.84     0.04 SPE r_draw_depth
+14:03:29   J    4.42     0.58 SPE dobj_skin
+14:03:29   J    4.29     0.81 SPE fx_update_portalled
+14:03:29   J    4.19     0.68 SPE model_skel
+14:03:29   J    4.10     0.22 SPE r_shaderpatch_ps3
+14:03:29   J    4.02     0.23 SPE r_dpvs_static
+14:03:29   J    3.58     0.48 SPE r_draw_lit
+14:03:29   J    3.43     0.47 SPE r_model_skin
+14:03:29   J    2.95     0.07 PPE updatesound_worker
+14:03:29   J    2.40     0.06 SPE r_draw_lit_bsp
+14:03:29   J    2.13     0.00 SPE sd_mix_radverb
+14:03:29   J    2.00     0.15 SPE fx_update_remaining
+14:03:29   J    1.89     0.00 SPE snapshot
+14:03:29   J    1.84     0.00 SPE sd_mix_voice
+14:03:29   J    1.67     0.48 SPE r_sceneents_model
+14:03:29   J    1.55     0.12 SPE r_draw_lit_static_model
+14:03:29   J    1.44     0.73 SPE dobj_skel
+14:03:29   J    1.30     0.00 SPE sd_decode_ps3_mp3_spu
+14:03:29   J    1.29     0.00 SPE fx_elemsetup
+14:03:29   J    1.28     0.04 PPE Draw2D
+14:03:29   J    1.21     0.00 SPE fx_draw
+14:03:29   J    1.17     0.15 PPE fx_post_update
+14:03:29   J    0.95     0.06 SPE r_stream_alloc
+14:03:29   J    0.88     0.05 SPE r_add_staticmodel_sun
+14:03:29   J    0.87     0.16 SPE r_add_bsp
+14:03:29   J    0.73     0.09 SPE nuge_physics_collision
+14:03:29   J    0.71     0.01 SPE snd_occlusion
+14:03:29   J    0.69     0.02 SPE fx_update
+14:03:29   J    0.68     0.04 SPE nuge_physics
+14:03:29   J    0.66     0.00 SPE fx_draw_sprite_geo
+14:03:29   J    0.65     0.04 SPE r_add_staticmodel
+14:03:29   J    0.60     0.22 PPE r_sceneents_dobj
+14:03:29   J    0.59     0.30 PPE r_stream_update_fileblocks
+14:03:29   J    0.47     0.83 PPE r_dpvs_sceneent
+14:03:29   J    0.47     0.00 SPE sd_mix_master
+14:03:29   J    0.37     0.31 PPE server_entity_offload
+14:03:29   J    0.36     0.00 SPE r_stream_combine
+14:03:29   J    0.31     0.05 PPE fx_marks_draw
+14:03:29   J    0.26     0.68 PPE entity_offload_postprocess
+14:03:29   J    0.26     0.00 SPE r_stream_update_dynamicmodels
+14:03:29   J    0.25     0.02 SPE fx_spawn
+14:03:29   J    0.21     0.00 PPE r_add_draw_calls
+14:03:29   J    0.21     0.00 SPE r_stream_sort
+14:03:29   J    0.18     0.03 SPE r_stream_update_staticsurfaces
+14:03:29   P   16.71     1.00    23.01 Main   005b5dec 005b5160 Com_Frame
+14:03:29   P   15.64     1.00    21.12 Main   005b598c 001e4de4 SCR_UpdateScreen
+14:03:29   P   14.73     0.99    19.63 Main   001e3d98 0016dee0 Szene
+14:03:29   P    9.67     1.00    17.62 Render 003c7730 003c7378 RB_ExecuteFrame
+14:03:29   P    6.38     0.33    27.07 Server 005e8168 00328340 G_RunFrame
+14:03:29   P    2.31     0.33     9.10 Server 005e81c0 005ed9bc SV_SendClientMessages
+14:03:29   P    0.46     1.00     6.31 Main   001e4d48 0041055c Bildende
+14:03:29   P    0.02     1.00     0.07 Render 003c73b0 003c6024 RB_SwapBuffers
+14:03:31 >>> v24check_700_post: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+14:03:35   anw_anw         02c9da80: 0 0 10007060 1cc 1cc 36983b80 95669 16 8010 0
+14:03:35   glow1_glow      02c9f200: 0 0 9134 11a 1 0 30642490 c31dc600 0 13
+14:03:35   down_down       02c9f280: 0 924e 0 0 1 0 306411c0 0 c31dbc40 0
+14:03:35   schatten_cut    02c9fb80: 1 c0000 3 1448 544a25 384d6500 380d4500 11f6f9 35c8b 16f1eb6
+14:03:35   ilists_ilists   02c9ee80: 39d00000 2c48 41a3 8 155b 0 2 b e0 78f7c8e0
+14:03:35   nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+14:03:35   nach_cube       02c9ef80: 7 0 88ae 9a0 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+14:03:35     anw:   frames=14961 early_srv=6591263 early_own=160655 deferred_notes=268273
+14:03:35     glow1: off=0 split=0 drawn=37172 left=282 installed=1 unknown=0
+14:03:35     down:  mode=0 done=37454 left=0 why=0 installed=1 unknown=0
+14:03:35     schatten+0x60 (w24..w31): 0 9dd4 9dd3 29 2ec000 0 0 0 (state=0, peak=2ec000)
+14:03:35   0000 00000000
+14:03:35   client 018c42e8 pos 857 -5330 127 ang 0 0 0 health 00640064 leveltime 616350 t=697085ms
+14:03:35   done 68 t=697085ms
+14:03:35 >>> clock_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py clock 500
+14:03:47   14:03:47 GPU 500, VRAM 650/650
+14:03:51 >>> crowdbase_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase.py 4
+14:06:22   1 ohne       16.7 ms = 59.8 FPS
+14:06:22   1 mit Feuer  17.7 ms = 56.5 FPS
+14:06:22   2 ohne       16.7 ms = 59.9 FPS
+14:06:22   2 mit Feuer  18.0 ms = 55.6 FPS
+14:06:22   3 ohne       16.7 ms = 59.9 FPS
+14:06:22   3 mit Feuer  19.3 ms = 51.9 FPS
+14:06:22   4 ohne       16.7 ms = 59.9 FPS
+14:06:22   4 mit Feuer  18.4 ms = 54.5 FPS
+14:06:22   ohne       Mittel 16.7 ms = 59.9 FPS
+14:06:22   mit Feuer  Mittel 18.3 ms = 54.6 FPS
+14:06:24 >>> hardfire_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase_hard.py 4 v24_500
+14:11:37   1 ohne (20z)        16.69 ms =  59.9 FPS
+14:11:37   1 HART (20->20z)    19.06 ms =  52.5 FPS
+14:11:37   2 ohne (20z)        16.60 ms =  60.2 FPS
+14:11:37   2 HART (20->20z)    18.58 ms =  53.8 FPS
+14:11:37   3 ohne (20z)        16.70 ms =  59.9 FPS
+14:11:37   3 HART (20->21z)    18.45 ms =  54.2 FPS
+14:11:37   4 ohne (21z)        16.71 ms =  59.8 FPS
+14:11:37   4 HART (20->18z)    18.10 ms =  55.2 FPS
+14:11:37   ohne           Mittel 16.68 ms =  60.0 FPS
+14:11:37   HART Feuer     Mittel 18.55 ms =  53.9 FPS
+14:11:37   
+14:11:37   --- hf_v24_500 (zombies=20) ---
+14:11:37   === t=1147s  FPS 54.86  Bild ms: Mittel 18.20 min 13.68 max 33.71  PHASE hf_v24_500
+14:11:37   SPE belegt 4.18 von 6 = 69.73%  Verteilung 0:8% 1:12% 2:7% 3:7% 4:5% 5:7% 6:51% 7+:0% 
+14:11:37   SPE frei, obwohl SPE-Arbeit wartet  18.49%  PPE-Jobs im Mittel 0.46  beide 0.55  Jobs wartend 14.87
+14:11:37   RSX-Befehlspuffer leer   0.11%  PPE-Leerlauf in diesem Abschnitt nicht gemessen
+14:11:37   J   10.27     0.03 SPE r_draw_depth
+14:11:37   J   10.16     1.31 S+P entity_offload_spu
+14:11:37   J    6.18     0.88 SPE fx_update_portalled
+14:11:37   J    6.07     0.80 SPE r_draw_lit
+14:11:37   J    5.73     0.08 SPE r_draw_lit_bsp
+14:11:37   J    4.37     0.34 SPE r_shaderpatch_ps3
+14:11:37   J    4.35     0.26 SPE r_dpvs_static
+14:11:37   J    4.19     1.28 SPE dobj_skin
+14:11:37   J    4.00     1.17 SPE model_skel
+14:11:37   J    3.75     0.17 SPE r_draw_lit_static_model
+14:11:37   J    3.65     1.85 SPE r_model_skin
+14:11:37   J    2.40     0.00 SPE sd_mix_radverb
+14:11:37   J    2.37     0.05 PPE updatesound_worker
+14:11:37   J    2.03     0.16 SPE fx_update_remaining
+14:11:37   J    2.01     0.01 SPE snapshot
+14:11:37   J    1.75     0.12 SPE r_stream_alloc
+14:11:37   J    1.62     0.01 SPE sd_mix_voice
+14:11:37   J    1.52     0.40 SPE r_sceneents_model
+14:11:37   J    1.39     0.03 PPE Draw2D
+14:11:37   J    1.25     0.14 PPE fx_post_update
+14:11:37   J    1.19     0.00 SPE fx_draw
+14:11:37   J    1.17     1.16 SPE dobj_skel
+14:11:37   J    1.08     0.00 SPE fx_elemsetup
+14:11:37   J    1.04     0.01 SPE sd_decode_ps3_mp3_spu
+14:11:37   J    0.85     0.07 SPE r_add_staticmodel_sun
+14:11:37   J    0.81     0.00 SPE fx_draw_sprite_geo
+14:11:37   J    0.81     0.25 SPE r_add_bsp
+14:11:37   J    0.80     0.02 SPE fx_update
+14:11:37   J    0.70     0.06 SPE r_add_staticmodel
+14:11:37   J    0.67     0.18 PPE r_sceneents_dobj
+14:11:37   J    0.66     0.27 PPE r_stream_update_fileblocks
+14:11:37   J    0.58     0.18 SPE nuge_physics_collision
+14:11:37   J    0.58     0.01 SPE sd_mix_master
+14:11:37   J    0.55     0.96 PPE r_dpvs_sceneent
+14:11:37   J    0.46     0.07 SPE nuge_physics
+14:11:37   J    0.45     0.28 PPE server_entity_offload
+14:11:37   J    0.40     0.00 SPE r_stream_combine
+14:11:37   J    0.33     0.05 PPE fx_marks_draw
+14:11:37   J    0.33     0.03 SPE snd_occlusion
+14:11:37   J    0.25     0.01 PPE r_add_draw_calls
+14:11:37   J    0.22     0.00 SPE r_stream_update_dynamicmodels
+14:11:37   J    0.21     0.39 PPE entity_offload_postprocess
+14:11:37   J    0.19     0.07 PPE UI_CollectGarbage
+14:11:37   J    0.18     0.01 SPE fx_spawn
+14:11:37   J    0.18     0.06 SPE r_add_bsp_sun
+14:11:37   -- RSX-Zeit: ms pro Bild | Anzahl pro Bild | Stelle Name | Bildabstand 18.22 ms, Bilder 220, ohne Platz 0
+14:11:37   G   17.58   1.00 003c740c 3D gesamt
+14:11:37   G    0.30   1.00 003c6c80 2D/HUD
+14:11:37   G    1.54   1.00 003ceb4c Schatten 3dd758
+14:11:37   G    0.34   1.00 003ceb5c Schatten 3dc0dc
+14:11:37   G    1.13   1.00 003cec94 3cd710 b
+14:11:37   G    2.20   1.00 003cedf0 LIT_BSP
+14:11:37   G    1.68   1.00 003cee28 LIT_STATIC_MODEL
+14:11:37   G    3.49   1.00 003cee58 LIT
+14:11:37   G    0.03   1.00 003cef30 LIT_QUASI_OPAQUE
+14:11:37   G    0.00   1.00 003cf064 LIT_BSP_POST
+14:11:37   G    0.00   1.00 003cf094 LIT_STATIC_MODEL_POST
+14:11:37   G    0.00   1.00 003cf0c4 LIT_POST
+14:11:37   G    1.22   1.00 003cf198 TRANS
+14:11:37   G    0.00   1.00 003cf440 TRANS_POST
+14:11:37   G    1.14   1.00 003cf468 EMISSIVE_FX
+14:11:37   G    0.00   1.00 003cf560 TRANS_POST_FX
+14:11:37   G    0.01   1.00 003cf6ac VIEWMODEL_TRANS
+14:11:37   G    2.94   1.00 003cfa08 NACHBEARBEITUNG 3d5ae0
+14:11:37   P   18.17     1.00    33.74 Main   005b5dec 005b5160 Com_Frame
+14:11:37   P   17.65     1.00    33.06 Main   005b598c 001e4de4 SCR_UpdateScreen
+14:11:37   P   15.60     1.00    21.52 Main   001e3d98 0016dee0 Szene
+14:11:37   P   15.48     1.00    33.71 Render 003c7730 003c7378 RB_ExecuteFrame
+14:11:37   P    6.59     0.36    26.42 Server 005e8168 00328340 G_RunFrame
+14:11:37   P    2.47     0.36     9.25 Server 005e81c0 005ed9bc SV_SendClientMessages
+14:11:37   P    1.67     1.00    19.93 Main   001e4d48 0041055c Bildende
+14:11:37   P    0.02     1.00     0.08 Render 003c73b0 003c6024 RB_SwapBuffers
+14:11:37   
+14:11:37   --- hfcpu_v24_500 (zombies=20) ---
+14:11:37   === t=1169s  FPS 59.11  Bild ms: Mittel 16.93 min 13.20 max 25.04  PHASE hfcpu_v24_500
+14:11:37   SPE belegt 3.70 von 6 = 61.80%  Verteilung 0:11% 1:13% 2:11% 3:8% 4:6% 5:8% 6:39% 7+:0% 
+14:11:37   SPE frei, obwohl SPE-Arbeit wartet  18.66%  PPE-Jobs im Mittel 0.51  beide 0.59  Jobs wartend 10.14
+14:11:37   RSX-Befehlspuffer leer  33.05%  PPE-Leerlauf in diesem Abschnitt nicht gemessen
+14:11:37   J   10.03     0.98 S+P entity_offload_spu
+14:11:37   J    4.98     0.02 SPE r_draw_depth
+14:11:37   J    4.67     0.21 SPE r_shaderpatch_ps3
+14:11:37   J    4.27     0.65 SPE model_skel
+14:11:37   J    4.11     0.81 SPE fx_update_portalled
+14:11:37   J    4.06     0.45 SPE dobj_skin
+14:11:37   J    3.80     0.44 SPE r_draw_lit
+14:11:37   J    3.75     0.22 SPE r_dpvs_static
+14:11:37   J    3.54     0.38 SPE r_model_skin
+14:11:37   J    2.93     0.06 PPE updatesound_worker
+14:11:37   J    2.75     0.04 SPE r_draw_lit_bsp
+14:11:37   J    2.06     0.19 SPE fx_update_remaining
+14:11:37   J    2.01     0.01 SPE sd_mix_voice
+14:11:37   J    1.95     0.00 SPE sd_mix_radverb
+14:11:37   J    1.93     0.00 SPE snapshot
+14:11:37   J    1.61     0.10 SPE r_draw_lit_static_model
+14:11:37   J    1.57     0.75 SPE dobj_skel
+14:11:37   J    1.52     0.45 SPE r_sceneents_model
+14:11:37   J    1.40     0.03 PPE Draw2D
+14:11:37   J    1.36     0.00 SPE fx_draw
+14:11:37   J    1.30     0.00 SPE sd_decode_ps3_mp3_spu
+14:11:37   J    1.18     0.00 SPE fx_elemsetup
+14:11:37   J    1.05     0.15 PPE fx_post_update
+14:11:37   J    1.04     0.00 SPE fx_draw_sprite_geo
+14:11:37   J    1.04     0.04 SPE r_stream_alloc
+14:11:37   J    0.94     0.05 SPE fx_update
+14:11:37   J    0.93     0.16 SPE r_add_bsp
+14:11:37   J    0.84     0.05 SPE r_add_staticmodel_sun
+14:11:37   J    0.84     0.08 SPE nuge_physics_collision
+14:11:37   J    0.72     0.02 SPE nuge_physics
+14:11:37   J    0.71     0.05 PPE fx_marks_draw
+14:11:37   J    0.68     0.04 SPE r_add_staticmodel
+14:11:37   J    0.56     0.00 SPE sd_mix_master
+14:11:37   J    0.50     0.83 PPE r_dpvs_sceneent
+14:11:37   J    0.46     0.18 PPE r_sceneents_dobj
+14:11:37   J    0.45     0.33 PPE r_stream_update_fileblocks
+14:11:37   J    0.43     0.33 PPE server_entity_offload
+14:11:37   J    0.40     0.00 SPE snd_occlusion
+14:11:37   J    0.37     0.00 SPE r_stream_combine
+14:11:37   J    0.30     0.00 SPE r_stream_update_dynamicmodels
+14:11:37   J    0.27     0.70 PPE entity_offload_postprocess
+14:11:37   J    0.22     0.03 SPE r_stream_update_staticmodels
+14:11:37   J    0.21     0.03 SPE r_stream_update_staticsurfaces
+14:11:37   J    0.21     0.03 SPE fx_spawn
+14:11:37   J    0.21     0.07 PPE UI_CollectGarbage
+14:11:37   P   16.97     1.00    25.05 Main   005b5dec 005b5160 Com_Frame
+14:11:37   P   15.98     1.00    21.82 Main   005b598c 001e4de4 SCR_UpdateScreen
+14:11:37   P   15.11     1.00    20.54 Main   001e3d98 0016dee0 Szene
+14:11:37   P    8.15     1.00    17.35 Render 003c7730 003c7378 RB_ExecuteFrame
+14:11:37   P    6.48     0.33    24.57 Server 005e8168 00328340 G_RunFrame
+14:11:37   P    2.25     0.33     8.62 Server 005e81c0 005ed9bc SV_SendClientMessages
+14:11:37   P    0.45     1.00     4.22 Main   001e4d48 0041055c Bildende
+14:11:37   P    0.02     1.00     0.09 Render 003c73b0 003c6024 RB_SwapBuffers
+14:11:39 >>> quit_clean: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py quit
+14:12:03   14:12:00 Ende: MEM: 2,328 KB (XMB) HD
+14:12:03   14:12:03 Takt im XMB (500, 650, 650)
+14:12:03 V24_BENCH_ALL_DONE

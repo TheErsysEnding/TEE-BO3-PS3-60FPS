@@ -1,0 +1,243 @@
+14:12:50 === BOOT CLEAN FOR V24 SOAK (700/850) ===
+14:12:50 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py hold 700
+14:16:51 14:13:10 Disc-Symbol passt zu 1.00
+14:16:51 14:14:08 Titel 080 t=43824ms
+14:16:51 done 1 t=44446ms
+14:16:51 14:14:10 Menue "Lokal" passt zu 0.84
+14:16:51 14:15:01 Runde 0 health 00640064 leveltime 17950 t=98053ms
+14:16:51 done 2 t=98053ms
+14:16:51 14:15:13 s 00800100 old 0 new 1 t=109685ms
+14:16:51 dvar 019083c4 flags 01800100 old 0 new 1 t=109685ms
+14:16:51 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30600 t=110685ms
+14:16:51 done 3 t=110685ms
+14:16:51 Tabelle 0x37ae2900
+14:16:51 run 5 t=120479ms
+14:16:51 dump 37ae2900 002896a0 t=120642ms
+14:16:51 done 5 t=120642ms
+14:16:51 2660000 Byte
+14:16:51 14:15:48 Runde 20 laeuft
+14:16:51 14:16:36 run 7 t=148618ms
+14:16:51 client 018c42e8 pos 798 -5231 128 ang 0 0 0 health 00640064 leveltime 114500 t=194618ms
+14:16:51 done 7 t=194618ms
+14:16:51 14:16:51 Takt im Spiel (700, 850, 850)
+14:16:54 === SOAK PHASE 1: 15 min @ 700/850 ===
+14:16:54 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/soak.py 15 v24_700
+14:32:20 14:17:43   0.8 min  Runde   0  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 176200  frei 500 KB
+14:32:20 14:18:30   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 60.0 FPS, Umsehen 60.1 FPS  health 00640064  Levelzeit 220400  frei 500 KB
+14:32:20 14:19:09   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 257100  frei 500 KB
+14:32:20 14:19:48   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 294200  frei 500 KB
+14:32:20 14:20:28   3.6 min  Runde   4  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 330950  frei 500 KB
+14:32:20 14:21:07   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 60.1 FPS  health 00640064  Levelzeit 367850  frei 500 KB
+14:32:20 14:21:46   4.9 min  Runde   6  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 404650  frei 500 KB
+14:32:20 14:22:25   5.5 min  Runde   7  minigun          da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 441500  frei 500 KB
+14:32:20 14:23:04   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 478350  frei 500 KB
+14:32:20 14:23:43   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 515100  frei 500 KB
+14:32:20 14:24:22   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 551750  frei 500 KB
+14:32:20 14:25:02   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 588550  frei 500 KB
+14:32:20 14:25:41   8.8 min  Runde  12  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 625350  frei 500 KB
+14:32:20 14:26:20   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 662400  frei 500 KB
+14:32:20 14:26:59  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 699200  frei 500 KB
+14:32:20 14:27:45  10.9 min  Runde  15  smg_fastfire     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 742800  frei 500 KB
+14:32:20 14:28:25  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 779700  frei 500 KB
+14:32:20 14:29:04  12.2 min  Runde  17  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 816350  frei 500 KB
+14:32:20 14:29:43  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 853500  frei 500 KB
+14:32:20 14:30:22  13.5 min  Runde  19  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 890300  frei 500 KB
+14:32:20 14:31:01  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 927000  frei 500 KB
+14:32:20 14:31:40  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 963850  frei 500 KB
+14:32:20 14:32:20  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1000600  frei 500 KB
+14:32:20 14:32:20 ENDE nach 15.4 min, 23 Runden, Mittel Feuer+Laufen 60.0, Umsehen 59.9 FPS
+14:32:20 === Switching to 500/650 ===
+14:32:20 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py clock 500
+14:32:32 14:32:32 GPU 500, VRAM 650/650
+14:32:36 === SOAK PHASE 2: 15 min @ 500/650 ===
+14:32:36 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/soak.py 15 v24_500
+14:48:01 14:33:25   0.8 min  Runde   0  minigun          da   Feuer+Laufen 58.4 FPS, Umsehen 58.3 FPS  health 00640064  Levelzeit 1063900  frei 500 KB
+14:48:01 14:34:12   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 53.9 FPS, Umsehen 58.0 FPS  health 00640064  Levelzeit 1107750  frei 500 KB
+14:48:01 14:34:51   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 59.8 FPS, Umsehen 58.4 FPS  health 00640064  Levelzeit 1144750  frei 500 KB
+14:48:01 14:35:30   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 56.0 FPS, Umsehen 54.0 FPS  health 00640064  Levelzeit 1181350  frei 500 KB
+14:48:01 14:36:09   3.6 min  Runde   4  ray_gun          da   Feuer+Laufen 54.0 FPS, Umsehen 58.0 FPS  health 00640064  Levelzeit 1218600  frei 500 KB
+14:48:01 14:36:48   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 54.2 FPS, Umsehen 58.9 FPS  health 00640064  Levelzeit 1255350  frei 500 KB
+14:48:01 14:37:28   4.9 min  Runde   6  lmg_light        da   Feuer+Laufen 59.1 FPS, Umsehen 59.1 FPS  health 00640064  Levelzeit 1292100  frei 500 KB
+14:48:01 14:38:07   5.5 min  Runde   7  minigun          da   Feuer+Laufen 53.7 FPS, Umsehen 59.5 FPS  health 00640064  Levelzeit 1328750  frei 500 KB
+14:48:01 14:38:46   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 59.1 FPS, Umsehen 56.3 FPS  health 00640064  Levelzeit 1365750  frei 500 KB
+14:48:01 14:39:25   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 58.1 FPS, Umsehen 56.4 FPS  health 00640064  Levelzeit 1402500  frei 500 KB
+14:48:01 14:40:04   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 52.6 FPS, Umsehen 58.8 FPS  health 00640064  Levelzeit 1439500  frei 500 KB
+14:48:01 14:40:43   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.3 FPS  health 00640064  Levelzeit 1476100  frei 500 KB
+14:48:01 14:41:23   8.8 min  Runde  12  minigun          da   Feuer+Laufen 56.8 FPS, Umsehen 54.3 FPS  health 00640064  Levelzeit 1513150  frei 500 KB
+14:48:01 14:42:02   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 53.0 FPS, Umsehen 59.0 FPS  health 00640064  Levelzeit 1549850  frei 500 KB
+14:48:01 14:42:41  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 59.5 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 1586600  frei 500 KB
+14:48:01 14:43:27  10.8 min  Runde  15  smg_fastfire     da   Feuer+Laufen 58.1 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 1630100  frei 500 KB
+14:48:01 14:44:06  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 52.7 FPS, Umsehen 58.1 FPS  health 00640064  Levelzeit 1667050  frei 500 KB
+14:48:01 14:44:45  12.2 min  Runde  17  shotgun_pump     da   Feuer+Laufen 58.4 FPS, Umsehen 56.2 FPS  health 00640064  Levelzeit 1703750  frei 500 KB
+14:48:01 14:45:25  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 59.7 FPS, Umsehen 54.3 FPS  health 00640064  Levelzeit 1740750  frei 500 KB
+14:48:01 14:46:04  13.5 min  Runde  19  minigun          da   Feuer+Laufen 54.5 FPS, Umsehen 58.9 FPS  health 00640064  Levelzeit 1777550  frei 500 KB
+14:48:01 14:46:43  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 59.8 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 1814200  frei 500 KB
+14:48:01 14:47:22  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 56.7 FPS, Umsehen 51.4 FPS  health 00640064  Levelzeit 1850950  frei 500 KB
+14:48:01 14:48:01  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 53.3 FPS, Umsehen 58.2 FPS  health 00640064  Levelzeit 1887900  frei 500 KB
+14:48:01 14:48:01 ENDE nach 15.4 min, 23 Runden, Mittel Feuer+Laufen 56.6, Umsehen 57.5 FPS
+14:48:01 === POST-SOAK v20check + v24check ===
+14:48:01 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/patch/zm_t45.parts.json
+14:48:05 Grenze Speicher    1b7e508: 36fb00
+14:48:05   Kopie            2552460: 36fb00
+14:48:05 Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+14:48:05 Listenauftrag      1cc57fc: b81e80
+14:48:05   Listenprogramm   1cc589c: bde180
+14:48:05 vpregen_vpregen    2c9ef00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+14:48:05 nach_cube          2c9ef80: a 0 1ae91 1d37 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+14:48:05 nach_fixp          2c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+14:48:05 fxp_ndz            2c9f300: 0 4 3 8 9d a5 106 ee378 102 49 2c96100 1
+14:48:05 mask_mask          2c9f980: 0 0 50a6b 37c24 6e7c6 0 0 0 0 0 0 0
+14:48:05 mask_far           2c9fa00: 0 0 0 0 0 0 0 0 0 0 0 0
+14:48:05 hud3d_clear3d      2c9fa80: 0 0 18d0054 0 8fb26a8b 1b15a ef 0 0 0 0 0
+14:48:05 trim_trimtab       2c9fb00: 0 8 b61 0 3a 261fb d73137 0 0 0 0 0
+14:48:05 Eckpunktprogramme [127, 153, 42, 4] richtig
+14:48:05 unbekannte Figurenprogramme 0 | Grenze richtig
+14:48:05 000000
+14:48:05 client 018c42e8 pos 866 -5456 128 ang 0 -114 0 health 00640064 leveltime 1893350 t=2081920ms
+14:48:05 done 110 t=2081920ms
+14:48:05 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+14:48:08 anw_anw         02c9da80: 0 0 10007060 1d3 1d3 36983b80 1bd009 11 8010 0
+14:48:08 glow1_glow      02c9f200: 0 0 1cb04 19d 1 0 30642490 c31dc600 0 13
+14:48:08 down_down       02c9f280: 0 1cca1 0 0 1 0 306411c0 0 c31dbc40 0
+14:48:08 schatten_cut    02c9fb80: 1 0 3 1be96 f155f 384d6500 380d4500 43a0e9 7a9c4 34f5169
+14:48:08 ilists_ilists   02c9ee80: 39d00000 3191 430b 8 117a 0 1 d 34e dd44f540
+14:48:08 nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+14:48:08 nach_cube       02c9ef80: 1 0 1af5d 1d44 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+14:48:08   anw:   frames=20709 early_srv=9201535 early_own=232454 deferred_notes=341458
+14:48:08   glow1: off=0 split=0 drawn=117508 left=413 installed=1 unknown=0
+14:48:08   down:  mode=0 done=117921 left=0 why=0 installed=1 unknown=0
+14:48:08   schatten+0x60 (w24..w31): 311 1d82c 1d270 1fe 370000 0 0 0 (state=785, peak=370000)
+14:48:08 000000
+14:48:08 client 018c42e8 pos 866 -5456 128 ang 0 -114 0 health 00640064 leveltime 1896950 t=2085536ms
+14:48:08 done 111 t=2085536ms
+14:48:08 === TEST 1: Death -> Game Over -> Lobby -> New Match ===
+14:48:26 After god 0 (15s): run 112 t=2088844ms
+god ok
+client 018c42e8 pos 2249 -9034 -265 ang 0 233 0 health 00640064 leveltime 1915250 t=2103844ms
+done 112 t=2103844ms
+14:49:54 New match load: run 113 t=2106084ms
+client 018c42e8 pos 870 -5266 128 ang 0 0 0 health 00640064 leveltime 30200 t=2189684ms
+done 113 t=2189684ms
+14:50:04 New match live: run 113 t=2106084ms
+client 018c42e8 pos 870 -5266 128 ang 0 0 0 health 00640064 leveltime 30200 t=2189684ms
+done 113 t=2189684ms
+2295ms
+14:50:04 DEATH -> NEW MATCH OK!
+14:50:04 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+14:50:07 anw_anw         02c9da80: 0 0 10007060 1b7 1b7 369cb100 1d563b 18 8010 0
+14:50:07 glow1_glow      02c9f200: 0 0 1d7b8 1a3 1 0 30642490 c31dc600 0 13
+14:50:07 down_down       02c9f280: 0 1d95b 0 0 1 0 306411c0 0 c31dbc40 0
+14:50:07 schatten_cut    02c9fb80: 1 c0000 3 1d8a3 130b2 384d6500 380d4500 45d51d 7ad37 350d6d3
+14:50:07 ilists_ilists   02c9ee80: 39d00000 15d 3da5 8 3fbe 0 3 6 35d a29be60
+14:50:07 nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+14:50:07 nach_cube       02c9ef80: c 0 1bb0f 1e4c 1398368 1405298 2e50000 0 35301f64 d06c800
+14:50:07   anw:   frames=21543 early_srv=9571784 early_own=239008 deferred_notes=360074
+14:50:07   glow1: off=0 split=0 drawn=120760 left=419 installed=1 unknown=0
+14:50:07   down:  mode=0 done=121179 left=0 why=0 installed=1 unknown=0
+14:50:07   schatten+0x60 (w24..w31): 0 1f33f 1de31 2 370000 0 0 0 (state=0, peak=370000)
+14:50:07 00 00000000
+14:50:07 client 018c42e8 pos 857 -5331 128 ang 0 0 0 health 00640064 leveltime 44650 t=2204148ms
+14:50:07 done 115 t=2204148ms
+14:50:07 === TEST 2: Cold Restart #1 ===
+14:50:07 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py quit
+14:50:32 14:50:29 Ende: MEM: 2,328 KB (XMB) HD
+14:50:32 14:50:32 Takt im XMB (500, 650, 650)
+14:50:40 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py start 0
+14:53:00 14:50:59 Disc-Symbol passt zu 1.00
+14:53:00 14:51:55 Titel 080 t=43624ms
+14:53:00 done 1 t=44019ms
+14:53:00 14:51:57 Menue "Lokal" passt zu 0.82
+14:53:00 14:52:48 Runde 0 health 00640064 leveltime 17900 t=94778ms
+14:53:00 done 2 t=94778ms
+14:53:00 14:53:00 s 00800100 old 0 new 1 t=106432ms
+14:53:00 dvar 019083c4 flags 01800100 old 0 new 1 t=106432ms
+14:53:00 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30550 t=107432ms
+14:53:00 done 3 t=107432ms
+14:53:00 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/patch/zm_t45.parts.json
+14:53:04 Grenze Speicher    1b7e508: 36fb00
+14:53:04   Kopie            2552460: 36fb00
+14:53:04 Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+14:53:04 Listenauftrag      1cc57fc: b81e80
+14:53:04   Listenprogramm   1cc589c: bde180
+14:53:04 vpregen_vpregen    2c9ef00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+14:53:04 nach_cube          2c9ef80: 1 0 940 120 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+14:53:04 nach_fixp          2c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+14:53:04 fxp_ndz            2c9f300: 0 4 3 8 9d a5 106 e3494 102 49 2c96100 1
+14:53:04 mask_mask          2c9f980: 0 0 133c 12a4 2eb3 0 0 0 0 0 0 0
+14:53:04 mask_far           2c9fa00: 0 0 0 0 0 0 0 0 0 0 0 0
+14:53:04 hud3d_clear3d      2c9fa80: 0 0 18d0054 0 1dfdeee6 8a8 2 0 0 0 0 0
+14:53:04 trim_trimtab       2c9fb00: 0 8 b61 0 3a 261fb d037b3 0 0 0 0 0
+14:53:04 Eckpunktprogramme [127, 153, 42, 4] richtig
+14:53:04 unbekannte Figurenprogramme 0 | Grenze richtig
+14:53:04 000000 00000000
+14:53:04 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 34750 t=111640ms
+14:53:04 done 4 t=111640ms
+14:53:04 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+14:53:07 anw_anw         02c9da80: 0 0 10007060 0 0 0 0 0 0 0
+14:53:07 glow1_glow      02c9f200: 0 0 b32 0 1 0 30642490 c31dc600 0 13
+14:53:07 down_down       02c9f280: 0 b32 0 0 1 0 306411c0 0 c31dbc40 0
+14:53:07 schatten_cut    02c9fb80: 1 c0000 3 134a 3695f 384d6500 380d4500 492ea8 1d6d c8e2d
+14:53:07 ilists_ilists   02c9ee80: 39d00000 33e8 418f 0 da7 0 2 b 394 76b55f20
+14:53:07 nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+14:53:07 nach_cube       02c9ef80: f 0 a04 12e 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+14:53:07   anw:   frames=0 early_srv=0 early_own=0 deferred_notes=0
+14:53:07   glow1: off=0 split=0 drawn=2866 left=0 installed=1 unknown=0
+14:53:07   down:  mode=0 done=2866 left=0 why=0 installed=1 unknown=0
+14:53:07   schatten+0x60 (w24..w31): 0 168e 168d 2 2c4000 0 0 0 (state=0, peak=2c4000)
+14:53:07 000000 00000000
+14:53:07 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 38250 t=115138ms
+14:53:07 done 5 t=115138ms
+14:53:07 === TEST 3: Cold Restart #2 ===
+14:53:07 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py quit
+14:53:31 14:53:29 Ende: MEM: 2,328 KB (XMB) HD
+14:53:31 14:53:31 Takt im XMB (500, 650, 650)
+14:53:39 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py start 0
+14:56:02 14:53:59 Disc-Symbol passt zu 1.00
+14:56:02 14:54:57 Titel 080 t=43355ms
+14:56:02 done 1 t=43696ms
+14:56:02 14:54:59 Menue "Lokal" passt zu 0.80
+14:56:02 14:55:50 Runde 0 health 00640064 leveltime 17650 t=97213ms
+14:56:02 done 2 t=97213ms
+14:56:02 14:56:02 s 00800100 old 0 new 1 t=108853ms
+14:56:02 dvar 019083c4 flags 01800100 old 0 new 1 t=108853ms
+14:56:02 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30300 t=109853ms
+14:56:02 done 3 t=109853ms
+14:56:02 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/patch/zm_t45.parts.json
+14:56:06 Grenze Speicher    1b7e508: 36fb00
+14:56:06   Kopie            2552460: 36fb00
+14:56:06 Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+14:56:06 Listenauftrag      1cc57fc: b81e80
+14:56:06   Listenprogramm   1cc589c: bde180
+14:56:06 vpregen_vpregen    2c9ef00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+14:56:06 nach_cube          2c9ef80: e 0 9a4 128 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+14:56:06 nach_fixp          2c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+14:56:06 fxp_ndz            2c9f300: 0 4 3 8 9d a5 106 f7d32 102 49 2c96100 1
+14:56:06 mask_mask          2c9f980: 0 0 1431 1383 3039 0 0 0 0 0 0 0
+14:56:06 mask_far           2c9fa00: 0 0 0 0 0 0 0 0 0 0 0 0
+14:56:06 hud3d_clear3d      2c9fa80: 0 0 18d0054 0 80647827 900 2 0 0 0 0 0
+14:56:06 trim_trimtab       2c9fb00: 0 8 b61 0 3a 261fb d793a0 0 0 0 0 0
+14:56:06 Eckpunktprogramme [127, 153, 42, 4] richtig
+14:56:06 unbekannte Figurenprogramme 0 | Grenze richtig
+14:56:06 000000 00000000
+14:56:06 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 34400 t=113952ms
+14:56:06 done 4 t=113952ms
+14:56:06 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py @BO3@/build/patch/zm_t45.parts.json
+14:56:10 anw_anw         02c9da80: 0 0 10007060 0 0 0 0 0 0 0
+14:56:10 glow1_glow      02c9f200: 0 0 bb4 0 1 0 30642490 c31dc600 0 13
+14:56:10 down_down       02c9f280: 0 bb4 0 0 1 0 306411c0 0 c31dbc40 0
+14:56:10 schatten_cut    02c9fb80: 1 c0000 3 13b5 34ad4 384d6500 380d4500 4c92cc 1a9e b9b3b
+14:56:10 ilists_ilists   02c9ee80: 39d00000 33b9 415c 0 da3 0 0 e 3be f67ff260
+14:56:10 nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+14:56:10 nach_cube       02c9ef80: 6 0 a7e 136 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+14:56:10   anw:   frames=0 early_srv=0 early_own=0 deferred_notes=0
+14:56:10   glow1: off=0 split=0 drawn=2996 left=0 installed=1 unknown=0
+14:56:10   down:  mode=0 done=2996 left=0 why=0 installed=1 unknown=0
+14:56:10   schatten+0x60 (w24..w31): 0 1722 1720 16 2c0000 0 0 0 (state=0, peak=2c0000)
+14:56:10 000000 00000000
+14:56:10 client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 38250 t=117817ms
+14:56:10 done 5 t=117817ms
+14:56:10 === Clean exit to XMB (500/650) ===
+14:56:10 == @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py quit
+14:56:34 14:56:31 Ende: MEM: 2,328 KB (XMB) HD
+14:56:34 14:56:34 Takt im XMB (500, 650, 650)
+14:56:34 ALL_V24_STABILITY_OK
