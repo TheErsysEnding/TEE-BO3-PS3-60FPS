@@ -2,7 +2,7 @@
 
 Diese Datei ist der Einstieg für jeden, der hier weiterarbeitet, auch für KI-Assistenten. Antworten an TEE auf Deutsch, Code und Commits auf Englisch.
 
-> **Hinweis (Urlaubspause):** Bis Ende Januar (ca. 2–4 Wochen) kommen voraussichtlich keine neuen Updates und noch kein HEN-Support (obwohl HEN technisch schnell machbar wäre).
+> **Hinweis (Urlaubspause):** Bis Ende Januar (ca. 2–4 Wochen) kommen voraussichtlich keine neuen Updates. **PS3HEN (4.90 CEX PS3HEN 3.2.2) und CFW (CEX/DEX/PEX) werden ab Version 24 beide mit derselben NPDRM-EBOOT/PKG unterstützt und sind live verifiziert!**
 
 ## Ziel
 *Call of Duty: Black Ops III* auf der PS3 (BLES02166, 1.07) soll mit 60 FPS laufen, durch einen Patcher für das eigene Spiel. Zuerst Zombies (Shadows of Evil, allein, offline), später Mehrspieler und HEN. **Das Bild bleibt gleich:** Es wird nichts Sichtbares entfernt.
@@ -15,7 +15,9 @@ Diese Datei ist der Einstieg für jeden, der hier weiterarbeitet, auch für KI-A
 | 500/650 | ruhig | 32,4 | 43,2 | 58,2 | 59,9 | **59,9–60,0** *(60-FPS-Lock im Stock-Takt!)* |
 | 500/650 | Dauerfeuer | 27,1 | 36,1 | 53,1–54,5 | 54,5 | **54,6** *(Spitze **56,5**; Unsterbliche Horde **53,9**)* |
 
-**Version 24 ist fertig, vollständig stabilitätsgeprüft** (43,7-Minuten-Testsuite: 31-Minuten-Dauerlauf über 46 Runden & 12 Waffen mit **60,0 / 59,9 FPS @ 700/850** und **56,6 / 57,5 FPS @ 500/650**, freier Speicher durchgehend konstant **500 KB**, Tod → neues Match, 2× Kaltneustart, `v20check` + `v24check` 0 Fehler) und als saubere NPDRM-Spiel-EBOOT ohne Messwerkzeug gebaut (119 Teile, 8.653 Worte).
+| 500/650 (HEN 3.2.2) | ruhig / Unsterbl. Horde | 32,4 / — | — | — | — | **59,8 / 53,6** *(identisch zu DEX/CFW `53,9`!)* |
+
+**Version 24 ist fertig, vollständig stabilitätsgeprüft** (43,7-Minuten-Testsuite: 31-Minuten-Dauerlauf über 46 Runden & 12 Waffen mit **60,0 / 59,9 FPS @ 700/850** und **56,6 / 57,5 FPS @ 500/650**, freier Speicher durchgehend konstant **500 KB**, Tod → neues Match, 2× Kaltneustart, `v20check` + `v24check` 0 Fehler) und als saubere **NPDRM-Spiel-EBOOT + GameData-PKG** (119 Teile, 8.653 Worte) gebaut, die live auf **CFW (CEX/DEX/PEX) und PS3HEN 4.90 CEX 3.2.2** (inkl. Online-Zombies) verifiziert ist.
 
 ## Lesen, in dieser Reihenfolge
 1. `dev/WEITER.md`: was fertig ist, was neu in Version 24 kam, was als Nächstes ansteht
@@ -25,14 +27,14 @@ Diese Datei ist der Einstieg für jeden, der hier weiterarbeitet, auch für KI-A
 
 ## Was hier liegt und was fehlt
 - `dev/src`: Werkzeuge (Bauen, Messen, `crowdbase_hard.py`, Map-Tour `maptour.py`, Mess-Plugin `auto.c`). `dev/build/live/t45.json` & `dev/build/live/v24/build_t45.sh`: finales Rezept von Version 24 (`t44.json` für v23, `t43.json` für v22, `t42.json` für v21, `t38.json` für v20). `dev/build/wf1` und `wf2`: Quellen der einzelnen Teile.
-- `dev/logs/v24_probe.log`, `dev/logs/v24_pm_kernel_ab.log`, `dev/logs/v24_t45_bench.log`, `dev/logs/soak_v24_700.log`, `dev/logs/soak_v24_500.log`, `dev/logs/stab_restarts_t45.log`: Abschlussmessungen, Hard-Fire-Analysen, Dauerlauf und Kaltneustarts von Version 24.
+- `dev/logs/v24_probe.log`, `dev/logs/v24_pm_kernel_ab.log`, `dev/logs/v24_t45_bench.log`, `dev/logs/v24_hen_soe_bench.log`, `dev/logs/soak_v24_700.log`, `dev/logs/soak_v24_500.log`, `dev/logs/stab_restarts_t45.log`: Abschlussmessungen, Hard-Fire-Analysen, PS3HEN-1:1-Benchmark, Dauerlauf und Kaltneustarts von Version 24.
 - **Es fehlen alle Spieldaten:** EBOOT, PKG, SPE-Programme (`.bin`), Speicherabbilder, aufgenommene Bilder, daraus übersetzte Programme und einige Listen mit längeren Spielstücken. Deshalb lässt sich die Fassung **aus diesem Repo allein nicht bauen**. Vollständig ist nur der Projektordner auf TEEs PC. Am besten direkt dort arbeiten.
 - PC-Pfade und Adressen sind durch Namen wie `@BO3@` ersetzt. In einer frischen Kopie einmal `python dev/setup_dev.py` ausführen, die Hilfe steht im Skript.
 
 ## Nächste Schritte (nach der Urlaubspause ab Ende Januar)
-1. HEN-Unterstützung & eigenständiger Patcher für Nutzer.
-2. Schrittweise Bildschärfe- und Farbdynamik-Verbesserungen (Color-Cube LUT / `CCU`-Shader).
-3. RSX-Depth-Bounds-Test / Sprite-Meshes für 500/650 Stock-Dauerfeuer & Co-op-Host-PPU/SMT-Entlastung.
+1. Eigenständiger Delta-Patcher für Nutzer (sicherer öffentlicher GitHub-Release).
+2. RSX-Optimierung für 500/650 Stock & HEN (u. a. The Giant Hof `LIT 6,06 ms` / `TRANS 2,54 ms`, Depth-Bounds-Test, Sprite-Meshes).
+3. Schrittweise Bildschärfe- und Farbdynamik-Verbesserungen (Color-Cube LUT / `CCU`-Shader) & Co-op-Host-Entlastung.
 4. Multiplayer.
 
 ## Feste Regeln

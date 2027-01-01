@@ -1,0 +1,100 @@
+17:27:15 === V24 APPLES-TO-APPLES BENCHMARK ON PS3HEN (.111, 500/650 STOCK, SHADOWS OF EVIL) ===
+17:27:15 Initial state: MEM: 1,432 KB (XMB) HDD: 58.8 GB frei GESCHWINDIGKEIT: 30% (0x4F) 00:27:51 114d 08:12:36 â¢ 2,647 ON â¢ 2,443 OFF (204) /dev_bdvd -> /dev_hdd0 / GAMES / BLES0
+17:27:18 Uploaded HEN Mess-EBOOT + retail SPRX (MATCH=True)
+17:27:22 Pressed Cross to launch BO3, waiting 48s...
+17:28:11 Entering Title -> LOKAL SPIELEN -> Shadows of Evil (offline)...
+17:28:34 Title: 8 pos 0 0 0 ang 0 0 0 health 00000000 leveltime 16950 t=59657ms
+done 1 t=59657ms
+17:29:37 To Lokal: nt 018c42e8 pos 762 -5329 128 ang 0 0 0 health 00640064 leveltime 19500 t=122833ms
+done 2 t=122833ms
+17:29:48 In Shadows of Evil R1 (zombies paused): ags 01800100 old 0 new 1 t=132597ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30800 t=134097ms
+done 3 t=134097ms
+17:29:53 GSC var table: 0x37ce2900
+17:30:01 round_number=0x37db90c0, zombie_total=0x37db9360 -> jumping to Round 20...
+17:30:19 Round 20 set: run 6 t=151413ms
+w32 ok
+w32 ok
+37db90c0: 00000014
+37db9360: 0000003c
+dvar 019083c4 flags 01800100 old 1 new 0 t=165413ms
+god ok
+done 6 t=166413ms
+17:30:19 Waiting 46s for full Round 20 horde to spawn...
+17:31:07 Horde ready: n 7 t=169005ms
+client 018c42e8 pos 920 -5236 128 ang 0 0 0 health 00640064 leveltime 111700 t=215005ms
+done 7 t=215005ms
+17:31:07 === CROWDBASE 4 ON HEN (.111, 500/650 STOCK, SHADOWS OF EVIL) ===
+17:31:11 Minigun loader @ 0xdcf800
+17:31:33   1 ohne       16.7 ms =  59.9 FPS
+17:31:51   1 mit Feuer  17.7 ms =  56.6 FPS
+17:32:15   2 ohne       16.9 ms =  59.3 FPS
+17:32:23   2 mit Feuer  18.8 ms =  53.2 FPS
+17:32:45   3 ohne       16.6 ms =  60.1 FPS
+17:32:53   3 mit Feuer  20.3 ms =  49.3 FPS
+17:33:14   4 ohne       16.7 ms =  60.0 FPS
+17:33:22   4 mit Feuer  19.6 ms =  51.1 FPS
+17:33:22   ohne       Mittel  16.7 ms =  59.8 FPS
+17:33:22   mit Feuer  Mittel  19.1 ms =  52.4 FPS
+17:33:22 === CROWDBASE_HARD 4 ON HEN (.111, 500/650 STOCK, SHADOWS OF EVIL) ===
+17:33:54   1 ohne (20z)        16.90 ms =  59.2 FPS
+17:34:23   1 HART (22->20z)    18.96 ms =  52.8 FPS
+17:34:55   2 ohne (20z)        16.78 ms =  59.6 FPS
+17:35:24   2 HART (22->20z)    18.36 ms =  54.5 FPS
+17:35:56   3 ohne (20z)        16.72 ms =  59.8 FPS
+17:36:25   3 HART (21->16z)    18.53 ms =  54.0 FPS
+17:36:57   4 ohne (20z)        16.73 ms =  59.8 FPS
+17:37:27   4 HART (20->20z)    18.74 ms =  53.4 FPS
+17:37:27   ohne           Mittel 16.78 ms =  59.6 FPS
+17:37:27   HART Feuer     Mittel 18.65 ms =  53.6 FPS
+17:37:59 --- hf_hen_500 ---
+17:37:59   === t=619s  FPS 52.09  Bild ms: Mittel 19.24 min 15.13 max 33.27  PHASE hf_hen_500
+17:37:59   SPE belegt 3.98 von 6 = 66.33%  Verteilung 0:9% 1:12% 2:10% 3:7% 4:6% 5:7% 6:46% 7+:0% 
+17:37:59   SPE frei, obwohl SPE-Arbeit wartet  17.62%  PPE-Jobs im Mittel 0.47  beide 0.50  Jobs wartend 10.72
+17:37:59   RSX-Befehlspuffer leer   0.57%  PPE-Leerlauf in diesem Abschnitt nicht gemessen
+17:37:59   J    9.73     0.80 S+P entity_offload_spu
+17:37:59   J    8.98     0.02 SPE r_draw_depth
+17:37:59   J    6.22     0.81 SPE fx_update_portalled
+17:37:59   J    5.30     0.05 SPE r_draw_lit_bsp
+17:37:59   J    5.27     0.67 SPE r_draw_lit
+17:37:59   J    4.41     0.26 SPE r_dpvs_static
+17:37:59   J    3.94     0.45 SPE dobj_skin
+17:37:59   J    3.86     0.59 SPE model_skel
+17:37:59   J    3.56     0.13 SPE r_draw_lit_static_model
+17:37:59   J    3.50     0.33 SPE r_shaderpatch_ps3
+17:37:59   J    2.91     0.49 SPE r_model_skin
+17:37:59   J    2.49     0.01 SPE sd_mix_radverb
+17:37:59   J    2.36     0.12 SPE fx_update_remaining
+17:37:59   J    2.20     0.00 SPE snapshot
+17:37:59   J    2.01     0.01 SPE sd_mix_voice
+17:37:59   J    1.99     0.22 SPE nuge_physics_collision
+17:37:59   J    1.87     0.12 SPE r_stream_alloc
+17:37:59   J    1.77     0.63 SPE dobj_skel
+17:37:59   J    1.68     0.11 SPE nuge_physics
+17:37:59   J    1.62     0.33 SPE r_sceneents_model
+17:37:59   J    1.34     0.01 SPE sd_decode_ps3_mp3_spu
+17:37:59   J    1.14     0.00 SPE fx_draw
+17:37:59   J    1.07     0.00 SPE fx_elemsetup
+17:37:59   J    0.95     0.00 SPE fx_draw_sprite_geo
+17:37:59   J    0.85     0.06 SPE r_add_staticmodel_sun
+17:37:59   J    0.72     0.23 SPE r_add_bsp
+17:37:59   J    0.59     0.01 SPE fx_update
+17:37:59   J    0.58     0.06 SPE r_add_staticmodel
+17:37:59   J    0.52     0.01 SPE sd_mix_master
+17:37:59   J    0.52     0.02 SPE snd_occlusion
+17:37:59   J    0.36     0.00 SPE r_stream_combine
+17:37:59   J    0.28     0.00 SPE r_stream_update_dynamicmodels
+17:37:59   J    0.19     0.09 SPE r_stream_update_staticsurfaces
+17:37:59   J    0.19     0.01 SPE fx_spawn
+17:37:59   J    0.19     0.05 SPE r_dpvs_dynmodel
+17:37:59   P   19.31     1.00    33.22 Main   005b5dec 005b5160 Com_Frame
+17:37:59   P   18.63     1.00    32.19 Main   005b598c 001e4de4 SCR_UpdateScreen
+17:37:59   P   17.48     1.00    24.62 Main   001e3d98 0016dee0 Szene
+17:37:59   P   13.29     1.00    33.26 Render 003c7730 003c7378 RB_ExecuteFrame
+17:37:59   P    6.35     0.38    25.62 Server 005e8168 00328340 G_RunFrame
+17:37:59   P    2.67     0.38    10.30 Server 005e81c0 005ed9bc SV_SendClientMessages
+17:37:59   P    0.70     1.00    14.98 Main   001e4d48 0041055c Bildende
+17:37:59   P    0.02     1.00     0.21 Render 003c73b0 003c6024 RB_SwapBuffers
+17:37:59 HEN_SOE_BENCH_ALL_DONE
+17:37:59 === RESTORING CLEAN RELEASE v24 EBOOT ON HEN .111 ===
+17:38:11 RESTORED CLEAN v24 EBOOT: 7232208 MATCH=True STATE=MEM: 1,464 KB (XMB) HDD: 58.8 GB frei GESCHWINDIGKEIT: 30% (

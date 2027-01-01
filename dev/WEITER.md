@@ -1,7 +1,7 @@
 # Hier geht es weiter (Stand 2027-01-01, 15:00 — Version 24 FINAL abgeschlossen!)
 Alle Messreihen und Stabilitätstests für **Version 24** sind abgeschlossen. Einzelheiten jedes Teils: `build/wf2/READY.md` (Grafik), `build/wf1/READY2.md` (Prozessor), `TECHNIK.md`.
 
-> **Hinweis (Urlaubspause):** Bis Ende Januar (ca. 2–4 Wochen) kommen voraussichtlich keine neuen Updates und noch kein HEN-Support (obwohl HEN technisch schnell machbar wäre). Nach der Pause geht es mit HEN, Patcher, Optik und Multiplayer weiter.
+> **Hinweis (Urlaubspause):** Bis Ende Januar (ca. 2–4 Wochen) kommen voraussichtlich keine neuen Updates. **PS3HEN-Support ist in Version 24 bereits fertig und live auf einer echten HEN-Konsole (4.90 CEX PS3HEN 3.2.2) verifiziert!** Nach der Pause geht es mit Delta-Patcher, Optik, The-Giant-/Stock-RSX-Optimierungen und Multiplayer weiter.
 
 ## Version 24 FINAL (fertig gebaut & vollständig verifiziert)
 - **Spiel-EBOOT (ohne Messwerkzeug, NPDRM `type=0x8`):** `PS3/Zombies 24 Zum Spielen/EBOOT.BIN` (`7.232.208` Bytes, SHA-256 `568cc4a4eff05d363febb6df1da1eb8ec7d6ba63828ef621e8dcdf8de1a37ceb`), gebaut mit `src/play.sh` aus `build/patch/zm_t45.elf` (`hi=d77300` kompaktes RAM-Layout, **500 KB freier Spielspeicher** im Betrieb, **119 Teile**, **8.653 geänderte Worte**, `0x7c80b0` übersprungen, `make_self_npdrm` mit `EP0002-BLES02166_00-BLACKOPS3TU50000`). `signcheck.py` (alle 8 Segmente `True`), 0 `tee_bo3`-Referenzen & RPCS3-Starttest bestanden.
@@ -26,13 +26,20 @@ Alle Messreihen und Stabilitätstests für **Version 24** sind abgeschlossen. Ei
     - 15,4 min @ 500/650 Stock (23 Runden): Feuer+Laufen **56,6 FPS**, Umsehen **57,5 FPS**, freier Speicher durchgehend **500 KB**!
     - Post-Soak `v20check` + `v24check`: `Eckpunktprogramme [127, 153, 42, 4] richtig`, `unbekannte Figurenprogramme 0 | Grenze richtig`, `anw: 9,57 Mio. Entitäten`, `glow1: 120.760 Frames (0 unbekannt)`, `down: 121.179/121.179 Frames (100 %, 0 Fallbacks)`. Screenshots (`v24_*`, `soak_v24_*`) alle sauber, 0 Grafikfehler.
   - **Tod → Game Over → Lobby → Neues Match + 2× Kaltneustart (`logs/stab_restarts_t45.log`):** alle bestanden, 0 Hänger, `v20check` + `v24check` nach jedem Kaltneustart 0 Fehler.
+- **PS3HEN-Verifikation (4.90 CEX PS3HEN 3.2.2, 500/650 Stock, `logs/v24_hen_soe_bench.log`):**
+  - **Dieselbe eine `TEE-BO3-PS3-60FPS-v24-BLES02166.pkg`** installiert sauber über Update 1.07 auf CFW **und** PS3HEN (löscht keine 1.07-Dateien), startet sofort, **Online-Zombies funktioniert** und **alle 119 Teile** sind zu 100 % aktiv!
+  - **1:1-Vergleich Shadows of Evil (Runde 20, volle Horde, 500/650 Stock):**
+    - `crowdbase 4`: ruhig **59,8 FPS** (`16,7 ms`, vs. DEX/CFW `59,9`), Minigun Dauerfeuer **52,4 FPS** (Spitze `56,6`, mit aktivem webMAN-FPS-Overlay).
+    - `crowdbase_hard 4` (Unsterbliche Horde, 20+ Zombies, 0 Kills): ruhig **59,6 FPS** (`16,78 ms`), HART Dauerfeuer **53,6 FPS** (`18,65 ms`, R2 `54,5`) — praktisch **100 % identisch** zu DEX/CFW (`53,9 FPS` / `18,55 ms`, nur `0,10 ms` Differenz)!
+  - **The Giant (`zm_factory`, 500/650 Stock auf HEN):** Richtung Teleporter **59,9 FPS** (`15,95 ms` 3D); offener Hof Richtung Uhrturm + Zombies **44,9 FPS** (`21,60 ms` 3D, `RSX_idle = 0,00 %` -> reines 500-MHz-RSX-Limit durch `LIT 6,06 ms` + `TRANS 2,54 ms` im offenen Hof; bei 700/850 OC rechnerisch ~15,4 ms = 60 FPS).
 
 ## Nächste Schritte (nach der Urlaubspause ab Ende Januar)
-1. **HEN-Unterstützung & eigenständiger Nutzer-Patcher** (Delta-Patcher statt Spieldateien).
-2. **Schrittweise Optik-Verbesserung (Schärfe & Farbdynamik):** 32×32×32 Color-Cube-LUT (`0x2e50000`) / eigener `CCU`-Shader (`0,00 ms` GPU-Aufpreis).
-3. **RSX-Hard-Fire-Ausbau für 500/650 Stock:** Dynamischer RSX-Depth-Bounds-Test (`wf2/fx/lit/pc/dbt`) / Sprite-Meshes (`wf2/mem/mesh`).
+1. **Eigenständiger Nutzer-Patcher** (Delta-Patcher statt Spieldateien für sicheren öffentlichen GitHub-Download).
+2. **RSX-Optimierung für 500/650 Stock & HEN (u. a. The Giant Hof `LIT 6,06 ms` / `TRANS 2,54 ms`):** Dynamischer RSX-Depth-Bounds-Test (`wf2/fx/lit/pc/dbt`) / Sprite-Meshes (`wf2/mem/mesh`) / `TRANS`-Shader.
+3. **Schrittweise Optik-Verbesserung (Schärfe & Farbdynamik):** 32×32×32 Color-Cube-LUT (`0x2e50000`) / eigener `CCU`-Shader (`0,00 ms` GPU-Aufpreis).
 4. **Co-op-Host-PPU/SMT-Optimierung & Multiplayer.**
 
-## Konsolenstand (Stand 2027-01-01, 15:00)
-- `.101` (Testkonsole): sauber im XMB, 500/650 MHz (`bo3zmt45s` installiert).
-- `.107` (TEEs Hauptkonsole): unberührt (wartet auf TEEs Freigabe für v24-Test).
+## Konsolenstand (Stand 2027-01-01, 17:40)
+- Testkonsole (DEX/CFW): sauber im XMB, 500/650 MHz (`bo3zmt45s`).
+- Hauptkonsole (CFW): v24-PKG erfolgreich installiert & getestet.
+- HEN-Konsole (4.90 CEX PS3HEN 3.2.2): sauber im XMB mit finaler `Zombies 24 Zum Spielen/EBOOT.BIN` (ohne Mess-SPRX).
