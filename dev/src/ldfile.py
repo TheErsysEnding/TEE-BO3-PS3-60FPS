@@ -3,7 +3,7 @@ import struct, sys; sys.path.insert(0, '@BO3@/src')
 # Places of the tools that may be active at the same time in the running game. They must lie behind everything the installed measuring version occupies itself:
 # checked against the finished file (BUILD), because on 2026-12-30 the game stood still twice when a tool lay in the data of another one or of the plugin.
 # The test build of pred.c needs 7db8 bytes of data and reaches into the place of the recorder, pred.install() therefore refuses it while the recorder runs.
-AREA = {'pred': (0x2c96400, 0x4700), 'tl': (0x2c9ab00, 0x4100), 'give': (0x2c9f900, 0x100)}
+AREA = {'pred': (0x2c96400, 0x4700), 'tl': (0x2c9ab00, 0x4100), 'give': (0x2c9fb00, 0x100)}
 CODE = {'pred': (0xdcc400, 0x1c00), 'give': (0xdcf800, 0x200), 'tl': (0xdcfa00, 0x200)}
 def check():
     import os

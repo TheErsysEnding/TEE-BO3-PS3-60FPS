@@ -8,9 +8,9 @@
         .balign 16
         .globl  late_set
 late_set:                           /* may be changed in the running game (microseconds; includes ~3.5 ms post+2D after 3cdf9c at 500/650) */
-        .long   4400                /* 4.40 ms slack -> lists off (ffffffff = always on) */
-        .long   3950                /* 3.95 ms slack -> lists back on */
-        .long   4                   /* consecutive pictures >= set[0] before turning off */
+        .long   4150                /* 4.15 ms slack -> lists off (ffffffff = always on) */
+        .long   3750                /* 3.75 ms slack -> lists back on */
+        .long   3                   /* consecutive pictures >= set[0] before turning off */
         .long   4                   /* consecutive pictures < set[1] before turning on (0/1 = immediate) */
 
         .globl  late_beg

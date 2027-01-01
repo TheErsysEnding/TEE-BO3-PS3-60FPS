@@ -822,3 +822,16 @@ Jeder Teil geht an einen zweiten Agenten, der ihn am PC zu widerlegen versucht (
   - 500/650 Stock: **59,9 FPS** (`16,7 ms`) ruhig / **53,3 FPS** (`18,8 ms`) Minigun-Dauerfeuer (vs. v20 `58,2 / 53,1`).
   - 700/850 OC: **59,9 FPS** (`16,7 ms`) ruhig / **56,4 FPS** (`17,7 ms`, Spitze **58,6 FPS**) Minigun-Dauerfeuer (vs. v20 `59,9 / 54,4`).
 - **Stabilität:** 42-Minuten-Dauerlauf (31 Runden @ 700/850: **59,9 / 59,9 FPS**; 31 Runden @ 500/650: **57,3 / 57,8 FPS**; freier Speicher konstant **180 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` 0 Fehler.
+
+## Version 22 FINAL (2027-01-01, `bo3zmt43s` / `Zombies 22 Zum Spielen`)
+- **Build:** 114 Teile, 8.615 geänderte Worte, 288 KB neuer Code (`d15580..d5d700`, 5 KB frei bis `d5ee80`), Arbeitsspeicher `2c96300..2c9f700`. Rezept `build/live/t43.json`, Skript `build/live/v22/build_t43.sh`. Spiel-EBOOT ohne Messwerkzeug: `PS3/Zombies 22 Zum Spielen/EBOOT.BIN` (`7.223.872` Bytes, SHA-256 `131e391f7de4b2cb7b13c7a83348eca3753f59809565f33210c5129a639d6b0d`).
+- **Neue Optimierungen in Version 22:**
+  - `jobadd4` (`order + store + overlap`, ersetzt `leaf_sys_jobadd`): live über 312.131 Jobs gemessen (`1,450 -> 1,346 µs`/Job, Stalls `>50 µs` `-40 %`, `-0,11 ms` Main).
+  - `pose2 + ik` (`attack_r2_server/part.json`, ersetzt `attack_fire_pose`) + `srvlink` (`5eec80`): entlastet Server- & PPU-SMT-Last während `G_RunFrame`.
+  - `collnew` (`nuge_physics_collision`, 176 Worte in place bei `c59f80`): Atomics `-68 %` (`2.708 -> 864`), SPE-Zeit `2,701 -> 2,189 ms` (`87/87` `canon.sh`).
+  - `fxspu` (`linecache.py` für `fx_add_mark` `1,216 -> 0,566 ms` / `-77 %` Gets, `fx_draw` `0,876 -> 0,804 ms`, `fx_elemsetup` `1,363 -> 1,296 ms`, `0` diff bytes in `fire`/`r20c` mit `keepls=1, junk=1`).
+  - Verworfen nach Live-A/B: `early` (`-0,01 ms` Feuer / `-0,02 ms` ruhig).
+- **Messwerte (`crowdbase.py 4`, Runde 20 volle Horde, Out-of-the-Box):**
+  - 700/850 OC: **60,0 FPS** (`16,7 ms`) ruhig / **57,6 FPS** (`17,3 ms`, Spitze **59,1 FPS**, alle 4 Runden `56,9–59,1 FPS`!) Minigun-Dauerfeuer (vs. v21 `56,4`, v20 `54,4`).
+  - 500/650 Stock: **59,3 FPS** (`16,9 ms`, R2–4 **59,9 FPS**) ruhig / **53,2 FPS** (`18,8 ms`, Spitze 54,8) Minigun-Dauerfeuer.
+- **Stabilität:** 31-Minuten-Dauerlauf (23 Runden @ 700/850: **59,9 / 59,9 FPS**; 23 Runden @ 500/650: **57,2 / 57,9 FPS**; freier Speicher konstant **180 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` 0 Fehler.

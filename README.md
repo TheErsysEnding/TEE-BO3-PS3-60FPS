@@ -24,25 +24,27 @@ Takt GPU/VRAM: „normal“ ist 500/650 MHz, „übertaktet“ ist 700/850 MHz.
 
 Mittelwerte aus je vier Durchgängen mit Version 19. „Schießen“ sind hier einzelne Schüsse, das Dauerfeuer steht in der nächsten Tabelle. Der Patch bringt bei normalem Takt rund 10 FPS und übertaktet rund 13 FPS. Übertakten allein bringt nur rund 1 FPS. Von Match zu Match schwankt der Durchschnitt um etwa 1 FPS: Version 18 kam übertaktet auf 49,7 FPS, im direkten Vergleich im selben Match sind Version 18 und 19 dort gleich schnell.
 
-### Härteste Szene: Minigun in die volle Horde (Version 21)
+### Härteste Szene: Minigun in die volle Horde (Version 22)
 
-| Situation | Original, normal | Version 19, normal | Version 20, normal | **Version 21, normal** | Original, übertaktet | Version 20, übertaktet | **Version 21, übertaktet** |
+| Situation | Original, normal | Version 19, normal | Version 21, normal | **Version 22, normal** | Original, übertaktet | Version 21, übertaktet | **Version 22, übertaktet** |
 |---|---|---|---|---|---|---|---|
-| Volle Horde im Bild, ohne Schuss | 32,4 FPS | 43,2 FPS | 58,2 FPS | **59,9 FPS (+85 %, 60-FPS-Cap!)** | 38,8 FPS | 60,0 FPS | **59,9 FPS (+54 %, 60-FPS-Cap)** |
-| Dauerfeuer mit der Minigun („Todbringer“) | 27,1 FPS | 36,1 FPS | 53,1–54,5 FPS | **53,3 FPS (+97 %)** *(Dauerlauf 57,3)* | 28,6 FPS | 54,4–55,2 FPS | **56,4 FPS (+97 %)** *(Spitze 58,6)* |
+| Volle Horde im Bild, ohne Schuss | 32,4 FPS | 43,2 FPS | 59,9 FPS | **59,3 FPS (+83 %)** *(R2–4: **59,9**)* | 38,8 FPS | 59,9 FPS | **60,0 FPS (+55 %, 60-FPS-Cap!)** |
+| Dauerfeuer mit der Minigun („Todbringer“) | 27,1 FPS | 36,1 FPS | 53,3 FPS | **53,2 FPS (+96 %)** *(Spitze 54,8; Soak **57,2**)* | 28,6 FPS | 56,4 FPS | **57,6 FPS (+101 %)** *(Spitze **59,1 FPS**!)* |
 
-Mittelwerte aus vier Durchgängen in Runde 20 mit Version 21 (`bo3zmt42s`, 110 Teile, 7.974 geänderte Worte). Version 21 erreicht bei **Standardtakt (500/650 MHz)** mit voller Horde erstmals gelockte **59,9 FPS** (dank eigener Dreieckslisten `ilists` mit automatischer RSX-Umschaltung) und steigert das Minigun-Dauerfeuer bei 700/850 MHz auf **56,4 FPS** (Spitze **58,6 FPS**).
+Mittelwerte aus vier Durchgängen in Runde 20 mit Version 22 (`bo3zmt43s`, **114 Teile**, **8.615 geänderte Worte**). Im Minigun-Dauerfeuer bei 700/850 MHz verdoppelt Version 22 die Bildrate gegenüber dem Original auf **57,6 FPS** (Spitze **59,1 FPS**, kein Durchgang unter 56,9 FPS; ohne RSX-Limit via `clip 1 8 8` läuft CPU+SPE bereits am **60-FPS-Cap**!).
 
-### Stabilität & Dauerlauf (Version 21)
+### Stabilität & Dauerlauf (Version 22)
 
-- **42-Minuten-Dauerlauf** (62 Runden mit 12 Waffen, Granaten, Nachladen, Pause & Bewegung):
-  - 20,8 min bei 700/850 MHz (31 Runden): **59,9 FPS** (Feuer+Laufen), **59,9 FPS** (Umsehen)
-  - 20,8 min bei 500/650 MHz Standardtakt (31 Runden): **57,3 FPS** (Feuer+Laufen), **57,8 FPS** (Umsehen) — **+1,8 / +1,4 FPS** über Version 20 im realen Spielbetrieb
+- **31-Minuten-Dauerlauf** (46 Runden mit 12 Waffen, Granaten, Nachladen, Pause & Bewegung):
+  - 15,4 min bei 700/850 MHz (23 Runden): **59,9 FPS** (Feuer+Laufen), **59,9 FPS** (Umsehen)
+  - 15,4 min bei 500/650 MHz Standardtakt (23 Runden): **57,2 FPS** (Feuer+Laufen), **57,9 FPS** (Umsehen)
   - Freier Spielspeicher durchgehend konstant bei **180 KB** (kein Speicherleck), 0 Hänger, 0 Grafikfehler.
-- **Weitere Prüfungen bestanden:** Tod → Game Over → Lobby → neues Match, 2× Kaltneustart, `v20check` nach 51 min Spielzeit fehlerfrei.
-- **Wichtige Neuerungen & Fixes in Version 21:**
-  - **Eigene Dreieckslisten (`ilists` / `models/v2`)** dauerhaft vom Kartenstart-Hänger befreit (33-Wort Flush-vor-Shaderpatch-Reihenfolge in `r_draw_lit_static_model`, `r_draw_lit_bsp` und `r_draw_lit`) und mit präziser RSX-Selbstumschaltung (`late_end` vor `0x3cdf9c` VSync-Wait + 4-Bilder-Entprellung) versehen.
-  - **Weitere geprüfte CPU-/SPE-/GPU-Optimierungen:** `rays` (`map + pbox`), `shcopy` (128-Byte-Kopierschleife in `r_shaderpatch_ps3`), `r_add_bsp` + `r_add_bsp_sun` (SPE-Bündelung), `near` (Nah-zu-Fern-Figurensortierung für ZCULL), `np2` & `pdat`.
+- **Weitere Prüfungen bestanden:** Tod → Game Over → Lobby → neues Match, 2× Kaltneustart, `v20check` fehlerfrei.
+- **Neu in Version 22:**
+  - **`jobadd4` (`order + store + overlap`)**: größte Einzelfunktion des Hauptthreads beschleunigt (`-40 %` lange Stalls `>50 µs`).
+  - **`pose2 + ik` + `srvlink`**: 16×4-Knochentabelle bis 128 Knochen + schneller Welt-Relink entlasten Server- & PPU-SMT-Last deutlich.
+  - **`collnew` (`nuge_physics_collision`)**: 176 SPU-Worte in place, **-68 %** Atomics (`2.708 -> 864`), `-0,51 ms` SPE-Zeit.
+  - **`fxspu`**: SPE-Zeilencaches für `fx_add_mark` (`1,22 -> 0,57 ms`, `-77 %` DMA-Gets), `fx_draw` & `fx_elemsetup` (bit-exakt bewiesen).
 
 ### Wenn Zombies getroffen werden
 
@@ -65,7 +67,7 @@ Standbilder mit und ohne Patch wurden Pixel für Pixel verglichen, auch mit eine
 
 ## Was wird verändert?
 
-- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. In Version 21 sind 110 geprüfte Optimierungsteile eingebaut (7.974 geänderte Stellen plus eigener PPU-/SPE-Code).
+- Nur eine Datei: die `EBOOT.BIN` des Zombies-Modus. In Version 22 sind 114 geprüfte Optimierungsteile eingebaut (8.615 geänderte Stellen plus eigener PPU-/SPE-Code).
 - Karten, Texturen, Modelle und Sounds bleiben unverändert.
 - Zum Spielen ist kein Plugin nötig. Ein eigenes SPRX gibt es nur als Messwerkzeug für die Entwicklung.
 - In diesem Repo liegen keine Spieldateien. Der fertige Patcher soll die EBOOT aus dem eigenen Spiel umbauen.
@@ -112,7 +114,7 @@ Bitte nur offline spielen. Der Patch ist nur offline getestet, und online kann e
 ## Technik
 
 - BO3 fordert von sich aus schon alle sechs SPEs an. Mehr SPEs freizuschalten bringt also nichts.
-- Der finale Stand von Version 21 (Quellcode, Messwerte, Rezepte, Plan) liegt in [dev](dev), der Einstieg ist [GEMINI.md](GEMINI.md). Ohne das eigene Spiel lässt er sich nicht bauen.
+- Der finale Stand von Version 22 (Quellcode, Messwerte, Rezepte, Plan) liegt in [dev](dev), der Einstieg ist [GEMINI.md](GEMINI.md). Ohne das eigene Spiel lässt er sich nicht bauen.
 - Die ursprüngliche Planung steht in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). Sie entstand vor den Messungen und ist an einigen Stellen überholt.
 
 ---
@@ -141,16 +143,16 @@ GPU/VRAM clocks: "stock" is 500/650 MHz, "overclocked" is 700/850 MHz.
 
 Averages of four runs each with version 19. "Shooting" means single shots here, constant fire is in the next table. The patch gains about 10 FPS at stock clocks and about 13 FPS overclocked. Overclocking alone gains only about 1 FPS. The average moves by about 1 FPS from match to match: version 18 reached 49.7 FPS overclocked, but switched directly within the same match, versions 18 and 19 are equally fast there.
 
-**Hardest scene: minigun into the full horde (Version 21)**
+**Hardest scene: minigun into the full horde (Version 22)**
 
-| Situation | Original, stock | Version 19, stock | Version 20, stock | **Version 21, stock** | Original, overclocked | Version 20, overclocked | **Version 21, overclocked** |
+| Situation | Original, stock | Version 19, stock | Version 21, stock | **Version 22, stock** | Original, overclocked | Version 21, overclocked | **Version 22, overclocked** |
 |---|---|---|---|---|---|---|---|
-| Full horde on screen, not shooting | 32.4 FPS | 43.2 FPS | 58.2 FPS | **59.9 FPS (+85%, 60 FPS cap!)** | 38.8 FPS | 60.0 FPS | **59.9 FPS (+54%, 60 FPS cap)** |
-| Continuous minigun fire ("Death Machine") | 27.1 FPS | 36.1 FPS | 53.1–54.5 FPS | **53.3 FPS (+97%)** *(soak 57.3)* | 28.6 FPS | 54.4–55.2 FPS | **56.4 FPS (+97%)** *(peak 58.6)* |
+| Full horde on screen, not shooting | 32.4 FPS | 43.2 FPS | 59.9 FPS | **59.3 FPS (+83%)** *(R2–4: **59.9**)* | 38.8 FPS | 59.9 FPS | **60.0 FPS (+55%, 60 FPS cap!)** |
+| Continuous minigun fire ("Death Machine") | 27.1 FPS | 36.1 FPS | 53.3 FPS | **53.2 FPS (+96%)** *(peak 54.8; soak **57.2**)* | 28.6 FPS | 56.4 FPS | **57.6 FPS (+101%)** *(peak **59.1 FPS**!)* |
 
-Averages of four runs each in round 20 with version 21 (`bo3zmt42s`, 110 parts, 7,974 patched words). At stock clocks (500/650 MHz), version 21 hits a locked **59.9 FPS** with the full horde on screen (via custom triangle index lists `ilists` with automatic RSX headroom switching) and raises overclocked continuous minigun fire to **56.4 FPS** (peak **58.6 FPS**).
+Averages of four runs each in round 20 with version 22 (`bo3zmt43s`, **114 parts**, **8,615 patched words**). Under continuous minigun fire at 700/850 MHz, version 22 doubles the original frame rate to **57.6 FPS** (peaking at **59.1 FPS**, zero runs below 56.9 FPS; with `clip 1 8 8`, CPU+SPE are already locked at **59.9 FPS**).
 
-**Stability & 42-minute soak test (Version 21):** 41.6 minutes continuous play across 62 rounds (12 weapons, grenades, reload, pause & movement): **59.9 / 59.9 FPS** at 700/850 MHz and **57.3 / 57.8 FPS** at 500/650 MHz stock (+1.8 / +1.4 FPS over version 20 in real gameplay), free memory rock-steady at **180 KB** (zero leaks), zero hangs, zero visual glitches. Death → lobby → new match and 2× cold restarts all passed (`v20check` 0 errors). Fixed the `ilists` map-start hang (33-word flush-before-shaderpatch ordering in SM/BSP/LIT) and `late_end` RSX self-switching (`0x3cdf9c` entry + 4-frame debounce), and integrated `rays` (`map + pbox`), `shcopy`, `r_add_bsp`/`r_add_bsp_sun`, `near` (ZCULL sorting), `np2`, and `pdat`.
+**Stability & 31-minute soak test (Version 22):** 30.8 minutes continuous play across 46 rounds (12 weapons, grenades, reload, pause & movement): **59.9 / 59.9 FPS** at 700/850 MHz and **57.2 / 57.9 FPS** at 500/650 MHz stock, free memory rock-steady at **180 KB** (zero leaks), zero hangs, zero visual glitches. Death → lobby → new match and 2× cold restarts all passed (`v20check` 0 errors). New in version 22: `jobadd4` (`order + store + overlap`, `-40%` stalls >50 µs), `pose2 + ik` + `srvlink` (reducing PPU SMT contention during server frames), `collnew` (`nuge_physics_collision`, `-68%` atomics, `-0.51 ms` SPE), and `fxspu` SPE line-caches (`fx_add_mark` `-0.65 ms`/`-77%` gets, `fx_draw`, `fx_elemsetup`, bit-exact verified).
 
 **When zombies are hit**
 
@@ -217,5 +219,5 @@ Please play offline only. The patch has only been tested offline, and going onli
 ### Technical notes
 
 - BO3 already requests all six SPEs by itself, so unlocking more SPEs gains nothing.
-- The final version 21 sources, measurements, recipes and plan (mostly German) are in [dev](dev), start with [GEMINI.md](GEMINI.md). It cannot be built without your own copy of the game.
+- The final version 22 sources, measurements, recipes and plan (mostly German) are in [dev](dev), start with [GEMINI.md](GEMINI.md). It cannot be built without your own copy of the game.
 - The original plan (German) is in [TEE_BO3_PS3_60FPS_PATCHER.md](TEE_BO3_PS3_60FPS_PATCHER.md). It was written before any measurements and is outdated in some places.

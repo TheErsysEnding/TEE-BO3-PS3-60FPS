@@ -1,0 +1,20 @@
+{
+ "program": "fx_elemsetup",
+ "out": "@BO3@/build/live/v22/spe_fx_cache/fx_elemsetup",
+ "ls": "18000",
+ "tags": "19000",
+ "data": "1a000",
+ "lines": 64,
+ "ext_ea": "d6a000",
+ "sites": "all",
+ "get64": true,
+ "blocks": [
+  "4a60",
+  "6f70",
+  "8ca8",
+  "9ea4",
+  "9eec",
+  "bb9c"
+ ],
+ "not": []
+}

@@ -1,0 +1,160 @@
+01:55:59 === SOAK PHASE 1: 15 min @ 700/850 ===
+01:55:59 == python @BO3@/src/soak.py 15 v22_700
+02:11:26 01:56:49   0.8 min  Runde   0  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 542150  frei 180 KB
+01:57:35   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 586300  frei 180 KB
+01:58:15   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 623050  frei 180 KB
+01:58:54   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 660450  frei 180 KB
+01:59:34   3.6 min  Runde   4  ray_gun          da   Feuer+Laufen 59.8 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 697400  frei 180 KB
+02:00:13   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 734150  frei 180 KB
+02:00:52   4.9 min  Runde   6  lmg_light        da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 770900  frei 180 KB
+02:01:31   5.5 min  Runde   7  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 807850  frei 180 KB
+02:02:10   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 844600  frei 180 KB
+02:02:49   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 881350  frei 180 KB
+02:03:29   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 59.6 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 918100  frei 180 KB
+02:04:08   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 955050  frei 180 KB
+02:04:47   8.8 min  Runde  12  minigun          da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 991800  frei 180 KB
+02:05:26   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 59.9 FPS, Umsehen 59.8 FPS  health 00640064  Levelzeit 1028500  frei 180 KB
+02:06:05  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1065500  frei 180 KB
+02:06:52  10.9 min  Runde  15  smg_fastfire     da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1109350  frei 180 KB
+02:07:31  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 60.0 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1146100  frei 180 KB
+02:08:10  12.2 min  Runde  17  shotgun_pump     da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1183050  frei 180 KB
+02:08:49  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 60.0 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1219700  frei 180 KB
+02:09:28  13.5 min  Runde  19  minigun          da   Feuer+Laufen 59.7 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1256500  frei 180 KB
+02:10:07  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 59.9 FPS, Umsehen 59.9 FPS  health 00640064  Levelzeit 1293500  frei 180 KB
+02:10:46  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1330350  frei 180 KB
+02:11:26  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 59.9 FPS, Umsehen 60.0 FPS  health 00640064  Levelzeit 1366850  frei 180 KB
+02:11:26 ENDE nach 15.4 min, 23 Runden, Mittel Feuer+Laufen 59.9, Umsehen 59.9 FPS
+02:11:26 === Switching to 500/650 ===
+02:11:38 === SOAK PHASE 2: 15 min @ 500/650 ===
+02:11:38 == python @BO3@/src/soak.py 15 v22_500
+02:27:02 02:12:27   0.8 min  Runde   0  minigun          da   Feuer+Laufen 56.8 FPS, Umsehen 56.0 FPS  health 00640064  Levelzeit 1426000  frei 180 KB
+02:13:13   1.6 min  Runde   1  ar_standard      da   Feuer+Laufen 53.8 FPS, Umsehen 58.3 FPS  health 00640064  Levelzeit 1469850  frei 180 KB
+02:13:52   2.2 min  Runde   2  pistol_standard  da   Feuer+Laufen 59.6 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 1506550  frei 180 KB
+02:14:31   2.9 min  Runde   3  smg_fastfire     da   Feuer+Laufen 58.0 FPS, Umsehen 57.1 FPS  health 00640064  Levelzeit 1543300  frei 180 KB
+02:15:10   3.5 min  Runde   4  ray_gun          da   Feuer+Laufen 53.6 FPS, Umsehen 58.0 FPS  health 00640064  Levelzeit 1580050  frei 180 KB
+02:15:50   4.2 min  Runde   5  shotgun_pump     da   Feuer+Laufen 59.5 FPS, Umsehen 59.4 FPS  health 00640064  Levelzeit 1616850  frei 180 KB
+02:16:29   4.8 min  Runde   6  lmg_light        da   Feuer+Laufen 59.6 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 1653650  frei 180 KB
+02:17:08   5.5 min  Runde   7  minigun          da   Feuer+Laufen 53.8 FPS, Umsehen 58.6 FPS  health 00640064  Levelzeit 1690350  frei 180 KB
+02:17:47   6.2 min  Runde   8  ar_marksman      da   Feuer+Laufen 60.0 FPS, Umsehen 58.8 FPS  health 00640064  Levelzeit 1727100  frei 180 KB
+02:18:26   6.8 min  Runde   9  sniper_fastbolt  da   Feuer+Laufen 59.8 FPS, Umsehen 53.8 FPS  health 00640064  Levelzeit 1764200  frei 180 KB
+02:19:05   7.5 min  Runde  10  smg_standard     da   Feuer+Laufen 53.1 FPS, Umsehen 59.0 FPS  health 00640064  Levelzeit 1800950  frei 180 KB
+02:19:45   8.1 min  Runde  11  ray_gun          da   Feuer+Laufen 59.6 FPS, Umsehen 58.0 FPS  health 00640064  Levelzeit 1837600  frei 180 KB
+02:20:24   8.8 min  Runde  12  minigun          da   Feuer+Laufen 58.0 FPS, Umsehen 55.6 FPS  health 00640064  Levelzeit 1874650  frei 180 KB
+02:21:03   9.4 min  Runde  13  ar_standard      da   Feuer+Laufen 54.1 FPS, Umsehen 58.9 FPS  health 00640064  Levelzeit 1911450  frei 180 KB
+02:21:42  10.1 min  Runde  14  pistol_standard  da   Feuer+Laufen 59.5 FPS, Umsehen 58.8 FPS  health 00640064  Levelzeit 1948150  frei 180 KB
+02:22:29  10.8 min  Runde  15  smg_fastfire     da   Feuer+Laufen 58.7 FPS, Umsehen 57.6 FPS  health 00640064  Levelzeit 1992150  frei 180 KB
+02:23:08  11.5 min  Runde  16  ray_gun          da   Feuer+Laufen 52.7 FPS, Umsehen 57.8 FPS  health 00640064  Levelzeit 2029000  frei 180 KB
+02:23:47  12.1 min  Runde  17  shotgun_pump     da   Feuer+Laufen 59.7 FPS, Umsehen 59.3 FPS  health 00640064  Levelzeit 2065700  frei 180 KB
+02:24:26  12.8 min  Runde  18  lmg_light        da   Feuer+Laufen 58.6 FPS, Umsehen 59.6 FPS  health 00640064  Levelzeit 2102400  frei 180 KB
+02:25:05  13.5 min  Runde  19  minigun          da   Feuer+Laufen 52.9 FPS, Umsehen 58.2 FPS  health 00640064  Levelzeit 2139200  frei 180 KB
+02:25:44  14.1 min  Runde  20  ar_marksman      da   Feuer+Laufen 59.9 FPS, Umsehen 55.6 FPS  health 00640064  Levelzeit 2175950  frei 180 KB
+02:26:23  14.8 min  Runde  21  sniper_fastbolt  da   Feuer+Laufen 57.7 FPS, Umsehen 56.0 FPS  health 00640064  Levelzeit 2212750  frei 180 KB
+02:27:02  15.4 min  Runde  22  smg_standard     da   Feuer+Laufen 56.9 FPS, Umsehen 59.4 FPS  health 00640064  Levelzeit 2249550  frei 180 KB
+02:27:02 ENDE nach 15.4 min, 23 Runden, Mittel Feuer+Laufen 57.2, Umsehen 57.9 FPS
+02:27:02 === POST-SOAK v20check ===
+02:27:02 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t43s.parts.json
+02:27:06 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9eb00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9eb80: 0 0 1fe34 2286 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ed80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ee00: 0 4 3 8 9d a5 106 f4a39 102 49 2c96100 1
+mask_mask          2c9f480: 0 0 6083a 4259d 83847 0 0 0 0 0 0 0
+mask_far           2c9f500: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f580: 0 0 18d0054 0 dc23a377 2065d 85 0 0 0 0 0
+trim_trimtab       2c9f600: 0 8 b61 0 3a 261fb cf23cf 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000
+client 018c42e8 pos 857 -5331 127 ang 0 -116 0 health 00640064 leveltime 2255350 t=2443909ms
+done 141 t=2443909ms
+02:27:06 === TEST 1: Death -> Game Over -> Lobby -> New Match ===
+02:27:23 After god 0 (15s): run 142 t=2447245ms
+god ok
+client 018c42e8 pos 2340 -2047 834 ang 0 198 0 health 00640064 leveltime 2273700 t=2462245ms
+done 142 t=2462245ms
+02:28:49 New match load: run 143 t=2464481ms
+client 018c42e8 pos 776 -5266 129 ang 0 0 0 health 00640064 leveltime 30150 t=2547781ms
+done 143 t=2547781ms
+02:29:00 New match live: t=2549924ms
+god ok
+dvar 019083c4 flags 01800100 old 0 new 1 t=2556424ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 40300 t=2557924ms
+done 144 t=2557924ms
+02:29:00 DEATH -> NEW MATCH OK!
+02:29:00 === TEST 2: Cold Restart #1 ===
+02:29:00 == python @BO3@/src/autorun.py quit
+02:29:24 02:29:21 Ende: MEM: 2,328 KB (XMB) HD
+02:29:24 Takt im XMB (500, 650, 650)
+02:29:32 == python @BO3@/src/autorun.py start 0
+02:31:54 02:29:51 Disc-Symbol passt zu 1.00
+02:30:49 Titel 080 t=43889ms
+done 1 t=44293ms
+02:30:52 Menue "Lokal" passt zu 0.85
+02:31:42 Runde 0 health 00640064 leveltime 17400 t=97482ms
+done 2 t=97482ms
+02:31:54 s 00800100 old 0 new 1 t=108840ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=108840ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 29750 t=109840ms
+done 3 t=109840ms
+02:31:54 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t43s.parts.json
+02:31:58 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9eb00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9eb80: e 0 9c4 13a 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ed80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ee00: 0 4 3 8 9d a5 106 f94a5 102 49 2c96100 1
+mask_mask          2c9f480: 0 0 14a9 1414 30ce 0 0 0 0 0 0 0
+mask_far           2c9f500: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f580: 0 0 18d0054 0 46db1190 92d 3 0 0 0 0 0
+trim_trimtab       2c9f600: 0 8 b61 0 3a 261fb e299a0 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 33600 t=113671ms
+done 4 t=113671ms
+02:31:58 === TEST 3: Cold Restart #2 ===
+02:31:58 == python @BO3@/src/autorun.py quit
+02:32:22 02:32:19 Ende: MEM: 2,328 KB (XMB) HD
+02:32:22 Takt im XMB (500, 650, 650)
+02:32:30 == python @BO3@/src/autorun.py start 0
+02:34:53 02:32:49 Disc-Symbol passt zu 1.00
+02:33:47 Titel 080 t=44023ms
+done 1 t=44390ms
+02:33:50 Menue "Lokal" passt zu 0.85
+02:34:41 Runde 0 health 00640064 leveltime 17700 t=97807ms
+done 2 t=97807ms
+02:34:52 s 00800100 old 0 new 1 t=109143ms
+dvar 019083c4 flags 01800100 old 0 new 1 t=109143ms
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30050 t=110143ms
+done 3 t=110143ms
+02:34:53 == python @BO3@/src/v20check.py @BO3@/build/patch/zm_t43s.parts.json
+02:34:56 Grenze Speicher    1b7e508: 36fb00
+  Kopie            2552460: 36fb00
+Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+Listenauftrag      1cc57fc: b81e80
+  Listenprogramm   1cc589c: bde180
+vpregen_vpregen    2c9eb00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+nach_cube          2c9eb80: 2 0 a0c 12e 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+nach_fixp          2c9ed80: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+fxp_ndz            2c9ee00: 0 4 3 8 9d a5 106 ffa55 102 49 2c96100 1
+mask_mask          2c9f480: 0 0 14d4 1465 3121 0 0 0 0 0 0 0
+mask_far           2c9f500: 0 0 0 0 0 0 0 0 0 0 0 0
+hud3d_clear3d      2c9f580: 0 0 18d0054 0 97656fef 951 3 0 0 0 0 0
+trim_trimtab       2c9f600: 0 8 b61 0 3a 261fb e125f4 0 0 0 0 0
+Eckpunktprogramme [127, 153, 42, 4] richtig
+unbekannte Figurenprogramme 0 | Grenze richtig
+000000 00000000
+client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 33950 t=114023ms
+done 4 t=114023ms
+02:34:56 === Clean exit to XMB (500/650) ===
+02:34:56 == python @BO3@/src/autorun.py quit
+02:35:20 02:35:18 Ende: MEM: 2,328 KB (XMB) HD
+02:35:20 Takt im XMB (500, 650, 650)
+02:35:20 ALL_V22_STABILITY_OK

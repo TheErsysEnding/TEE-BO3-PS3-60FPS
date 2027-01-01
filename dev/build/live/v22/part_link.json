@@ -1,0 +1,19 @@
+{
+ "note": "r2_server link (5eec80): fast entity world relink on server thread (-0.24ms/srv frame)",
+ "at": "d3ed00",
+ "work": "2c9b900",
+ "parts": {
+  "srvlink": {
+   "files": [
+    "build/wf1/r2_server/final/link.S"
+   ],
+   "places": [
+    [
+     "5eec80",
+     "f821fe61",
+     "b rl_link"
+    ]
+   ]
+  }
+ }
+}

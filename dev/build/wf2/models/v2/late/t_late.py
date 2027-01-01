@@ -49,7 +49,7 @@ for snap in ('r20c', 'fire'):
     m.reset(); m.write(W, bytes(64)); m.write(REP, bytes(0x40000))
     idx_base = m.r32(0x19874ec) - 400
     state = 0; streak = 0; slot = 0; pend = 0; prev_ts0 = 0
-    lim = [4400, 3950, 4, 4]; t_ns = 10_000_000_000
+    lim = [4150, 3750, 3, 4]; t_ns = 10_000_000_000
     slot_ts = [(0, 0)] * 4
     off_cnt = 0; gpu_bound_on = 0; cpu_bound_off = 0; vsync_calm_off = 0; spike_on = 0; fire700_off = 0
     for i in range(3044):
