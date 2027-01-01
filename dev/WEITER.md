@@ -1,35 +1,32 @@
-# Hier geht es weiter (Stand 2027-01-01, 02:35 — Version 22 FINAL abgeschlossen!)
-Alle Messreihen und Stabilitätstests für **Version 22** sind abgeschlossen. Einzelheiten jedes Teils: `build/wf2/READY.md` (Grafik), `build/wf1/READY2.md` (Prozessor), `TECHNIK.md`.
+# Hier geht es weiter (Stand 2027-01-01, 08:15 — Version 23 FINAL abgeschlossen!)
+Alle Messreihen und Stabilitätstests für **Version 23** sind abgeschlossen. Einzelheiten jedes Teils: `build/wf2/READY.md` (Grafik), `build/wf1/READY2.md` (Prozessor), `TECHNIK.md`.
 
-## Version 22 FINAL (fertig gebaut & vollständig verifiziert)
-- **Spiel-EBOOT (ohne Messwerkzeug):** `PS3/Zombies 22 Zum Spielen/EBOOT.BIN` (`7.223.872` Bytes, SHA-256 `131e391f7de4b2cb7b13c7a83348eca3753f59809565f33210c5129a639d6b0d`), gebaut mit `src/play.sh` aus `build/patch/zm_t43s.elf` (`all7`-Aufbau, exakt der getestete Code, **114 Teile**, **8.615 geänderte Worte**, 5 KB frei im Endlayout `hi=d5ee80`). `signcheck.py` (alle 8 Segmente `True`), 0 `tee_bo3`-Referenzen & RPCS3-Starttest bestanden.
-- **Rezept & Build:** `build/live/t43.json`, `build/live/v22/build_t43.sh`, `build/live/v22/rec22all.sh`, `build/live/v22/part_{jobadd4,coll,fxspu,link}.json`.
-- **Was gegenüber Version 21 neu eingebaut wurde (100 % CPU/SPE + Server-Entlastung, ohne Bildänderung):**
-  1. **`jobadd4` (`order + store + overlap`, ersetzt `leaf_sys_jobadd`):** Live auf `.101` über 312.131 Jobs als schnellste von 7 Formen gemessen (`1,450 -> 1,346 µs` je Job, lange Hänger `>50 µs` um **-40 %** gesenkt `809 -> 485`, `-0,11 ms` Hauptthread).
-  2. **`pose2 + ik` (`attack_r2_server/part.json`, ersetzt `attack_fire_pose`):** 16×4-Set-Associative-Knochentabelle bis 128 Knochen + schneller Read-Only-IK-Check (`10,4 Mio.` Thread-Verschränkungen 0 Fehler; entlastet Server `-0,70 ms`, Main `-0,25 ms`, Helper `-0,26 ms` und reduziert SMT-Last während `G_RunFrame`).
-  3. **`srvlink` (`r2_server/final/link.S`, 1 Stelle `5eec80`):** Schneller Welt-Relink auf dem Server-Thread (`-0,24 ms` je Server-Frame).
-  4. **`collnew` (`nuge_physics_collision`, 176 SPU-Worte in place bei `0xc59f80`, 0 Extra-Bytes):** Atomics um **-68 %** reduziert (`2.708 -> 864`), SPE-Zeit `2,701 -> 2,189 ms` (`-0,51 ms`), **87/87** Multi-SPE-Kanonik-Prüfungen (`canon.sh`) bestanden.
-  5. **`fxspu` (SPE-Zeilencaches mit `linecache.py` für `fx_add_mark`, `fx_draw`, `fx_elemsetup`):**
-     - `fx_add_mark`: `1,216 -> 0,566 ms` (**-0,65 ms**, DMA-Gets `3.877 -> 896` = **-77 %**), 0 Schreib-Überlappungen mit `fx_draw`/`fx_elemsetup`.
-     - `fx_draw` (`0,876 -> 0,804 ms`, ohne kollidierenden Branch-Hint `ce8970` von `fxl`) + `fx_elemsetup` (`1,363 -> 1,296 ms`).
-     - Alle 3 Programme bit-exakt bewiesen (`0` verschiedene Bytes in `fire` & `r20c`, inkl. `keepls=1, junk=1`).
-  6. **Feinabstimmung `late_set` (`{4150, 3750, 3, 4}`)** in `models/v2/late/late.S` (`t_late.py`: `cases 6096 wrong 0`).
-  7. **Live gemessen & bewusst NICHT eingebaut:** `r2_waitdraw/early` (`-0,01 ms` Feuer / `-0,02 ms` ruhig — kein realer Gewinn auf Top von `r_sceneents_model`).
-- **Standard-Benchmark `crowdbase.py 4` auf `.101` (`logs/v22_t43_bench.log`, Runde 20, volle Horde, Out-of-the-Box):**
-  - **700/850 (OC):** ruhig **60,0 FPS** (`16,7 ms`), Minigun-Dauerfeuer **57,6 FPS** (`17,3 ms`, **Spitze 59,1 FPS**, kein einziger Durchgang unter 56,9 FPS! — **+1,2 FPS** über v21, **+3,2 FPS** über v20!).
-  - **500/650 (Stock):** ruhig **59,3 FPS** (`16,9 ms`, Runden 2–4 gelockt **59,8–59,9 FPS**), Minigun-Dauerfeuer **53,2 FPS** (`18,8 ms`, Spitze **54,8 FPS**).
-- **Vollständige Stabilitätstests auf `.101` (`bo3zmt43s`) — alle bestanden (`ALL_V22_STABILITY_OK`):**
-  - **31-Minuten-Dauerlauf (`logs/soak_v22_700.log` + `logs/soak_v22_500.log`, 46 Runden, alle 12 Waffen, Granaten, Nachladen, Pause & Bewegung):**
-    - 15,4 min @ 700/850 (23 Runden): Feuer+Laufen **59,9 FPS**, Umsehen **59,9 FPS**, freier Speicher durchgehend **180 KB**.
-    - 15,4 min @ 500/650 Stock (23 Runden): Feuer+Laufen **57,2 FPS**, Umsehen **57,9 FPS**, freier Speicher durchgehend **180 KB**.
-    - Post-Soak `v20check`: `Eckpunktprogramme [127, 153, 42, 4] richtig`, `unbekannte Figurenprogramme 0 | Grenze richtig`. Screenshots (`v22_*`) sauber, 0 Grafikfehler.
-  - **Tod → Game Over → Lobby → Neues Match + 2× Kaltneustart (`logs/stab_restarts_t43.log`):** alle bestanden, 0 Hänger, `v20check` nach jedem Kaltneustart 0 Fehler.
+## Version 23 FINAL (fertig gebaut & vollständig verifiziert)
+- **Spiel-EBOOT (ohne Messwerkzeug, NPDRM `type=0x8`):** `PS3/Zombies 23 Zum Spielen/EBOOT.BIN` (`7.231.104` Bytes, SHA-256 `deab64bb7d0be58e6f98421b2a2ae1201447578f4d000195778af40ecc2d94d0`), gebaut mit dem aktualisierten `src/play.sh` aus `build/patch/zm_t44.elf` (`hi=d77300` kompaktes RAM-Layout, **+320 KB mehr freier Spielspeicher** im Betrieb, **118 Teile**, **8.626 geänderte Worte**, `0x7c80b0` übersprungen, `make_self_npdrm` mit `EP0002-BLES02166_00-BLACKOPS3TU50000`). `signcheck.py` (alle 8 Segmente `True`), 0 `tee_bo3`-Referenzen & RPCS3-Starttest bestanden.
+- **Mess-EBOOT (NPDRM `type=0x8`, gefixter Controller):** `PS3/Zombies 23 NPDRM Mess-EBOOT/EBOOT.BIN` (`7.233.760` Bytes, SHA-256 `9b03945021ad141e7145e44fef418344a5d0b931c894cafac87d25ab4ab6288e`, 8/8 `signcheck` `True`).
+- **Rezept & Build:** `build/live/t44.json`, `build/live/v23/build_t44.sh`, `build/live/v23/part_anw.json`, `build/live/v23/v23check.py`, `src/maptour.py`.
+- **Was gegenüber Version 22 neu eingebaut wurde (4 unabhängig geprüfte RSX- + Main-Thread-Teile + kompaktes RAM-Layout + Controller- & NPDRM-Fix):**
+  1. **`rep` (`attack_rep/final/part.json`, RSX GPU, 0 B Arbeitsspeicher):** Verlegt bis zu 1.790 Occlusion-Reports/Frame in den RSX-VRAM (`feed0000`, `0,41 -> 0,13 µs` pro Report, `-0,3 bis -0,5 ms` RSX pro Frame; über 9.366 Fence-Positionen geprüft).
+  2. **`glow1` (`attack_rep/glow1/final/part.json`, RSX GPU, 128 B):** 8-Bit-Glow-Read `u = sqrt(1 - 2^(-1,3*glow))` (1 Zyklus statt 4 Zyklen Half-Float im Color-Correction-Pass; live über 121.213 Frames aktiv, 0 unbekannte Shader, 0 sichtbare Unterschiede).
+  3. **`down` (`post/down/part.json`, RSX GPU, 64 B):** Legt die ersten beiden Post-Processing-Downsample-Pässe (`960x720 -> 320x360 -> 320x180`) in einen Pass zusammen (live `121.691 / 121.691` Frames = 100,0 % aktiv, 0 Fallbacks).
+  4. **`anw` (`build/live/v23/part_anw.json` aus `wf1/r2_main/p4/`, PPU Main Thread, 1 KB):** Zieht `anim_all` (`16b87c`) in freie Physik-Wartezeiten (`1f37c`, `20b28`) vor (`-0,4 bis -0,5 ms` Main Thread; live über 10,17 Mio. vorgezogene Entitäten und 382.314 verzögerte Notifies fehlerfrei).
+  5. **Kompaktes Layout (`hi=d77300`) + `pdat.S`-Controller-Fix (`r4 - 112`) + NPDRM-Signierung (`src/play.sh`):** Freier Spielspeicher im Betrieb steigt von **180 KB → 500 KB (+320 KB!)**; echter PS3-Controller funktioniert auch in Mess-EBOOTs; NPDRM `type=0x8` kompatibel.
+  6. **Verworfen nach PC-Simulation:** Generischer `linecache` für `model_skel`, `dobj_skin`, `dobj_skel`, `r_add_staticmodel_sun` (streamen einmalige Pro-Entität-Puffer -> langsamer bzw. Diffs).
+- **Standard-Benchmark `crowdbase.py 4` auf `.101` (`logs/v23_t44_bench.log`, Runde 20, volle Horde):**
+  - **500/650 (Stock):** ruhig **59,9 FPS** (`16,7 ms`, **+0,6 FPS** ggü. v22 -> praktisch 60-FPS-Lock im Stock-Takt!), Minigun-Dauerfeuer **54,5 FPS** (`18,3 ms`, **+1,3 FPS / -0,5 ms** ggü. v22, Spitze **56,2 FPS**!).
+  - **700/850 (OC):** ruhig **59,9 FPS** (`16,7 ms`), Minigun-Dauerfeuer **57,9 FPS** (`17,3 ms`, **+0,3 FPS** ggü. v22, Runde 4 erreichte volle **60,0 FPS** unter Dauerfeuer!).
+- **Vollständige Stabilitätstests auf `.101` (`bo3zmt44s`) — alle bestanden (`ALL_V23_STABILITY_OK`, 44 min 28 s Laufzeit):**
+  - **31-Minuten-Dauerlauf (`logs/soak_v23_700.log` + `logs/soak_v23_500.log`, 46 Runden, alle 12 Waffen, Granaten, Nachladen, Pause & Bewegung):**
+    - 15,4 min @ 700/850 (23 Runden): Feuer+Laufen **59,9 FPS**, Umsehen **59,9 FPS**, freier Speicher durchgehend **500 KB**!
+    - 15,4 min @ 500/650 Stock (23 Runden): Feuer+Laufen **57,2 FPS**, Umsehen **57,8 FPS**, freier Speicher durchgehend **500 KB**!
+    - Post-Soak `v20check` + `v23check`: `Eckpunktprogramme [127, 153, 42, 4] richtig`, `unbekannte Figurenprogramme 0 | Grenze richtig`, `anw: 10,17 Mio. Entitäten`, `glow1: 121.213 Frames`, `down: 121.691/121.691 Frames (0 Fallbacks)`. Screenshots (`v23_*`, `soak_v23_*`) alle sauber, 0 Grafikfehler.
+  - **Tod → Game Over → Lobby → Neues Match + 2× Kaltneustart (`logs/stab_restarts_t44.log`):** alle bestanden, 0 Hänger, `v20check` + `v23check` nach jedem Kaltneustart 0 Fehler.
 
-## Nächste Schritte (Map-Tour + Optik / Version 23)
-1. **Zero-Overhead Map-Tour-Tool (Ringpuffer + Heatmap / Live-Spot-Recorder)** für eine komplette Runde über alle Bezirke (Junction, Footlight, Canals, Waterfront, Rift) mit regulär geöffneten Türen.
-2. **Gezielte Map-RSX-Optimierung + optionale Bildschärfe-/Farbdynamik-Verbesserungen** Schritt für Schritt, wo genug FPS-Polster vorhanden ist.
+## Nächste Schritte (Optik / Schärfe & Farbe / Co-op / Patcher)
+1. **Schrittweise Optik-Verbesserung (Schärfe & Farbdynamik):** Über die 32×32×32 3D-Color-Cube-LUT (`0x2e50000`) / den eigenen `CCU`-Post-Shader (`glow.S`) lassen sich Kontrast/Sättigung mit **0,00 ms GPU-Aufpreis** sowie dezente Nachschärfung testen, wo im 700/850-Betrieb genug RSX-Reserve besteht.
+2. **Co-op-Host-PPU/SMT-Optimierung:** TEEs 18:45-Min-Online-Co-op-Host-Log (`59,44 FPS` Schnitt, min `53,66 FPS`) zeigte als einzige Drops PPU-Main+Server-Spitzen (`G_RunFrame` + `SV_SendClientMessages` + `r_dpvs_static`).
 3. Eigenständiger Nutzer-Patcher, HEN-Unterstützung, Multiplayer.
 
-## Konsolenstand (Stand 2027-01-01, 02:35)
-- `.101` (Testkonsole): sauber im XMB, 500/650 MHz.
-- `.107` (TEEs Hauptkonsole): `Zombies 21 Zum Spielen/EBOOT.BIN` auf TEEs Wunsch hochgeladen & verifiziert (`MATCH: True`).
+## Konsolenstand (Stand 2027-01-01, 08:15)
+- `.101` (Testkonsole): sauber im XMB, 500/650 MHz (`bo3zmt44s` installiert).
+- `.107` (TEEs Hauptkonsole): unberührt (aktuell `Zombies 22 NPDRM Mess-EBOOT` installiert).

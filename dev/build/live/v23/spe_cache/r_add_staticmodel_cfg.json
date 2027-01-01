@@ -1,0 +1,16 @@
+{
+ "program": "r_add_staticmodel",
+ "out": "@BO3@/build/live/v23/spe_cache/r_add_staticmodel",
+ "ls": "36000",
+ "tags": "36c00",
+ "data": "37000",
+ "lines": 32,
+ "ext_ea": "42080000",
+ "sites": "all",
+ "blocks": [
+  "552c",
+  "61a0",
+  "80dc",
+  "8128"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "program": "dobj_skin",
+ "out": "@BO3@/build/live/v23/spe_cache/dobj_skin",
+ "ls": "31000",
+ "tags": "32000",
+ "data": "34000",
+ "lines": 64,
+ "ext_ea": "42080000",
+ "sites": "all",
+ "blocks": [
+  "4820",
+  "4d64",
+  "5c78",
+  "7620",
+  "87d4",
+  "a17c",
+  "f984",
+  "f9cc"
+ ]
+}

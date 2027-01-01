@@ -1,0 +1,19 @@
+{
+ "program": "dobj_skel",
+ "out": "@BO3@/build/live/v23/spe_cache/dobj_skel",
+ "ls": "25000",
+ "tags": "27000",
+ "data": "28000",
+ "lines": 64,
+ "ext_ea": "42080000",
+ "sites": "all",
+ "blocks": [
+  "4818",
+  "4d5c",
+  "5c70",
+  "7618",
+  "87cc",
+  "d734",
+  "d77c"
+ ]
+}

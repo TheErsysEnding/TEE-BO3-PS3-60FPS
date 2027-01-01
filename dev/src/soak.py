@@ -10,8 +10,8 @@ f = ftp(); t0 = time.time(); n = 0; last = 0; pic = 0; F = []
 while time.time() - t0 < MIN * 60:
     w = GUNS[n % len(GUNS)]; g = give.load(f, w); place = 'tp 857 -5331 128 0 0' if n % 3 else 'tp 1400 -5335 128 0 0'
     c = 'w32 %x 1f4; %s; wait 6000; scall %x; wait 1200; mark a; ' % (crowd.total(), place, g)
-    c += hold.cmd(f, 0x800) + '; ' + WALK + hold.cmd(f, 0) + '; mark b; pad 200 0080; wait 1500; pad 300 0200; wait 1800; pad 150 0008; wait 2500; pad 150 0008; wait 1500; mark c; %s; pad 6000 0 128 128 170 128; mark d; sys 352 2c9fc00; r32 2c9fc00 2; where' % place      # square = reload, r1 / grenade, pause menu and back
-    a = send(f, c, 75, 34); M = {x[1]: (int(x[2]), int(x[3])) for x in re.finditer(r'mark ([abcd]) n=(\d+) t=(\d+)', a)}; h = re.search(r'health (\S+) leveltime (\d+)', a); m = re.search(r'^02c9fc00: (\S+) (\S+)', a, re.M); r = re.search(r'call -> (\S+)', a)
+    c += hold.cmd(f, 0x800) + '; ' + WALK + hold.cmd(f, 0) + '; mark b; pad 200 0080; wait 1500; pad 300 0200; wait 1800; pad 150 0008; wait 2500; pad 150 0008; wait 1500; mark c; %s; pad 6000 0 128 128 170 128; mark d; sys 352 2c9ff00; r32 2c9ff00 2; where' % place      # square = reload, r1 / grenade, pause menu and back
+    a = send(f, c, 75, 34); M = {x[1]: (int(x[2]), int(x[3])) for x in re.finditer(r'mark ([abcd]) n=(\d+) t=(\d+)', a)}; h = re.search(r'health (\S+) leveltime (\d+)', a); m = re.search(r'^02c9ff00: (\S+) (\S+)', a, re.M); r = re.search(r'call -> (\S+)', a)
     if a.startswith('KEINE ANTWORT') or not h or len(M) < 4:
         time.sleep(15); a = send(f, 'where', 20, 3); h = re.search(r'health (\S+) leveltime (\d+)', a)
         if a.startswith('KEINE ANTWORT') or not h: say('TOT nach %.1f min, Runde %d, Waffe %s' % ((time.time() - t0) / 60, n, w)); sys.exit(3)

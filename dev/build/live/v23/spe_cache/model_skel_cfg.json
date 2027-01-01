@@ -1,0 +1,19 @@
+{
+ "program": "model_skel",
+ "out": "@BO3@/build/live/v23/spe_cache/model_skel",
+ "ls": "2c000",
+ "tags": "2e000",
+ "data": "30000",
+ "lines": 64,
+ "ext_ea": "42080000",
+ "sites": "all",
+ "blocks": [
+  "4818",
+  "4d5c",
+  "5c70",
+  "7618",
+  "87cc",
+  "c38c",
+  "c3d4"
+ ]
+}

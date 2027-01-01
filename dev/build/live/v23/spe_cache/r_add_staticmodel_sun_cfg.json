@@ -1,0 +1,16 @@
+{
+ "program": "r_add_staticmodel_sun",
+ "out": "@BO3@/build/live/v23/spe_cache/r_add_staticmodel_sun",
+ "ls": "1c000",
+ "tags": "1e000",
+ "data": "20000",
+ "lines": 64,
+ "ext_ea": "42080000",
+ "sites": "all",
+ "blocks": [
+  "5364",
+  "58ac",
+  "714c",
+  "7198"
+ ]
+}

@@ -1,0 +1,181 @@
+07:04:54 PS3 .101 state: MEM: 2,328 KB (XMB) HDD: 62.3 GB frei GESCHWINDIGKEIT: 40% (0x66) 00:18:49 368d 09:10
+07:04:56 Remote EBOOT already matches 03fefcabee7c03bb (7233632 bytes)
+07:04:56 Verify remote EBOOT: len=7233632 MATCH=True
+07:04:56 Remounting BO3 via webMAN...
+07:05:05 >>> hold_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py hold 500
+07:08:51   07:05:25 Disc-Symbol passt zu 1.00
+07:08:51   07:06:24 Titel 080 t=44029ms
+07:08:51   done 1 t=44444ms
+07:08:51   07:06:26 Menue "Lokal" passt zu 0.85
+07:08:51   07:07:17 Runde 0 health 00640064 leveltime 17600 t=98198ms
+07:08:51   done 2 t=98198ms
+07:08:51   07:07:29 s 00800100 old 0 new 1 t=109831ms
+07:08:51   dvar 019083c4 flags 01800100 old 0 new 1 t=109831ms
+07:08:51   client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30250 t=110831ms
+07:08:51   done 3 t=110831ms
+07:08:51   Tabelle 0x37ae2900
+07:08:51   run 5 t=120625ms
+07:08:51   dump 37ae2900 002896a0 t=120859ms
+07:08:51   done 5 t=120859ms
+07:08:51   2660000 Byte
+07:08:51   07:08:03 Runde 20 laeuft
+07:08:51   07:08:51 run 7 t=148738ms
+07:08:51   client 018c42e8 pos 737 -5231 128 ang 0 0 0 health 00640064 leveltime 114150 t=194738ms
+07:08:51   done 7 t=194738ms
+07:08:51   07:08:51 Takt im Spiel (500, 650, 650)
+07:08:54 >>> v20check_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/live/t44.json
+07:08:58   Grenze Speicher    1b7e508: 36fb00
+07:08:58     Kopie            2552460: 36fb00
+07:08:58   Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+07:08:58   Listenauftrag      1cc57fc: b81e80
+07:08:58     Listenprogramm   1cc589c: bde180
+07:08:58   Eckpunktprogramme [] ANDERS ALS ERWARTET (125 145 42 4)
+07:08:58   unbekannte Figurenprogramme 0 | Grenze richtig
+07:08:58   589c: 00bde180
+07:08:58   client 018c42e8 pos 737 -5231 128 ang 0 0 0 health 00640064 leveltime 119250 t=199863ms
+07:08:58   done 8 t=199863ms
+07:08:58 >>> v23check_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py
+07:09:01   n 9 t=203471ms
+07:09:01   client 018c42e8 pos 737 -5231 128 ang 0 0 0 health 00640064 leveltime 122850 t=203471ms
+07:09:01   done 9 t=203471ms
+07:09:08 Screenshot 500: @BO3@/logs/shots/v23_500_easy0.png
+07:09:08 >>> crowdbase_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase.py 4
+07:11:38   1 ohne       16.7 ms = 59.9 FPS
+07:11:38   1 mit Feuer  18.1 ms = 55.2 FPS
+07:11:38   2 ohne       16.7 ms = 59.9 FPS
+07:11:38   2 mit Feuer  17.8 ms = 56.2 FPS
+07:11:38   3 ohne       16.7 ms = 59.9 FPS
+07:11:38   3 mit Feuer  18.7 ms = 53.5 FPS
+07:11:38   4 ohne       16.7 ms = 59.8 FPS
+07:11:38   4 mit Feuer  18.8 ms = 53.1 FPS
+07:11:38   ohne       Mittel 16.7 ms = 59.9 FPS
+07:11:38   mit Feuer  Mittel 18.3 ms = 54.5 FPS
+07:11:40 >>> v23check_after_fire_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py
+07:11:44   24 t=366022ms
+07:11:44   client 018c42e8 pos 856 -5330 127 ang 0 0 0 health 00640064 leveltime 285350 t=366022ms
+07:11:44   done 24 t=366022ms
+07:11:44 >>> maptour_500: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/maptour.py v23_500
+07:13:18   Spot           FPS   ms    3D    Sz    SPE  Idle  Sun  Lmp  Dep  Fig  Mod  BSP  Trn  FX   Pst   TopSPE
+07:13:18   Spawn_N         59.9 16.68 16.09 12.61 3.90  0.4% 1.47 0.37 1.38 2.52 1.21 2.69 1.01 0.69 2.92  entity_offload_spu:9.9, r_draw_depth:9.6, r_draw_lit:5.2
+07:13:18   Spawn_E         60.0 16.68 16.09 11.23 2.11  1.9% 0.00 0.21 0.50 4.71 0.35 1.18 0.72 0.63 2.90  entity_offload_spu:10.3, model_skel:4.2, dobj_skin:3.5
+07:13:18   Spawn_S         59.9 16.68 16.10 11.25 2.13  1.5% 0.76 0.12 0.56 1.97 0.33 1.68 0.47 0.56 2.88  entity_offload_spu:9.8, model_skel:4.6, updatesound_worker:3.0
+07:13:18   Spawn_W         60.1 16.68 16.04 12.02 2.71  2.2% 0.94 0.17 1.02 1.14 0.67 2.60 0.58 0.52 2.90  entity_offload_spu:10.0, model_skel:4.2, dobj_skin:4.0
+07:13:18   Spawn_Over      59.9 16.68 16.01 13.08 3.76  6.8% 1.76 0.31 3.12 0.61 2.39 2.13 0.79 1.23 2.83  StorageTaskRunner:16.7, entity_offload_spu:9.8, r_draw_depth:8.9
+07:13:18   Alley_Mid       60.1 16.68 15.90 11.66 2.72 11.5% 2.08 0.04 0.91 0.99 2.62 2.73 0.39 1.83 3.00  entity_offload_spu:10.6, model_skel:4.8, r_draw_depth:4.5
+07:13:18   Alley_Exit       0.5 399.09 15.79  0.00 0.22 99.6% 1.53 0.09 1.84 2.07 2.67 1.70 0.47 0.03 3.62  sd_mix_radverb:245.3, db_auth_edge:153.7, updatesound_worker:86.7
+07:13:18   Junction_Mid    59.9 16.68 13.58  3.00 0.25 63.0% 0.00 0.00 0.00 10.45 0.00 0.00 0.00 0.00 2.73  StorageTaskRunner:16.6, sd_mix_radverb:1.9, r_stream_decompress:0.8
+07:13:18   Junction_NE     59.9 16.68 13.31  2.10 0.21 61.6% 0.00 0.00 0.00 10.24 0.00 0.00 0.00 0.00 2.73  sd_mix_radverb:2.1, sd_mix_master:0.5, UI_CollectGarbage:0.2
+07:13:18   Junction_NW     59.8 16.68 13.31  2.04 0.20 61.6% 0.00 0.00 0.00 10.24 0.00 0.00 0.00 0.00 2.73  sd_mix_radverb:2.0, sd_mix_master:0.5, sd_decode_ps3_mp3_spu:0.2
+07:13:18   
+07:13:18   --- TOP 5 HEAVIEST SPOTS (by 3D GPU ms / FPS) ---
+07:13:18     Spawn_S       :  59.9 FPS (16.68 ms) | 3D=16.10ms (Pst=2.88) Sz=11.25ms SPE=2.13/6 Idle=1.5% -> RSX
+07:13:18     Spawn_N       :  59.9 FPS (16.68 ms) | 3D=16.09ms (Pst=2.92) Sz=12.61ms SPE=3.90/6 Idle=0.4% -> RSX
+07:13:18     Spawn_E       :  60.0 FPS (16.68 ms) | 3D=16.09ms (Pst=2.90) Sz=11.23ms SPE=2.11/6 Idle=1.9% -> RSX
+07:13:18     Spawn_W       :  60.1 FPS (16.68 ms) | 3D=16.04ms (Pst=2.90) Sz=12.02ms SPE=2.71/6 Idle=2.2% -> RSX
+07:13:18     Spawn_Over    :  59.9 FPS (16.68 ms) | 3D=16.01ms (Pst=2.83) Sz=13.08ms SPE=3.76/6 Idle=6.8% -> RSX
+07:13:21 >>> clock_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py clock 700
+07:13:37   07:13:37 GPU 700, VRAM 850/850
+07:13:41 >>> crowdbase_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase.py 4
+07:15:40 >>> quit_for_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py quit
+07:16:15   07:16:01 Ende: MEM: 2,328 KB (XMB) HD
+07:16:15   07:16:15 Takt im XMB (500, 650, 650)
+07:16:18 >>> hold_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/autorun.py hold 700
+07:20:19   07:16:38 Disc-Symbol passt zu 1.00
+07:20:19   07:17:37 Titel 080 t=43916ms
+07:20:19   done 1 t=44299ms
+07:20:19   07:17:39 Menue "Lokal" passt zu 0.84
+07:20:19   07:18:30 Runde 0 health 00640064 leveltime 17650 t=98101ms
+07:20:19   done 2 t=98101ms
+07:20:19   07:18:42 s 00800100 old 0 new 1 t=109755ms
+07:20:19   dvar 019083c4 flags 01800100 old 0 new 1 t=109755ms
+07:20:19   client 018c42e8 pos 857 -5331 127 ang 0 0 0 health 00640064 leveltime 30300 t=110755ms
+07:20:19   done 3 t=110755ms
+07:20:19   Tabelle 0x37ae2900
+07:20:19   run 5 t=120506ms
+07:20:19   dump 37ae2900 002896a0 t=120667ms
+07:20:19   done 5 t=120667ms
+07:20:19   2660000 Byte
+07:20:19   07:19:16 Runde 20 laeuft
+07:20:19   07:20:04 run 7 t=148198ms
+07:20:19   client 018c42e8 pos 771 -5231 128 ang 0 0 0 health 00640064 leveltime 113750 t=194198ms
+07:20:19   done 7 t=194198ms
+07:20:19   07:20:19 Takt im Spiel (700, 850, 850)
+07:20:22 >>> v20check_700: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/v20check.py @BO3@/build/patch/zm_t44.parts.json
+07:20:26   Grenze Speicher    1b7e508: 36fb00
+07:20:26     Kopie            2552460: 36fb00
+07:20:26   Figurenprogramme   2c90e40: 109 3d 0 0 0 0 0 0
+07:20:26   Listenauftrag      1cc57fc: b81e80
+07:20:26     Listenprogramm   1cc589c: bde180
+07:20:26   vpregen_vpregen    2c9ef00: 7f 99 2a 4 0 0 0 0 0 0 0 0
+07:20:26   nach_cube          2c9ef80: 5 0 1ec6 290 13a56a8 141e5c0 2e50000 0 3503c654 6878380 18529 1aae4
+07:20:26   nach_fixp          2c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980 2 f040300
+07:20:26   fxp_ndz            2c9f300: 0 4 3 8 9d a5 106 f56c5 102 49 2c96100 1
+07:20:26   mask_mask          2c9f980: 0 0 575e 40a4 8b73 0 0 0 0 0 0 0
+07:20:26   mask_far           2c9fa00: 0 0 0 0 0 0 0 0 0 0 0 0
+07:20:26   hud3d_clear3d      2c9fa80: 0 0 18d0054 0 5f6f4a17 1f91 a 0 0 0 0 0
+07:20:26   trim_trimtab       2c9fb00: 0 8 b61 0 3a 261fb dcfd7b 0 0 0 0 0
+07:20:26   Eckpunktprogramme [127, 153, 42, 4] richtig
+07:20:26   unbekannte Figurenprogramme 0 | Grenze richtig
+07:20:26   00000 00000000
+07:20:26   client 018c42e8 pos 771 -5231 128 ang 0 0 0 health 00640064 leveltime 134100 t=214559ms
+07:20:26   done 8 t=214559ms
+07:20:26 >>> v23check_700_pre: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py
+07:20:29   anw_anw         02c9da80: 0 0 10007060 1cd 1cd 369cb100 219d0 17 8010 0
+07:20:29   glow1_glow      02c9f200: 0 0 2208 28 1 0 30642490 c31dc600 0 13
+07:20:29   down_down       02c9f280: 0 2230 0 0 1 0 306411c0 0 c31dbc40 0
+07:20:29   schatten_cut    02c9fb80: 1 c0000 3 1430 1044c3 384d6500 380d4500 2670bb a13f 44edc4
+07:20:29   ilists_ilists   02c9ee80: 39d00000 2de6 42be 8 14d8 0 0 e 1e1 eedb980
+07:20:29   nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+07:20:29   nach_cube       02c9ef80: b 0 1f92 29e 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+07:20:29     anw:   frames=785 early_srv=357935 early_own=9380 deferred_notes=14612
+07:20:29     glow1: off=0 split=0 drawn=8712 left=40 installed=1 unknown=0
+07:20:29     down:  mode=0 done=8752 left=0 why=0 installed=1 unknown=0
+07:20:29     schatten+0x60 (w24..w31): 0 2da8 2da8 58 300000 0 0 0 (state=0, peak=300000)
+07:20:29   00000 00000000
+07:20:29   client 018c42e8 pos 769 -5231 128 ang 0 0 0 health 00640064 leveltime 137750 t=218208ms
+07:20:29   done 9 t=218208ms
+07:20:29 >>> crowdbase_700_clean: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/crowdbase.py 4
+07:23:00   1 ohne       16.7 ms = 60.0 FPS
+07:23:00   1 mit Feuer  17.1 ms = 58.6 FPS
+07:23:00   2 ohne       16.7 ms = 59.9 FPS
+07:23:00   2 mit Feuer  17.6 ms = 56.8 FPS
+07:23:00   3 ohne       16.7 ms = 59.8 FPS
+07:23:00   3 mit Feuer  17.8 ms = 56.3 FPS
+07:23:00   4 ohne       16.7 ms = 59.8 FPS
+07:23:00   4 mit Feuer  16.7 ms = 60.0 FPS
+07:23:00   ohne       Mittel 16.7 ms = 59.9 FPS
+07:23:00   mit Feuer  Mittel 17.3 ms = 57.9 FPS
+07:23:02 >>> v23check_700_postfire: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/build/live/v23/v23check.py
+07:23:06   anw_anw         02c9da80: 0 0 10007060 1c8 1c8 36983b80 45614 e 8010 0
+07:23:06   glow1_glow      02c9f200: 0 0 463b 89 1 0 30642490 c31dc600 0 13
+07:23:06   down_down       02c9f280: 0 46c4 0 0 1 0 306411c0 0 c31dbc40 0
+07:23:06   schatten_cut    02c9fb80: 1 c0000 3 1430 297865 384d6500 380d4500 295a42 1a49e b50904
+07:23:06   ilists_ilists   02c9ee80: 39d00000 2886 410a 8 1895 0 0 e 205 8de55680
+07:23:06   nach_fixp       02c9f180: 0 2 0 0 0 0 0 0 30642630 c31dc980
+07:23:06   nach_cube       02c9ef80: 7 0 41dd 4e7 13a56a8 141e5c0 2e50000 0 3503c654 6878380
+07:23:06     anw:   frames=3199 early_srv=1203488 early_own=30795 deferred_notes=64189
+07:23:06     glow1: off=0 split=0 drawn=17979 left=137 installed=1 unknown=0
+07:23:06     down:  mode=0 done=18116 left=0 why=0 installed=1 unknown=0
+07:23:06     schatten+0x60 (w24..w31): 0 523c 523c 5 300000 0 0 0 (state=0, peak=300000)
+07:23:06   0000 00000000
+07:23:06   client 018c42e8 pos 820 -5456 128 ang 0 0 0 health 00640064 leveltime 294500 t=374945ms
+07:23:06   done 23 t=374945ms
+07:23:13 Screenshot 700: @BO3@/logs/shots/v23_700_easy0.png
+07:23:13 >>> maptour_700_clean: @HOME@\AppData\Local\Programs\Python\Python312\python.exe @BO3@/src/maptour.py v23_700
+07:24:33   Spot           FPS   ms    3D    Sz    SPE  Idle  Sun  Lmp  Dep  Fig  Mod  BSP  Trn  FX   Pst   TopSPE
+07:24:33   Spawn_N         59.9 16.68 16.16 10.68 2.99  3.5% 1.13 0.20 0.81 1.05 1.41 2.19 0.83 0.31 2.14  entity_offload_spu:10.6, r_draw_depth:5.0, model_skel:4.4
+07:24:33   Spawn_E         59.9 16.68 16.17 10.41 2.01  4.0% 0.00 0.17 0.35 1.67 0.29 1.07 0.62 0.24 2.14  entity_offload_spu:10.4, model_skel:4.4, dobj_skel:2.9
+07:24:33   Spawn_S         60.0 16.68 16.17 10.78 2.04  3.8% 0.56 0.10 0.40 1.70 0.21 1.14 0.33 0.33 2.13  entity_offload_spu:10.9, model_skel:4.3, dobj_skel:2.7
+07:24:33   Spawn_W         59.8 16.68 16.16 11.34 2.77  3.5% 0.70 0.14 0.80 1.26 0.43 1.81 0.40 0.38 2.13  entity_offload_spu:10.3, model_skel:4.5, dobj_skin:3.4
+07:24:33   Spawn_Over      60.0 16.68 15.99 13.09 3.92 10.9% 1.04 0.21 5.71 0.75 1.66 1.54 0.87 1.42 2.09  StorageTaskRunner:16.7, r_draw_depth:10.5, entity_offload_spu:8.9
+07:24:33   Alley_Mid_N     60.0 16.70 15.95 11.91 2.90 28.8% 1.42 0.05 0.94 0.50 1.80 1.97 0.29 4.44 2.22  entity_offload_spu:11.0, r_draw_depth:6.3, model_skel:4.4
+07:24:33   Alley_Mid_S      0.2 170.00 15.41  0.00 0.23 99.7% 0.86 0.00 0.18 0.13 0.71 1.20 0.08 0.09 3.08  sd_mix_radverb:466.4, db_auth_edge:338.5, sd_mix_master:131.9
+07:24:33   Alley_Gate_E    59.9 16.68 14.04  2.38 0.25 70.5% 0.00 0.00 0.00 11.73 0.00 0.00 0.00 0.00 2.00  StorageTaskRunner:16.6, sd_mix_radverb:2.0, r_stream_decompress:0.8
+07:24:33   
+07:24:33   --- TOP 5 HEAVIEST SPOTS (by 3D GPU ms / FPS) ---
+07:24:33     Spawn_E       :  59.9 FPS (16.68 ms) | 3D=16.17ms (Pst=2.14) Sz=10.41ms SPE=2.01/6 Idle=4.0% -> RSX
+07:24:33     Spawn_S       :  60.0 FPS (16.68 ms) | 3D=16.17ms (Pst=2.13) Sz=10.78ms SPE=2.04/6 Idle=3.8% -> RSX
+07:24:33     Spawn_W       :  59.8 FPS (16.68 ms) | 3D=16.16ms (Pst=2.13) Sz=11.34ms SPE=2.77/6 Idle=3.5% -> RSX
+07:24:33     Spawn_N       :  59.9 FPS (16.68 ms) | 3D=16.16ms (Pst=2.14) Sz=10.68ms SPE=2.99/6 Idle=3.5% -> RSX
+07:24:33     Spawn_Over    :  60.0 FPS (16.68 ms) | 3D=15.99ms (Pst=2.09) Sz=13.09ms SPE=3.92/6 Idle=10.9% -> CPU/SPE
+07:24:33 V23_STAGE_A_DONE

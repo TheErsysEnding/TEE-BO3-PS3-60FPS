@@ -1,0 +1,48 @@
+{
+ "parts": {
+  "anw": {
+   "files": [
+    "build/wf1/r2_main/p4/anw.S",
+    "build/wf1/r2_main/p4/anw.c"
+   ],
+   "defs": {
+    "AN": "work+0",
+    "NREC": 35,
+    "RES": 12
+   },
+   "zero": 1024,
+   "places": [
+    [
+     "1f37c",
+     "480061b1",
+     "bl an_go"
+    ],
+    [
+     "20b28",
+     "48004a05",
+     "bl an_go"
+    ],
+    [
+     "16e7a8",
+     "4bffd0d5",
+     "bl .an_main"
+    ],
+    [
+     "9c0c4",
+     "f821ff61",
+     "b an_n1"
+    ],
+    [
+     "98e90",
+     "f821fed1",
+     "b an_n2"
+    ],
+    [
+     "b8c94",
+     "f821ff71",
+     "b an_fr"
+    ]
+   ]
+  }
+ }
+}

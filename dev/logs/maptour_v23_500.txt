@@ -1,0 +1,18 @@
+Spot           FPS   ms    3D    Sz    SPE  Idle  Sun  Lmp  Dep  Fig  Mod  BSP  Trn  FX   Pst   TopSPE
+Spawn_N         59.9 16.68 16.09 12.61 3.90  0.4% 1.47 0.37 1.38 2.52 1.21 2.69 1.01 0.69 2.92  entity_offload_spu:9.9, r_draw_depth:9.6, r_draw_lit:5.2
+Spawn_E         60.0 16.68 16.09 11.23 2.11  1.9% 0.00 0.21 0.50 4.71 0.35 1.18 0.72 0.63 2.90  entity_offload_spu:10.3, model_skel:4.2, dobj_skin:3.5
+Spawn_S         59.9 16.68 16.10 11.25 2.13  1.5% 0.76 0.12 0.56 1.97 0.33 1.68 0.47 0.56 2.88  entity_offload_spu:9.8, model_skel:4.6, updatesound_worker:3.0
+Spawn_W         60.1 16.68 16.04 12.02 2.71  2.2% 0.94 0.17 1.02 1.14 0.67 2.60 0.58 0.52 2.90  entity_offload_spu:10.0, model_skel:4.2, dobj_skin:4.0
+Spawn_Over      59.9 16.68 16.01 13.08 3.76  6.8% 1.76 0.31 3.12 0.61 2.39 2.13 0.79 1.23 2.83  StorageTaskRunner:16.7, entity_offload_spu:9.8, r_draw_depth:8.9
+Alley_Mid       60.1 16.68 15.90 11.66 2.72 11.5% 2.08 0.04 0.91 0.99 2.62 2.73 0.39 1.83 3.00  entity_offload_spu:10.6, model_skel:4.8, r_draw_depth:4.5
+Alley_Exit       0.5 399.09 15.79  0.00 0.22 99.6% 1.53 0.09 1.84 2.07 2.67 1.70 0.47 0.03 3.62  sd_mix_radverb:245.3, db_auth_edge:153.7, updatesound_worker:86.7
+Junction_Mid    59.9 16.68 13.58  3.00 0.25 63.0% 0.00 0.00 0.00 10.45 0.00 0.00 0.00 0.00 2.73  StorageTaskRunner:16.6, sd_mix_radverb:1.9, r_stream_decompress:0.8
+Junction_NE     59.9 16.68 13.31  2.10 0.21 61.6% 0.00 0.00 0.00 10.24 0.00 0.00 0.00 0.00 2.73  sd_mix_radverb:2.1, sd_mix_master:0.5, UI_CollectGarbage:0.2
+Junction_NW     59.8 16.68 13.31  2.04 0.20 61.6% 0.00 0.00 0.00 10.24 0.00 0.00 0.00 0.00 2.73  sd_mix_radverb:2.0, sd_mix_master:0.5, sd_decode_ps3_mp3_spu:0.2
+
+--- TOP 5 HEAVIEST SPOTS (by 3D GPU ms / FPS) ---
+  Spawn_S       :  59.9 FPS (16.68 ms) | 3D=16.10ms (Pst=2.88) Sz=11.25ms SPE=2.13/6 Idle=1.5% -> RSX
+  Spawn_N       :  59.9 FPS (16.68 ms) | 3D=16.09ms (Pst=2.92) Sz=12.61ms SPE=3.90/6 Idle=0.4% -> RSX
+  Spawn_E       :  60.0 FPS (16.68 ms) | 3D=16.09ms (Pst=2.90) Sz=11.23ms SPE=2.11/6 Idle=1.9% -> RSX
+  Spawn_W       :  60.1 FPS (16.68 ms) | 3D=16.04ms (Pst=2.90) Sz=12.02ms SPE=2.71/6 Idle=2.2% -> RSX
+  Spawn_Over    :  59.9 FPS (16.68 ms) | 3D=16.01ms (Pst=2.83) Sz=13.08ms SPE=3.76/6 Idle=6.8% -> RSX

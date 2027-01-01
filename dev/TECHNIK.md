@@ -835,3 +835,19 @@ Jeder Teil geht an einen zweiten Agenten, der ihn am PC zu widerlegen versucht (
   - 700/850 OC: **60,0 FPS** (`16,7 ms`) ruhig / **57,6 FPS** (`17,3 ms`, Spitze **59,1 FPS**, alle 4 Runden `56,9–59,1 FPS`!) Minigun-Dauerfeuer (vs. v21 `56,4`, v20 `54,4`).
   - 500/650 Stock: **59,3 FPS** (`16,9 ms`, R2–4 **59,9 FPS**) ruhig / **53,2 FPS** (`18,8 ms`, Spitze 54,8) Minigun-Dauerfeuer.
 - **Stabilität:** 31-Minuten-Dauerlauf (23 Runden @ 700/850: **59,9 / 59,9 FPS**; 23 Runden @ 500/650: **57,2 / 57,9 FPS**; freier Speicher konstant **180 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` 0 Fehler.
+
+
+## Version 23 FINAL (`t44`, 01.01.2027)
+- **Umfang:** 118 Teile, 8.626 geänderte Worte, Code `d15580..d60f80` (302 KB), Arbeitsspeicher `2c96300..2c9fc00`, kompaktes Endlayout `hi=d77300` (**+320 KB** freier Spielspeicher im Betrieb: **500 KB** statt 180 KB).
+- **Neu gegenüber Version 22:**
+  - `rep` (`attack_rep/final`, RSX): Occlusion-Reports im RSX-VRAM (`feed0000`, `0,41 -> 0,13 µs`), 0 B Arbeitsspeicher.
+  - `glow1` (`attack_rep/glow1/final`, RSX): 8-Bit-Glow-Read (`u = sqrt(1 - 2^(-1,3*glow))`), live 121.213 Frames, 0 Fehler.
+  - `down` (`post/down`, RSX): legt die ersten beiden Post-Processing-Downsample-Pässe zusammen (`121.691 / 121.691` Frames = 100,0 %, 0 Fallbacks).
+  - `anw` (`build/live/v23/part_anw.json` aus `wf1/r2_main/p4/`, PPU Main Thread, `NREC=35, RES=12`): zieht `anim_all` in freie Physik-Wartezeiten vor (`10,17 Mio.` Entitäten im Dauerlauf fehlerfrei).
+  - `pdat.S` Controller-Fix (`add 5,5,4; lwz 0,-112(5)`) für echten PS3-Controller in Mess-EBOOTs; `src/play.sh` auf NPDRM (`make_self_npdrm`, `type=0x8`, `0x7c80b0` übersprungen) umgestellt.
+  - `src/ldfile.py` (`give` auf `0x2c9fe80`) & `src/soak.py` (`sys 352` auf `0x2c9ff00`) sauber hinter `RECS` (`0x2c9fc00..0x2c9fe40`) gelegt.
+- **Verworfen:** Generischer `linecache` für `model_skel`, `dobj_skin`, `dobj_skel`, `r_add_staticmodel_sun` (streamen einmalige Puffer -> langsamer bzw. Diffs).
+- **Ergebnisse (`crowdbase.py 4`):**
+  - **500/650 Stock:** ruhig **59,9 FPS** (`16,7 ms`, +0,6 FPS), Dauerfeuer **54,5 FPS** (`18,3 ms`, +1,3 FPS, Spitze 56,2).
+  - **700/850 OC:** ruhig **59,9 FPS** (`16,7 ms`), Dauerfeuer **57,9 FPS** (`17,3 ms`, +0,3 FPS, R4: **60,0 FPS**).
+- **Stabilität (`ALL_V23_STABILITY_OK`, 44,5 min):** 31-Minuten-Dauerlauf (23 Runden @ 700/850: **59,9 / 59,9 FPS**; 23 Runden @ 500/650: **57,2 / 57,8 FPS**; freier Speicher konstant **500 KB**), Tod → Lobby → Neues Match, 2× Kaltneustart, `v20check` + `v23check` 0 Fehler.

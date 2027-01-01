@@ -1,0 +1,16 @@
+Spot           FPS   ms    3D    Sz    SPE  Idle  Sun  Lmp  Dep  Fig  Mod  BSP  Trn  FX   Pst   TopSPE
+Spawn_N         59.9 16.68 16.16 10.68 2.99  3.5% 1.13 0.20 0.81 1.05 1.41 2.19 0.83 0.31 2.14  entity_offload_spu:10.6, r_draw_depth:5.0, model_skel:4.4
+Spawn_E         59.9 16.68 16.17 10.41 2.01  4.0% 0.00 0.17 0.35 1.67 0.29 1.07 0.62 0.24 2.14  entity_offload_spu:10.4, model_skel:4.4, dobj_skel:2.9
+Spawn_S         60.0 16.68 16.17 10.78 2.04  3.8% 0.56 0.10 0.40 1.70 0.21 1.14 0.33 0.33 2.13  entity_offload_spu:10.9, model_skel:4.3, dobj_skel:2.7
+Spawn_W         59.8 16.68 16.16 11.34 2.77  3.5% 0.70 0.14 0.80 1.26 0.43 1.81 0.40 0.38 2.13  entity_offload_spu:10.3, model_skel:4.5, dobj_skin:3.4
+Spawn_Over      60.0 16.68 15.99 13.09 3.92 10.9% 1.04 0.21 5.71 0.75 1.66 1.54 0.87 1.42 2.09  StorageTaskRunner:16.7, r_draw_depth:10.5, entity_offload_spu:8.9
+Alley_Mid_N     60.0 16.70 15.95 11.91 2.90 28.8% 1.42 0.05 0.94 0.50 1.80 1.97 0.29 4.44 2.22  entity_offload_spu:11.0, r_draw_depth:6.3, model_skel:4.4
+Alley_Mid_S      0.2 170.00 15.41  0.00 0.23 99.7% 0.86 0.00 0.18 0.13 0.71 1.20 0.08 0.09 3.08  sd_mix_radverb:466.4, db_auth_edge:338.5, sd_mix_master:131.9
+Alley_Gate_E    59.9 16.68 14.04  2.38 0.25 70.5% 0.00 0.00 0.00 11.73 0.00 0.00 0.00 0.00 2.00  StorageTaskRunner:16.6, sd_mix_radverb:2.0, r_stream_decompress:0.8
+
+--- TOP 5 HEAVIEST SPOTS (by 3D GPU ms / FPS) ---
+  Spawn_E       :  59.9 FPS (16.68 ms) | 3D=16.17ms (Pst=2.14) Sz=10.41ms SPE=2.01/6 Idle=4.0% -> RSX
+  Spawn_S       :  60.0 FPS (16.68 ms) | 3D=16.17ms (Pst=2.13) Sz=10.78ms SPE=2.04/6 Idle=3.8% -> RSX
+  Spawn_W       :  59.8 FPS (16.68 ms) | 3D=16.16ms (Pst=2.13) Sz=11.34ms SPE=2.77/6 Idle=3.5% -> RSX
+  Spawn_N       :  59.9 FPS (16.68 ms) | 3D=16.16ms (Pst=2.14) Sz=10.68ms SPE=2.99/6 Idle=3.5% -> RSX
+  Spawn_Over    :  60.0 FPS (16.68 ms) | 3D=15.99ms (Pst=2.09) Sz=13.09ms SPE=3.92/6 Idle=10.9% -> CPU/SPE
